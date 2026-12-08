@@ -6,7 +6,7 @@ Personal website — blog posts, links, TILs, data stories, and interactive tool
 
 **The human writes all published prose.** LLMs assist with code, scripts, charts, data analysis, proofreading, and research — but never generate narrative content published under the author's name. Use `TODO: write this` as placeholder for content sections. When asked to help with a blog post, research the topic, suggest structure, provide data — but leave the writing to the human.
 
-AI-generated explanatory text (e.g. describing how a component works) must be visibly marked with an `:::ai` container directive — faint background + "AI" badge, full markdown inside (links, lists, bold, tables):
+AI-generated explanatory text (research summaries, technical context, tool landscapes) must be visibly marked with an `:::ai` container directive — faint background + "AI" badge, full markdown inside (links, lists, bold, tables):
 
 ```
 :::ai
@@ -14,7 +14,13 @@ The AI-written explanation, in normal markdown.
 :::
 ```
 
-Rules: opening `:::ai` and closing `:::` each on their own line, blank line before the block. **In `.mdx` files, bare `{...}` in the text is a JSX expression and breaks the build** — wrap code-ish snippets like `Inputs.checkbox({value})` in backticks. The legacy ` ```ai ` fence still renders styled but shows markdown as raw text — don't use it for new content.
+**Writing `:::ai` blocks** (rules for AI assistants adding content):
+- Supplement, never replace — the human's argument stays in their voice; blocks add verifiable context the human asked for
+- Verify concrete claims (papers, numbers, acquisitions) against sources before they land, and link them
+- Date-stamp time-sensitive claims ("announced March 2026") so blocks age visibly; append *(Claims verified <month year>.)* on an update pass
+- AI blocks are updatable by AI — refreshing stale claims in an existing block is encouraged; keep blocks tight
+- Syntax: `:::ai` and closing `:::` each on their own line, blank line before the block. **In `.mdx`, bare `{...}` is a JSX expression and breaks the build** — backtick-wrap code snippets like `Inputs.checkbox({value})`
+- Exception: to show literal model output as an exhibit (raw syntax visible, transcript-style), use a code fence — ` ```text `, or the legacy ` ```ai ` which still renders with AI styling but treats content as plain text
 
 Markdown renders single newlines as `<br>` (Obsidian/GitHub style, via a Sätteri mdast plugin in astro.config.mjs) — no need for trailing double-spaces.
 
