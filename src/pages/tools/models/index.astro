@@ -1,0 +1,12 @@
+---
+import BaseLayout from "@layouts/BaseLayout.astro";
+import ModelsExplorer from "./_ModelsExplorer.svelte";
+---
+
+<BaseLayout
+  title="AI Models Explorer - khalido.org"
+  description="Live catalogue of AI models across Vercel AI Gateway and OpenRouter — release dates, call cost calculator, live provider speed & TTFT, ZDR flags, and Hacker News discussion."
+  fullWidth
+>
+  <ModelsExplorer client:only="svelte" />
+</BaseLayout>

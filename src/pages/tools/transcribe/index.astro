@@ -1,0 +1,12 @@
+---
+import BaseLayout from "@layouts/BaseLayout.astro";
+import Transcribe from "./_Transcribe.svelte";
+---
+
+<BaseLayout
+  title="Browser Transcribe - khalido.org"
+  description="Run small open-source speech-to-text models directly in your browser via WebGPU or WASM — live mic dictation or file transcription."
+  fullWidth
+>
+  <Transcribe client:only="svelte" />
+</BaseLayout>

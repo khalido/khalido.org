@@ -1,6 +1,6 @@
 <script lang="ts">
   import type { Agent, AgentEvent } from "@earendil-works/pi-agent-core";
-  import { Streamdown } from "svelte-streamdown";
+  import Markdown from "./Markdown.svelte";
   import { onMount } from "svelte";
 
   let {
@@ -132,8 +132,8 @@
 
   // Discreet "what am I talking to" line: model name + loaded tools
   let modelName = $state("");
-  const toolNames = agent.state.tools.map((t: any) => t.label || t.name);
-  const toolsTitle = toolNames.join(", ");
+  const toolNames = $derived(agent.state.tools.map((t: any) => t.label || t.name));
+  const toolsTitle = $derived(toolNames.join(", "));
 
   onMount(() => {
     modelName = agent.state.model?.name || "";
@@ -278,7 +278,7 @@
       <span class="font-mono">{activitySummary(items)}</span>
     </summary>
     <div class="mt-1.5 ml-4.5 space-y-1.5 text-[11px] font-mono {dark ? 'text-gray-600' : 'text-gray-400'}">
-      {#each items as item}
+      {#each items as item, idx (idx)}
         {#if item.type === "thinking"}
           <details class="group/think">
             <summary class="cursor-pointer select-none flex items-center gap-1.5 {dark ? 'text-purple-500/60 hover:text-purple-400/80' : 'text-purple-400 hover:text-purple-500'}">
@@ -321,7 +321,7 @@
   </div>
 
   <div class="flex-1 overflow-y-auto p-3 space-y-3" bind:this={chatContainer}>
-    {#each displayBlocks as block}
+    {#each displayBlocks as block, idx (idx)}
       {#if block.kind === "user"}
         <div class="flex justify-end">
           <div class="px-3 py-1.5 bg-amber-900/40 text-amber-200 rounded max-w-[80%]">
@@ -332,7 +332,7 @@
         {@render activityBlock(block.items, true)}
       {:else if block.kind === "assistant"}
         <div class="text-gray-300 max-w-none [&_p]:my-1 [&_ul]:my-1 [&_ol]:my-1 [&_li]:py-0.5 [&_h1]:text-lg [&_h2]:text-base [&_h3]:text-sm [&_strong]:text-gray-200 [&_a]:text-blue-400">
-          <Streamdown content={block.text ?? ""} controls={streamdownControls} theme={terminalCodeTheme} />
+          <Markdown content={block.text ?? ""} controls={streamdownControls} theme={terminalCodeTheme} highlightTheme="github-dark" codeBlockMaxHeight="24rem" tableMaxHeight="24rem" />
         </div>
       {/if}
     {/each}
@@ -340,7 +340,7 @@
     {#if isStreaming}
       <div class="text-gray-300 max-w-none [&_p]:my-1 [&_strong]:text-gray-200">
         {#if streamingText}
-          <Streamdown content={streamingText} controls={streamdownControls} theme={terminalCodeTheme} />
+          <Markdown content={streamingText} streaming={true} controls={streamdownControls} theme={terminalCodeTheme} highlightTheme="github-dark" codeBlockMaxHeight="24rem" tableMaxHeight="24rem" />
         {:else}
           <span class="text-gray-600 animate-pulse">{streamStatus}</span>
         {/if}
@@ -368,7 +368,7 @@
 
   {#if visibleSuggestions.length > 0}
     <div class="flex gap-2 px-3 py-2 border-t border-gray-800 bg-gray-900/50">
-      {#each visibleSuggestions as suggestion}
+      {#each visibleSuggestions as suggestion (suggestion)}
         <button
           onclick={() => useSuggestion(suggestion)}
           class="text-[11px] px-2.5 py-1 border border-gray-700 rounded text-gray-500 hover:text-amber-300 hover:border-amber-800 transition-colors"
@@ -383,7 +383,7 @@
 <div class="space-y-3">
   {#if displayBlocks.length > 0}
     <div class="space-y-3" bind:this={chatContainer}>
-      {#each displayBlocks as block}
+      {#each displayBlocks as block, idx (idx)}
         {#if block.kind === "user"}
           <div class="flex justify-end">
             <div class="px-3 py-2 bg-amber-100 text-amber-900 rounded-2xl rounded-br-sm max-w-[80%]">
@@ -394,7 +394,7 @@
           {@render activityBlock(block.items, false)}
         {:else if block.kind === "assistant"}
           <div class="prose prose-sm max-w-none">
-            <Streamdown content={block.text ?? ""} controls={streamdownControls} />
+            <Markdown content={block.text ?? ""} controls={streamdownControls} highlightTheme="github-light" codeBlockMaxHeight="24rem" tableMaxHeight="24rem" />
           </div>
         {/if}
       {/each}
@@ -404,7 +404,7 @@
   {#if isStreaming}
     <div class="prose prose-sm max-w-none">
       {#if streamingText}
-        <Streamdown content={streamingText} controls={streamdownControls} />
+        <Markdown content={streamingText} streaming={true} controls={streamdownControls} highlightTheme="github-light" codeBlockMaxHeight="24rem" tableMaxHeight="24rem" />
       {:else}
         <p class="text-sm text-gray-400 animate-pulse">{streamStatus}</p>
       {/if}
@@ -445,7 +445,7 @@
   <div class="flex items-center justify-between">
     {#if visibleSuggestions.length > 0}
       <div class="flex flex-wrap gap-2">
-        {#each visibleSuggestions as suggestion}
+        {#each visibleSuggestions as suggestion (suggestion)}
           <button
             onclick={() => useSuggestion(suggestion)}
             class="text-[11px] px-3 py-1.5 bg-gray-100 hover:bg-gray-200 rounded-full text-gray-400 hover:text-gray-600 transition-all"

@@ -1,398 +1,859 @@
 <script lang="ts">
   import { onMount } from "svelte";
-  import sunRefRaw from "./sun-data.json";
+  import { Combobox, ToggleGroup } from "bits-ui";
+  import DrawableCanvas from "@components/DrawableCanvas.svelte";
+  import type { CanvasDrawInfo } from "@lib/html-in-canvas";
+  import {
+    SYDNEY_CITY,
+    WORLD_CITIES,
+    findDstTransitions,
+    generateCitySolarYear,
+    type CitySpec,
+    type SolarDay,
+  } from "@lib/solar";
 
-  let plotEl: HTMLDivElement | undefined = $state();
   let now = $state(new Date());
-  let Plot: typeof import("@observablehq/plot") | undefined = $state();
+  let canvasRef: DrawableCanvas | undefined = $state();
+  let htmlInCanvasSupported = $state(false);
 
-  // Parse "HH:MM" to decimal hours
-  function parseTime(s: string): number {
-    const [h, m] = s.split(":").map(Number);
-    return h + m / 60;
-  }
+  // Interactive DST comparison mode: 1 = real DST, 0 = standard time year-round (no DST)
+  let showDst = $state(true);
+  let dstBlend = $state(1);
+  let animRaf = 0;
 
-  const sunRef = sunRefRaw.map((r) => ({
-    month: r.month,
-    day: r.day,
-    rise: parseTime(r.rise),
-    set: parseTime(r.set),
-    twiStart: parseTime(r.twiStart),
-    noon: parseTime(r.noon),
-    twiEnd: parseTime(r.twiEnd),
-  }));
+  // Optional 1-city compare (off by default to keep Sydney view crisp)
+  let compareCityId = $state<string>("");
+  let citySearch = $state("");
 
-  // DST rules for Sydney (NSW):
-  // Spring forward: first Sunday in October at 2:00 AM (AEST → AEDT)
-  // Fall back: first Sunday in April at 3:00 AM (AEDT → AEST)
+  // Hover / scrub state
+  let hoverIndex = $state<number | null>(null);
+  let pinnedIndex = $state<number | null>(null);
+  let isDragging = $state(false);
 
-  function firstSunday(year: number, month: number): Date {
-    const d = new Date(year, month, 1);
-    const day = d.getDay(); // 0 = Sunday
-    const offset = day === 0 ? 0 : 7 - day;
-    return new Date(year, month, 1 + offset);
-  }
+  // Drawable HTML card refs painted via drawElementImage in Chrome 157+
+  let tooltipEl: HTMLDivElement | undefined = $state();
+  let fallBackPillEl: HTMLDivElement | undefined = $state();
+  let springFwdPillEl: HTMLDivElement | undefined = $state();
+  let todayPillEl: HTMLDivElement | undefined = $state();
+  let compareBadgeEl: HTMLDivElement | undefined = $state();
 
-  function getTransitions(year: number) {
-    return {
-      fallBack: firstSunday(year, 3),   // first Sunday in April
-      springForward: firstSunday(year, 9), // first Sunday in October
-    };
-  }
+  const featuredCities = WORLD_CITIES.filter((c) => c.featured);
 
-  function isDST(date: Date): boolean {
-    const year = date.getFullYear();
-    const { fallBack, springForward } = getTransitions(year);
-    // DST is active from first Sunday Oct to first Sunday Apr (next year)
-    // So: Jan 1 - early Apr = DST, early Apr - early Oct = no DST, early Oct - Dec 31 = DST
-    if (date < fallBack) return true;
-    if (date < springForward) return false;
-    return true;
-  }
+  const filteredCities = $derived.by(() => {
+    const q = citySearch.trim().toLowerCase();
+    if (!q) return WORLD_CITIES;
+    return WORLD_CITIES.filter(
+      (c) => c.name.toLowerCase().includes(q) || c.country.toLowerCase().includes(q),
+    );
+  });
 
-  function getLastChange(date: Date): { date: Date; type: "forward" | "back" } {
-    const year = date.getFullYear();
-    const t = getTransitions(year);
-    if (date >= t.springForward) return { date: t.springForward, type: "forward" };
-    if (date >= t.fallBack) return { date: t.fallBack, type: "back" };
-    // Before April — last change was spring forward of previous year
-    return { date: getTransitions(year - 1).springForward, type: "forward" };
-  }
+  const compareCity = $derived<CitySpec | null>(
+    WORLD_CITIES.find((c) => c.id === compareCityId) ?? null,
+  );
 
-  function getNextChange(date: Date): { date: Date; type: "forward" | "back" } {
-    const year = date.getFullYear();
-    const t = getTransitions(year);
-    if (date < t.fallBack) return { date: t.fallBack, type: "back" };
-    if (date < t.springForward) return { date: t.springForward, type: "forward" };
-    // After October — next change is fall back next year
-    return { date: getTransitions(year + 1).fallBack, type: "back" };
+  function dayOfYearOf(d: Date): number {
+    const start = new Date(d.getFullYear(), 0, 1);
+    return Math.floor((d.getTime() - start.getTime()) / 86_400_000);
   }
 
   function daysUntil(from: Date, to: Date): number {
-    return Math.ceil((to.getTime() - from.getTime()) / (1000 * 60 * 60 * 24));
-  }
-
-  function daysSince(from: Date, to: Date): number {
-    return Math.floor((to.getTime() - from.getTime()) / (1000 * 60 * 60 * 24));
+    return Math.ceil((to.getTime() - from.getTime()) / 86_400_000);
   }
 
   function formatDate(d: Date): string {
     return d.toLocaleDateString("en-AU", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
   }
 
-  const currentlyDST = $derived(isDST(now));
-  const nowHours = $derived(now.getHours() + now.getMinutes() / 60);
-  const last = $derived(getLastChange(now));
-  const next = $derived(getNextChange(now));
-  const daysToNext = $derived(daysUntil(now, next.date));
-  const daysFromLast = $derived(daysSince(last.date, now));
-  const isTonight = $derived(daysToNext === 0 || daysToNext === 1);
-
-  // Generate daily data by linearly interpolating between reference points
-  function generateSunData(year: number) {
-    const data: { date: Date; sunrise: number; sunset: number; twiStart: number; twiEnd: number; noon: number; dst: boolean }[] = [];
-
-    // Convert reference points to day-of-year with values
-    const refs = sunRef.map((r) => {
-      const d = new Date(year, r.month - 1, r.day);
-      const dayOfYear = Math.floor((d.getTime() - new Date(year, 0, 1).getTime()) / 86400000);
-      return { dayOfYear, rise: r.rise, set: r.set, twiStart: r.twiStart, twiEnd: r.twiEnd, noon: r.noon };
-    });
-
-    for (let dayOfYear = 0; dayOfYear < 365; dayOfYear++) {
-      const date = new Date(year, 0, dayOfYear + 1);
-      if (date.getFullYear() !== year) break;
-
-      // Find surrounding reference points
-      let lo = refs[refs.length - 1], hi = refs[0];
-      for (let i = 0; i < refs.length - 1; i++) {
-        if (dayOfYear >= refs[i].dayOfYear && dayOfYear < refs[i + 1].dayOfYear) {
-          lo = refs[i];
-          hi = refs[i + 1];
-          break;
-        }
-      }
-      if (dayOfYear >= refs[refs.length - 1].dayOfYear) {
-        lo = refs[refs.length - 1];
-        hi = refs[0];
-      }
-
-      const span = hi.dayOfYear > lo.dayOfYear ? hi.dayOfYear - lo.dayOfYear : hi.dayOfYear + 365 - lo.dayOfYear;
-      const t = span > 0 ? ((dayOfYear - lo.dayOfYear + 365) % 365) / span : 0;
-
-      data.push({
-        date,
-        sunrise: lo.rise + (hi.rise - lo.rise) * t,
-        sunset: lo.set + (hi.set - lo.set) * t,
-        twiStart: lo.twiStart + (hi.twiStart - lo.twiStart) * t,
-        twiEnd: lo.twiEnd + (hi.twiEnd - lo.twiEnd) * t,
-        noon: lo.noon + (hi.noon - lo.noon) * t,
-        dst: isDST(date),
-      });
-    }
-    return data;
+  function formatShortDate(d: Date): string {
+    return d.toLocaleDateString("en-AU", { weekday: "short", day: "numeric", month: "short" });
   }
 
   function timeLabel(h: number): string {
-    const hours = Math.floor(h);
-    const mins = Math.round((h - hours) * 60);
+    const norm = ((h % 24) + 24) % 24;
+    let hours = Math.floor(norm);
+    let mins = Math.round((norm - hours) * 60);
+    if (mins === 60) {
+      hours = (hours + 1) % 24;
+      mins = 0;
+    }
     const ampm = hours >= 12 ? "pm" : "am";
     const h12 = hours > 12 ? hours - 12 : hours === 0 ? 12 : hours;
     return `${h12}:${String(mins).padStart(2, "0")}${ampm}`;
   }
 
-  onMount(async () => {
-    Plot = await import("@observablehq/plot");
-    renderPlot();
+  function formatDuration(hours: number): string {
+    const clamped = Math.max(0, Math.min(24, hours));
+    const h = Math.floor(clamped);
+    const m = Math.round((clamped - h) * 60);
+    return `${h}h ${m}m`;
+  }
 
-    const ro = new ResizeObserver(() => renderPlot());
-    if (plotEl) ro.observe(plotEl);
+  function formatOffsetDiff(diffHours: number): string {
+    const sign = diffHours >= 0 ? "+" : "";
+    const h = Math.trunc(diffHours);
+    const m = Math.abs(Math.round((diffHours - h) * 60));
+    return m ? `${sign}${h}h ${m}m` : `${sign}${h}h`;
+  }
 
-    const interval = setInterval(() => { now = new Date(); }, 60_000);
-    return () => { ro.disconnect(); clearInterval(interval); };
+  const year = $derived(now.getFullYear());
+  const sydneyData = $derived(generateCitySolarYear(SYDNEY_CITY, year));
+  const compareData = $derived(compareCity ? generateCitySolarYear(compareCity, year) : null);
+
+  const sydneyTransitions = $derived(findDstTransitions(SYDNEY_CITY.tz, year));
+  const compareTransitions = $derived(
+    compareCity ? findDstTransitions(compareCity.tz, year) : [],
+  );
+
+  const fallBack = $derived(
+    sydneyTransitions.find((t) => t.type === "back") ?? {
+      date: new Date(year, 3, 5),
+      dayOfYear: dayOfYearOf(new Date(year, 3, 5)),
+      type: "back" as const,
+    },
+  );
+  const springForward = $derived(
+    sydneyTransitions.find((t) => t.type === "forward") ?? {
+      date: new Date(year, 9, 4),
+      dayOfYear: dayOfYearOf(new Date(year, 9, 4)),
+      type: "forward" as const,
+    },
+  );
+
+  const todayIdx = $derived(Math.min(sydneyData.length - 1, Math.max(0, dayOfYearOf(now))));
+  const todaySydney = $derived(sydneyData[todayIdx]);
+  const currentlyDST = $derived(todaySydney?.isDst ?? false);
+
+  const nowHoursStd = $derived.by(() => {
+    const parts = new Intl.DateTimeFormat("en-GB", {
+      timeZone: SYDNEY_CITY.tz,
+      hour: "2-digit",
+      minute: "2-digit",
+      hour12: false,
+    }).formatToParts(now);
+    const h = Number(parts.find((p) => p.type === "hour")?.value ?? 0) % 24;
+    const m = Number(parts.find((p) => p.type === "minute")?.value ?? 0);
+    return h + m / 60 - (currentlyDST ? 1 : 0);
+  });
+
+  const nextChange = $derived.by(() => {
+    if (now < fallBack.date) return { date: fallBack.date, type: "back" as const };
+    if (now < springForward.date) return { date: springForward.date, type: "forward" as const };
+    const nextYearBack = findDstTransitions(SYDNEY_CITY.tz, year + 1).find((t) => t.type === "back");
+    return {
+      date: nextYearBack?.date ?? new Date(year + 1, 3, 4),
+      type: "back" as const,
+    };
+  });
+
+  const daysToNext = $derived(daysUntil(now, nextChange.date));
+
+  const inspectedIdx = $derived(hoverIndex ?? pinnedIndex);
+  const inspectedSydney = $derived(inspectedIdx !== null ? sydneyData[inspectedIdx] ?? null : null);
+  const inspectedCompare = $derived(
+    inspectedIdx !== null && compareData ? compareData[inspectedIdx] ?? null : null,
+  );
+
+  function shiftOf(d: SolarDay): number {
+    return d.isDst ? (d.offsetHours - d.stdOffsetHours) * dstBlend : 0;
+  }
+
+  function effectiveOffset(d: SolarDay): number {
+    return d.stdOffsetHours + shiftOf(d);
+  }
+
+  // Smoothly animate dstBlend between 1 (real DST) and 0 (standard time all year)
+  function animateDstBlend(target: number) {
+    cancelAnimationFrame(animRaf);
+    const start = dstBlend;
+    const t0 = performance.now();
+    const duration = 380;
+    const step = (ts: number) => {
+      const p = Math.min(1, (ts - t0) / duration);
+      const eased = p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+      dstBlend = start + (target - start) * eased;
+      canvasRef?.requestDraw();
+      if (p < 1) animRaf = requestAnimationFrame(step);
+    };
+    animRaf = requestAnimationFrame(step);
+  }
+
+  const PAD = { left: 58, right: 24, top: 46, bottom: 38 };
+
+  // Expand Y range slightly when comparing high-latitude cities (London, Stockholm, Reykjavik)
+  const yRange = $derived.by(() => {
+    if (!compareData) return { min: 4, max: 21.5 };
+    let lo = 4;
+    let hi = 21.5;
+    for (const d of compareData) {
+      const s = d.offsetHours - d.stdOffsetHours;
+      lo = Math.min(lo, Math.floor(d.sunrise) - 0.5);
+      hi = Math.max(hi, Math.ceil(d.sunset + s) + 0.5);
+    }
+    return { min: Math.max(0, lo), max: Math.min(24, hi) };
+  });
+
+  function drawChart(ctx: CanvasRenderingContext2D, info: CanvasDrawInfo) {
+    const { width, height, drawElement } = info;
+    const plotW = Math.max(40, width - PAD.left - PAD.right);
+    const plotH = Math.max(120, height - PAD.top - PAD.bottom);
+    const n = sydneyData.length;
+    const { min: Y_MIN, max: Y_MAX } = yRange;
+
+    const xOf = (idx: number) => PAD.left + (idx / Math.max(1, n - 1)) * plotW;
+    const yOf = (hour: number) => PAD.top + plotH - ((hour - Y_MIN) / (Y_MAX - Y_MIN)) * plotH;
+
+    // Clean background
+    ctx.fillStyle = "#ffffff";
+    ctx.fillRect(0, 0, width, height);
+
+    ctx.fillStyle = "#f8fafc";
+    ctx.fillRect(PAD.left, PAD.top, plotW, plotH);
+
+    // Horizontal hour grid lines + labels
+    ctx.font = "11px ui-monospace, SFMono-Regular, Menlo, monospace";
+    ctx.textAlign = "right";
+    ctx.textBaseline = "middle";
+    const startHour = Math.ceil(Y_MIN / 2) * 2;
+    for (let h = startHour; h <= Y_MAX; h += 2) {
+      const y = yOf(h);
+      ctx.strokeStyle = h === 12 ? "rgba(148, 163, 184, 0.35)" : "rgba(226, 232, 240, 0.9)";
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(PAD.left, y);
+      ctx.lineTo(PAD.left + plotW, y);
+      ctx.stroke();
+
+      ctx.fillStyle = "#64748b";
+      ctx.fillText(timeLabel(h), PAD.left - 8, y);
+    }
+
+    // Month tick lines + labels
+    const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+    ctx.textAlign = "center";
+    ctx.textBaseline = "top";
+    for (let m = 0; m < 12; m++) {
+      const d = new Date(year, m, 1);
+      const x = xOf(dayOfYearOf(d));
+      ctx.strokeStyle = "rgba(226, 232, 240, 0.7)";
+      ctx.beginPath();
+      ctx.moveTo(x, PAD.top);
+      ctx.lineTo(x, PAD.top + plotH);
+      ctx.stroke();
+
+      const midX = xOf(Math.min(n - 1, dayOfYearOf(new Date(year, m, 15))));
+      ctx.fillStyle = "#64748b";
+      ctx.fillText(months[m], midX, PAD.top + plotH + 10);
+    }
+
+    const fillBand = (
+      series: SolarDay[],
+      getLow: (d: SolarDay) => number,
+      getHigh: (d: SolarDay) => number,
+      fill: string | CanvasGradient,
+    ) => {
+      ctx.beginPath();
+      for (let i = 0; i < series.length; i++) {
+        const x = xOf(i);
+        const y = yOf(getLow(series[i]));
+        if (i === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      for (let i = series.length - 1; i >= 0; i--) {
+        ctx.lineTo(xOf(i), yOf(getHigh(series[i])));
+      }
+      ctx.closePath();
+      ctx.fillStyle = fill;
+      ctx.fill();
+    };
+
+    const strokeSeries = (
+      series: SolarDay[],
+      getVal: (d: SolarDay) => number,
+      color: string,
+      lineWidth: number,
+      dash: number[] = [],
+    ) => {
+      ctx.save();
+      ctx.setLineDash(dash);
+      ctx.strokeStyle = color;
+      ctx.lineWidth = lineWidth;
+      ctx.lineJoin = "round";
+      ctx.beginPath();
+      for (let i = 0; i < series.length; i++) {
+        const x = xOf(i);
+        const y = yOf(getVal(series[i]));
+        if (i === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+      ctx.restore();
+    };
+
+    // Optional comparison city daylight silhouette (behind Sydney curves)
+    if (compareData && compareCity) {
+      fillBand(
+        compareData,
+        (d) => d.sunrise + shiftOf(d),
+        (d) => d.sunset + shiftOf(d),
+        "rgba(13, 148, 136, 0.09)",
+      );
+      strokeSeries(compareData, (d) => d.sunrise + shiftOf(d), "#0d9488", 2, [5, 4]);
+      strokeSeries(compareData, (d) => d.sunset + shiftOf(d), "#0f766e", 2, [5, 4]);
+
+      // Comparison city's own DST transition lines (subtle dashed teal)
+      if (dstBlend > 0.05 && compareTransitions.length > 0) {
+        ctx.save();
+        ctx.globalAlpha = dstBlend * 0.7;
+        ctx.setLineDash([4, 4]);
+        ctx.strokeStyle = "#0d9488";
+        ctx.lineWidth = 1.5;
+        for (const t of compareTransitions) {
+          const x = xOf(t.dayOfYear);
+          ctx.beginPath();
+          ctx.moveTo(x, PAD.top);
+          ctx.lineTo(x, PAD.top + plotH);
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+    }
+
+    // Sydney civil twilight & daylight bands
+    fillBand(sydneyData, (d) => d.twiStart + shiftOf(d), (d) => d.sunrise + shiftOf(d), "rgba(99, 102, 241, 0.11)");
+    fillBand(sydneyData, (d) => d.sunset + shiftOf(d), (d) => d.twiEnd + shiftOf(d), "rgba(99, 102, 241, 0.11)");
+
+    const dayGrad = ctx.createLinearGradient(0, yOf(20), 0, yOf(5));
+    dayGrad.addColorStop(0, "rgba(167, 139, 250, 0.14)");
+    dayGrad.addColorStop(0.28, "rgba(251, 191, 36, 0.22)");
+    dayGrad.addColorStop(0.75, "rgba(253, 224, 71, 0.18)");
+    dayGrad.addColorStop(1, "rgba(251, 146, 60, 0.18)");
+    fillBand(sydneyData, (d) => d.sunrise + shiftOf(d), (d) => d.sunset + shiftOf(d), dayGrad);
+
+    strokeSeries(sydneyData, (d) => d.twiStart + shiftOf(d), "rgba(129, 140, 248, 0.65)", 1, [3, 3]);
+    strokeSeries(sydneyData, (d) => d.twiEnd + shiftOf(d), "rgba(129, 140, 248, 0.65)", 1, [3, 3]);
+    strokeSeries(sydneyData, (d) => d.noon + shiftOf(d), "rgba(245, 158, 11, 0.72)", 1.5, [5, 4]);
+    strokeSeries(sydneyData, (d) => d.sunrise + shiftOf(d), "#f97316", 2.5);
+    strokeSeries(sydneyData, (d) => d.sunset + shiftOf(d), "#7c3aed", 2.5);
+
+    // Inline curve labels
+    ctx.font = "600 12px system-ui, sans-serif";
+    ctx.textAlign = "left";
+    ctx.textBaseline = "bottom";
+    ctx.fillStyle = "#7c3aed";
+    ctx.fillText("Sydney Sunset", PAD.left + 8, yOf(sydneyData[12].sunset + shiftOf(sydneyData[12])) - 6);
+    ctx.textAlign = "center";
+    ctx.textBaseline = "top";
+    ctx.fillStyle = "#ea580c";
+    ctx.fillText("Sydney Sunrise", xOf(145), yOf(sydneyData[145].sunrise + shiftOf(sydneyData[145])) + 8);
+
+    if (compareData && compareCity) {
+      ctx.font = "600 11px system-ui, sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "bottom";
+      ctx.fillStyle = "#0f766e";
+      const midIdx = 172; // June solstice — maximally separated from Sydney!
+      ctx.fillText(
+        `${compareCity.name} sunset`,
+        xOf(midIdx),
+        yOf(compareData[midIdx].sunset + shiftOf(compareData[midIdx])) - 6,
+      );
+      ctx.textBaseline = "top";
+      ctx.fillStyle = "#0d9488";
+      ctx.fillText(
+        `${compareCity.name} sunrise`,
+        xOf(midIdx),
+        yOf(compareData[midIdx].sunrise + shiftOf(compareData[midIdx])) + 6,
+      );
+    } else {
+      ctx.font = "500 11px system-ui, sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillStyle = "#d97706";
+      ctx.fillText("Solar noon", xOf(180), yOf(sydneyData[180].noon + shiftOf(sydneyData[180])) + 6);
+    }
+
+    // Sydney DST vertical transition lines
+    if (dstBlend > 0.05) {
+      ctx.save();
+      ctx.globalAlpha = dstBlend;
+      ctx.strokeStyle = "#d97706";
+      ctx.lineWidth = 2;
+      for (const x of [xOf(fallBack.dayOfYear), xOf(springForward.dayOfYear)]) {
+        ctx.beginPath();
+        ctx.moveTo(x, PAD.top);
+        ctx.lineTo(x, PAD.top + plotH);
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    // Current Sydney time horizontal line
+    const nowDisplayed = nowHoursStd + (currentlyDST ? dstBlend : 0);
+    if (nowDisplayed >= Y_MIN && nowDisplayed <= Y_MAX) {
+      const yNow = yOf(nowDisplayed);
+      ctx.save();
+      ctx.setLineDash([2, 3]);
+      ctx.strokeStyle = "rgba(239, 68, 68, 0.55)";
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(PAD.left, yNow);
+      ctx.lineTo(PAD.left + plotW, yNow);
+      ctx.stroke();
+      ctx.restore();
+
+      ctx.font = "600 11px ui-monospace, monospace";
+      ctx.textAlign = "right";
+      ctx.textBaseline = "bottom";
+      ctx.fillStyle = "#ef4444";
+      ctx.fillText(timeLabel(nowDisplayed), PAD.left + plotW - 4, yNow - 3);
+    }
+
+    // Today vertical line
+    const xToday = xOf(todayIdx);
+    ctx.save();
+    ctx.setLineDash([3, 3]);
+    ctx.strokeStyle = "#ef4444";
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.moveTo(xToday, PAD.top);
+    ctx.lineTo(xToday, PAD.top + plotH);
+    ctx.stroke();
+    ctx.restore();
+
+    // Countdown bracket (wraps cleanly across Dec 31 -> Jan 1)
+    const nextIdx = nextChange.type === "back" ? fallBack.dayOfYear : springForward.dayOfYear;
+    const yBracket = PAD.top + plotH - 12;
+    ctx.save();
+    ctx.strokeStyle = "#94a3b8";
+    ctx.fillStyle = "#64748b";
+    ctx.lineWidth = 1.25;
+    ctx.font = "600 11px ui-monospace, monospace";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "bottom";
+
+    if (nextIdx >= todayIdx) {
+      const xEnd = xOf(nextIdx);
+      ctx.beginPath();
+      ctx.moveTo(xToday, yBracket);
+      ctx.lineTo(xEnd, yBracket);
+      ctx.stroke();
+      ctx.fillText(`${daysToNext}d to clock change →`, (xToday + xEnd) / 2, yBracket - 4);
+    } else {
+      const xRight = PAD.left + plotW;
+      const xLeft = PAD.left;
+      const xEnd = xOf(nextIdx);
+      ctx.beginPath();
+      ctx.moveTo(xToday, yBracket);
+      ctx.lineTo(xRight, yBracket);
+      ctx.moveTo(xLeft, yBracket);
+      ctx.lineTo(xEnd, yBracket);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(xEnd - 6, yBracket - 3.5);
+      ctx.lineTo(xEnd, yBracket);
+      ctx.lineTo(xEnd - 6, yBracket + 3.5);
+      ctx.stroke();
+      ctx.fillText(`${daysToNext}d (wraps into ${year + 1}) →`, (xLeft + xEnd) / 2, yBracket - 4);
+    }
+    ctx.restore();
+
+    // Inspected day crosshair + dots
+    if (inspectedIdx !== null && inspectedSydney) {
+      const x = xOf(inspectedIdx);
+      ctx.strokeStyle = "#334155";
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(x, PAD.top);
+      ctx.lineTo(x, PAD.top + plotH);
+      ctx.stroke();
+
+      const pts = [
+        { y: yOf(inspectedSydney.sunrise + shiftOf(inspectedSydney)), color: "#f97316", r: 4.5 },
+        { y: yOf(inspectedSydney.sunset + shiftOf(inspectedSydney)), color: "#7c3aed", r: 4.5 },
+      ];
+      if (inspectedCompare) {
+        pts.push(
+          { y: yOf(inspectedCompare.sunrise + shiftOf(inspectedCompare)), color: "#0d9488", r: 4 },
+          { y: yOf(inspectedCompare.sunset + shiftOf(inspectedCompare)), color: "#0f766e", r: 4 },
+        );
+      }
+      for (const p of pts) {
+        ctx.beginPath();
+        ctx.arc(x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = "#ffffff";
+        ctx.fill();
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = p.color;
+        ctx.stroke();
+      }
+    }
+
+    // ---- Draw real HTML callout pills & tooltip via HTML-in-Canvas (with anti-collision) ----
+    const clampX = (x: number, elW: number) =>
+      Math.max(PAD.left + 4, Math.min(PAD.left + plotW - elW - 4, x));
+
+    const placedBoxes: { x: number; y: number; w: number; h: number }[] = [];
+    const overlaps = (
+      a: { x: number; y: number; w: number; h: number },
+      b: { x: number; y: number; w: number; h: number },
+    ) => a.x < b.x + b.w + 8 && a.x + a.w + 8 > b.x && a.y < b.y + b.h + 4 && a.y + a.h + 4 > b.y;
+
+    const placePill = (
+      el: HTMLElement | undefined,
+      anchorX: number,
+      prefY: number,
+      align: "start" | "center" | "end",
+    ) => {
+      if (!el) return;
+      const w = el.offsetWidth || 130;
+      const h = el.offsetHeight || 26;
+      const rawX = align === "start" ? anchorX + 6 : align === "end" ? anchorX - w - 6 : anchorX - w / 2;
+      const x = clampX(rawX, w);
+      let y = prefY;
+      for (const box of placedBoxes) {
+        if (overlaps({ x, y, w, h }, box)) {
+          y = box.y + box.h + 6;
+        }
+      }
+      placedBoxes.push({ x, y, w, h });
+      drawElement(el, x, y);
+    };
+
+    if (showDst || dstBlend > 0.1) {
+      placePill(fallBackPillEl, xOf(fallBack.dayOfYear), 8, "start");
+      placePill(springFwdPillEl, xOf(springForward.dayOfYear), 8, "start");
+    }
+    placePill(todayPillEl, xToday, 8, xToday > PAD.left + plotW * 0.72 ? "end" : "center");
+
+    if (compareCity && compareBadgeEl) {
+      const bw = compareBadgeEl.offsetWidth || 180;
+      drawElement(compareBadgeEl, PAD.left + plotW - bw - 8, PAD.top + 8);
+    }
+
+    if (inspectedIdx !== null && inspectedSydney && tooltipEl) {
+      const tw = tooltipEl.offsetWidth || (inspectedCompare ? 250 : 185);
+      const th = tooltipEl.offsetHeight || 140;
+      const hx = xOf(inspectedIdx);
+      const preferRight = hx + 16 + tw < PAD.left + plotW;
+      const tx = preferRight ? hx + 14 : Math.max(PAD.left + 6, hx - tw - 14);
+      const ty = Math.max(PAD.top + 8, Math.min(PAD.top + plotH - th - 8, yOf(14.5)));
+      drawElement(tooltipEl, tx, ty);
+    }
+  }
+
+  function idxFromPointer(e: PointerEvent): number {
+    const rect = (e.currentTarget as HTMLElement).getBoundingClientRect();
+    const plotW = Math.max(1, rect.width - PAD.left - PAD.right);
+    const frac = Math.max(0, Math.min(1, (e.clientX - rect.left - PAD.left) / plotW));
+    return Math.round(frac * (sydneyData.length - 1));
+  }
+
+  function handlePointerMove(e: PointerEvent) {
+    hoverIndex = idxFromPointer(e);
+    if (isDragging) pinnedIndex = hoverIndex;
+    canvasRef?.requestDraw();
+  }
+
+  function handlePointerDown(e: PointerEvent) {
+    isDragging = true;
+    const idx = idxFromPointer(e);
+    pinnedIndex = pinnedIndex === idx ? null : idx;
+    hoverIndex = idx;
+    canvasRef?.requestDraw();
+  }
+
+  function handlePointerUp() {
+    isDragging = false;
+  }
+
+  function handlePointerLeave() {
+    isDragging = false;
+    hoverIndex = null;
+    canvasRef?.requestDraw();
+  }
+
+  onMount(() => {
+    const interval = setInterval(() => {
+      now = new Date();
+      canvasRef?.requestDraw();
+    }, 60_000);
+    return () => {
+      clearInterval(interval);
+      cancelAnimationFrame(animRaf);
+    };
   });
 
   $effect(() => {
+    void inspectedIdx;
+    void showDst;
+    void compareCityId;
     void now;
-    if (Plot) renderPlot();
+    canvasRef?.requestDraw();
   });
-
-  function renderPlot() {
-    if (!Plot || !plotEl) return;
-
-    const year = now.getFullYear();
-    const data = generateSunData(year);
-    const { fallBack, springForward } = getTransitions(year);
-
-    const width = plotEl.clientWidth;
-    const height = Math.max(300, Math.min(plotEl.clientHeight, window.innerHeight - 200));
-
-    const plot = Plot.plot({
-      width,
-      height,
-      marginLeft: 50,
-      marginRight: 30,
-      marginTop: 30,
-      marginBottom: 40,
-      x: {
-        type: "time",
-        label: null,
-        tickFormat: "%b",
-      },
-      y: {
-        label: "Time of day",
-        domain: [4, 21],
-        tickFormat: (d: number) => timeLabel(d),
-        grid: true,
-      },
-      marks: [
-        // Civil twilight areas (dawn and dusk)
-        Plot.areaY(data, {
-          x: "date",
-          y1: "twiStart",
-          y2: "sunrise",
-          fill: "#6366f1",
-          fillOpacity: 0.06,
-        }),
-        Plot.areaY(data, {
-          x: "date",
-          y1: "sunset",
-          y2: "twiEnd",
-          fill: "#6366f1",
-          fillOpacity: 0.06,
-        }),
-
-        // Daylight area between sunrise and sunset
-        Plot.areaY(data, {
-          x: "date",
-          y1: "sunrise",
-          y2: "sunset",
-          fill: "#fbbf24",
-          fillOpacity: 0.12,
-        }),
-
-        // Civil twilight lines (faint)
-        Plot.lineY(data, {
-          x: "date",
-          y: "twiStart",
-          stroke: "#818cf8",
-          strokeWidth: 1,
-          strokeDasharray: "3 3",
-        }),
-        Plot.lineY(data, {
-          x: "date",
-          y: "twiEnd",
-          stroke: "#818cf8",
-          strokeWidth: 1,
-          strokeDasharray: "3 3",
-        }),
-
-        // Solar noon line
-        Plot.lineY(data, {
-          x: "date",
-          y: "noon",
-          stroke: "#f59e0b",
-          strokeWidth: 1.5,
-          strokeDasharray: "4 3",
-        }),
-
-        // Sunrise line
-        Plot.lineY(data, {
-          x: "date",
-          y: "sunrise",
-          stroke: "#fb923c",
-          strokeWidth: 2.5,
-        }),
-
-        // Sunset line
-        Plot.lineY(data, {
-          x: "date",
-          y: "sunset",
-          stroke: "#7c3aed",
-          strokeWidth: 2.5,
-        }),
-
-        // Pointer tooltip — vertical crosshair snapping to nearest date
-        Plot.ruleX(data, Plot.pointerX({
-          x: "date",
-          stroke: "#a3a3a3",
-          strokeWidth: 0.5,
-        })),
-        // Pointer dots on both lines
-        Plot.dot(data, Plot.pointerX({
-          x: "date",
-          y: "sunrise",
-          fill: "#fb923c",
-          r: 4,
-        })),
-        Plot.dot(data, Plot.pointerX({
-          x: "date",
-          y: "sunset",
-          fill: "#7c3aed",
-          r: 4,
-        })),
-        Plot.dot(data, Plot.pointerX({
-          x: "date",
-          y: "noon",
-          fill: "#f59e0b",
-          r: 3,
-        })),
-        Plot.tip(data, Plot.pointerX({
-          x: "date",
-          y: "sunset",
-          anchor: "top",
-          dy: 8,
-          fontSize: 14,
-          title: (d: { date: Date; sunrise: number; sunset: number; twiStart: number; twiEnd: number; noon: number; dst: boolean }) => {
-            const daylight = d.sunset - d.sunrise;
-            const hrs = Math.floor(daylight);
-            const mins = Math.round((daylight - hrs) * 60);
-            const rise = timeLabel(d.sunrise).padStart(7);
-            const set = timeLabel(d.sunset).padStart(7);
-            const dawn = timeLabel(d.twiStart).padStart(7);
-            const dusk = timeLabel(d.twiEnd).padStart(7);
-            return `${d.date.toLocaleDateString("en-AU", { weekday: "short", day: "numeric", month: "short" })}\n${hrs}h ${mins}m daylight\nDawn   ${dawn}\nSunrise${rise}\nNoon    ${timeLabel(d.noon)}\nSunset ${set}\nDusk   ${dusk}`;
-          },
-        })),
-
-        // Current time horizontal line
-        Plot.ruleY([nowHours], { stroke: "#ef4444", strokeWidth: 1, strokeDasharray: "2 3" }),
-        Plot.text([{ x: new Date(year, 11, 28), y: nowHours, text: timeLabel(nowHours) }], {
-          x: "x", y: "y", text: "text", fill: "#ef4444", fontSize: 11, fontWeight: "600", dy: -8,
-        }),
-
-        // DST transition lines — solid amber
-        Plot.ruleX([fallBack], { stroke: "#d97706", strokeWidth: 2.5 }),
-        Plot.ruleX([springForward], { stroke: "#d97706", strokeWidth: 2.5 }),
-
-        // DST annotations
-        Plot.text([{ x: fallBack, y: 19.5, text: "Clocks fall back 1hr" }], {
-          x: "x", y: "y", text: "text", fill: "#b45309", fontSize: 18, fontWeight: "bold", textAnchor: "start", dx: 10,
-        }),
-        Plot.text([{ x: fallBack, y: 20.5, text: formatDate(fallBack) }], {
-          x: "x", y: "y", text: "text", fill: "#b4530990", fontSize: 16, textAnchor: "start", dx: 10,
-        }),
-        Plot.text([{ x: springForward, y: 19.5, text: "Clocks spring forward 1hr" }], {
-          x: "x", y: "y", text: "text", fill: "#b45309", fontSize: 18, fontWeight: "bold", textAnchor: "start", dx: 10,
-        }),
-        Plot.text([{ x: springForward, y: 20.5, text: formatDate(springForward) }], {
-          x: "x", y: "y", text: "text", fill: "#b4530990", fontSize: 16, textAnchor: "start", dx: 10,
-        }),
-
-        // Today marker — dotted red, distinct from DST lines
-        Plot.ruleX([now], { stroke: "#ef4444", strokeWidth: 1.5, strokeDasharray: "2 3" }),
-        Plot.text([{ x: now, y: 19.5, text: "Today" }], {
-          x: "x", y: "y", text: "text", fill: "#ef4444", fontSize: 18, fontWeight: "bold", textAnchor: "end", dx: -10,
-        }),
-        Plot.text([{ x: now, y: 20.5, text: now.toLocaleDateString("en-AU", { weekday: "short", day: "numeric", month: "short" }) }], {
-          x: "x", y: "y", text: "text", fill: "#ef444490", fontSize: 14, textAnchor: "end", dx: -10,
-        }),
-
-        // Arrow between Today and next DST change
-        Plot.arrow([{ x1: now, x2: next.date }], {
-          x1: "x1", x2: "x2",
-          y: 5.5,
-          stroke: "#a3a3a3",
-          strokeWidth: 1,
-          bend: false,
-        }),
-        Plot.text([{
-          x: new Date((now.getTime() + next.date.getTime()) / 2),
-          y: 5.5,
-          text: `${daysToNext} days`,
-        }], {
-          x: "x", y: "y", text: "text", fill: "#737373", fontSize: 12, fontWeight: "600", dy: -10,
-        }),
-
-        // Line labels
-        Plot.text([{ x: new Date(year, 0, 15), y: data[14].sunrise - 0.5, text: "Sunrise" }], {
-          x: "x", y: "y", text: "text", fill: "#fb923c", fontSize: 14, fontWeight: "bold",
-        }),
-        Plot.text([{ x: new Date(year, 0, 15), y: data[14].sunset + 0.5, text: "Sunset" }], {
-          x: "x", y: "y", text: "text", fill: "#7c3aed", fontSize: 14, fontWeight: "bold",
-        }),
-        Plot.text([{ x: new Date(year, 6, 1), y: data[181].twiStart - 0.4, text: "Civil twilight" }], {
-          x: "x", y: "y", text: "text", fill: "#818cf8", fontSize: 11,
-        }),
-        Plot.text([{ x: new Date(year, 6, 1), y: data[181].twiEnd + 0.4, text: "Civil twilight" }], {
-          x: "x", y: "y", text: "text", fill: "#818cf8", fontSize: 11,
-        }),
-        Plot.text([{ x: new Date(year, 6, 1), y: data[181].noon - 0.4, text: "Solar noon" }], {
-          x: "x", y: "y", text: "text", fill: "#f59e0b", fontSize: 11,
-        }),
-      ],
-    });
-
-    plotEl.replaceChildren(plot);
-  }
 </script>
 
-<div class="flex flex-col min-h-[500px]" style="height: calc(100dvh - 4rem);">
+<div class="flex flex-col min-h-[580px]" style="height: calc(100dvh - 4rem);">
   <!-- Hero -->
-  <div class="shrink-0 px-4 py-6 sm:px-6 sm:py-8 bg-white border-b border-gray-200">
-    <div class="flex flex-wrap items-start justify-between gap-6">
-      <!-- Next change -->
+  <div class="shrink-0 px-4 py-4 sm:px-6 sm:py-5 bg-white border-b border-gray-200 space-y-3">
+    <div class="flex flex-wrap items-start justify-between gap-4">
       <div>
-        <p class="text-3xl sm:text-5xl font-extrabold text-gray-800 leading-tight">
-          In {daysToNext} days you'll {next.type === "back" ? "gain" : "lose"} an hour of sleep
+        <p class="text-2xl sm:text-4xl font-extrabold text-gray-800 leading-tight">
+          In {daysToNext} days you'll {nextChange.type === "back" ? "gain" : "lose"} an hour of sleep
         </p>
-        <p class="text-xl sm:text-2xl text-gray-500 mt-1">
-          Clocks {next.type === "forward" ? "spring forward" : "fall back"} on {formatDate(next.date)}
+        <p class="text-lg sm:text-xl text-gray-500 mt-1">
+          Clocks {nextChange.type === "forward" ? "spring forward" : "fall back"} on {formatDate(nextChange.date)}
         </p>
       </div>
 
-      <!-- Current status -->
-      <div class="text-right">
-        <p class="text-sm text-gray-400">Currently</p>
-        <p class="text-2xl font-bold text-gray-800">{currentlyDST ? "AEDT" : "AEST"} <span class="text-gray-400 font-normal">{currentlyDST ? "(UTC+11)" : "(UTC+10)"}</span></p>
-        <p class="text-xs text-gray-400 mt-2">QLD, WA, and NT don't do daylight saving — lucky them</p>
+      <div class="flex flex-col items-end gap-2">
+        <div class="text-right">
+          <p class="text-xs text-gray-400">Currently in Sydney</p>
+          <p class="text-xl font-bold text-gray-800">
+            {currentlyDST ? "AEDT" : "AEST"}
+            <span class="text-gray-400 font-normal">{currentlyDST ? "(UTC+11)" : "(UTC+10)"}</span>
+          </p>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <ToggleGroup.Root
+            type="single"
+            value={showDst ? "dst" : "nodst"}
+            onValueChange={(v) => {
+              if (!v) return;
+              showDst = v === "dst";
+              animateDstBlend(showDst ? 1 : 0);
+            }}
+            class="inline-flex border border-gray-300 rounded-md overflow-hidden text-xs bg-white"
+          >
+            <ToggleGroup.Item
+              value="dst"
+              class="px-2.5 py-1 font-medium transition-colors data-[state=on]:bg-amber-500 data-[state=on]:text-white text-gray-600"
+            >With DST</ToggleGroup.Item>
+            <ToggleGroup.Item
+              value="nodst"
+              class="px-2.5 py-1 font-medium transition-colors data-[state=on]:bg-gray-800 data-[state=on]:text-white text-gray-600"
+            >No DST (Standard)</ToggleGroup.Item>
+          </ToggleGroup.Root>
+        </div>
       </div>
+    </div>
+
+    <!-- Optional 1-city compare bar -->
+    <div class="flex flex-wrap items-center gap-2 pt-1 text-xs">
+      <span class="text-gray-400 font-medium">Compare daylight:</span>
+      {#each featuredCities as city (city.id)}
+        <button
+          type="button"
+          onclick={() => (compareCityId = compareCityId === city.id ? "" : city.id)}
+          class="px-2.5 py-1 rounded-full border transition-colors
+            {compareCityId === city.id
+              ? 'bg-teal-600 text-white border-teal-600 font-medium'
+              : 'bg-white text-gray-600 border-gray-200 hover:border-teal-400 hover:text-teal-700'}"
+        >{city.name}</button>
+      {/each}
+
+      <!-- Search any city -->
+      {#key compareCityId}
+        <Combobox.Root
+          type="single"
+          value={compareCityId}
+          onValueChange={(v) => {
+            compareCityId = v || "";
+            citySearch = "";
+          }}
+        >
+          <Combobox.Input
+            class="w-36 px-2.5 py-1 border border-gray-200 rounded-full text-xs outline-none focus:border-teal-500 bg-gray-50 focus:bg-white"
+            placeholder="Other city…"
+            defaultValue={compareCity && !compareCity.featured ? compareCity.name : ""}
+            oninput={(e) => (citySearch = e.currentTarget.value)}
+          />
+          <Combobox.Portal>
+            <Combobox.Content
+              class="z-50 w-52 max-h-56 overflow-y-auto bg-white border border-gray-200 rounded-lg shadow-lg p-1"
+              sideOffset={4}
+            >
+              <Combobox.Viewport>
+                {#each filteredCities as c (c.id)}
+                  <Combobox.Item
+                    value={c.id}
+                    label={c.name}
+                    class="px-2.5 py-1.5 text-xs rounded cursor-pointer flex justify-between items-baseline data-[highlighted]:bg-teal-50"
+                  >
+                    <span class="font-medium text-gray-800">{c.name}</span>
+                    <span class="text-[11px] text-gray-400">{c.country}</span>
+                  </Combobox.Item>
+                {:else}
+                  <div class="px-2.5 py-1.5 text-xs text-gray-400">No matching city</div>
+                {/each}
+              </Combobox.Viewport>
+            </Combobox.Content>
+          </Combobox.Portal>
+        </Combobox.Root>
+      {/key}
+
+      {#if compareCity}
+        <button
+          type="button"
+          onclick={() => (compareCityId = "")}
+          class="px-2 py-1 text-gray-400 hover:text-gray-700"
+          title="Clear comparison city"
+        >× clear</button>
+      {/if}
+
+      {#if pinnedIndex !== null}
+        <button
+          type="button"
+          onclick={() => {
+            pinnedIndex = null;
+            hoverIndex = null;
+          }}
+          class="ml-auto px-2 py-1 rounded border border-gray-200 text-gray-500 hover:bg-gray-50"
+        >reset day</button>
+      {/if}
     </div>
   </div>
 
-  <!-- Plot -->
-  <div bind:this={plotEl} class="flex-1 min-h-0 px-4 pt-2 sm:px-6 sm:pt-4 bg-white"></div>
-  <p class="shrink-0 px-4 pb-3 sm:px-6 text-xs text-gray-400 bg-white">
-    Sunrise, sunset, civil twilight and solar noon times for Sydney interpolated from <a href="https://www.timeanddate.com/sun/australia/sydney" class="underline hover:text-gray-600">timeanddate.com</a> data at 5-day intervals. The 1-hour jump shows when daylight saving starts and ends. Civil twilight marks when the sky is light enough to see without artificial light.
-  </p>
+  <!-- Interactive HTML-in-Canvas Daylight Chart -->
+  <DrawableCanvas
+    bind:this={canvasRef}
+    bind:supported={htmlInCanvasSupported}
+    onDraw={drawChart}
+    onpointermove={handlePointerMove}
+    onpointerdown={handlePointerDown}
+    onpointerup={handlePointerUp}
+    onpointerleave={handlePointerLeave}
+    ariaLabel="Sydney sunrise, sunset, civil twilight, and daylight saving time across the year"
+    class="flex-1 min-h-[320px] bg-white cursor-crosshair select-none"
+  >
+    {#snippet drawables()}
+      {#if showDst || dstBlend > 0.1}
+        <div
+          bind:this={fallBackPillEl}
+          drawable
+          class="inline-flex w-fit items-baseline px-2 py-0.5 rounded bg-amber-50/95 border border-amber-300 text-[11px] leading-tight text-amber-900 shadow-2xs whitespace-nowrap"
+        >
+          <span class="font-bold">Fall back 1hr</span>
+          <span class="text-amber-700 ml-1">{formatShortDate(fallBack.date)}</span>
+        </div>
+
+        <div
+          bind:this={springFwdPillEl}
+          drawable
+          class="inline-flex w-fit items-baseline px-2 py-0.5 rounded bg-amber-50/95 border border-amber-300 text-[11px] leading-tight text-amber-900 shadow-2xs whitespace-nowrap"
+        >
+          <span class="font-bold">Spring forward 1hr</span>
+          <span class="text-amber-700 ml-1">{formatShortDate(springForward.date)}</span>
+        </div>
+      {/if}
+
+      <div
+        bind:this={todayPillEl}
+        drawable
+        class="inline-flex w-fit items-baseline px-2 py-0.5 rounded bg-red-50/95 border border-red-300 text-[11px] leading-tight text-red-700 shadow-2xs whitespace-nowrap"
+      >
+        <span class="font-bold">Today</span>
+        <span class="text-red-500 ml-1">{formatShortDate(now)}</span>
+      </div>
+
+      {#if compareCity && compareData}
+        {@const todayCmp = compareData[todayIdx]}
+        {@const gapToday = effectiveOffset(todayCmp) - effectiveOffset(todaySydney)}
+        <div
+          bind:this={compareBadgeEl}
+          drawable
+          class="inline-flex w-fit items-baseline px-2.5 py-1 rounded-md bg-teal-50/95 border border-teal-300 text-[11px] text-teal-900 shadow-2xs whitespace-nowrap"
+        >
+          <span class="font-bold">{compareCity.name}</span>
+          <span class="text-teal-700 ml-1 font-mono">{formatOffsetDiff(gapToday)} today</span>
+          <span class="text-teal-600 ml-1">· {compareTransitions.length > 0 ? "has DST" : "no DST"}</span>
+        </div>
+      {/if}
+
+      {#if inspectedSydney}
+        {@const sSyd = shiftOf(inspectedSydney)}
+        {@const sydDaylight = inspectedSydney.sunset - inspectedSydney.sunrise}
+        <div
+          bind:this={tooltipEl}
+          drawable
+          class="{inspectedCompare ? 'w-64' : 'w-48'} rounded-lg bg-white/95 border border-gray-200 shadow-md p-2.5 text-xs text-gray-700 backdrop-blur-xs"
+        >
+          <div class="flex items-baseline justify-between border-b border-gray-100 pb-1 mb-1.5">
+            <span class="font-bold text-gray-900">{formatShortDate(inspectedSydney.date)}</span>
+            {#if inspectedCompare && compareCity}
+              <span class="text-[10px] font-mono text-teal-700">
+                {compareCity.name} {formatOffsetDiff(effectiveOffset(inspectedCompare) - effectiveOffset(inspectedSydney))}
+              </span>
+            {:else}
+              <span class="text-[10px] font-mono text-gray-400">
+                {inspectedSydney.isDst && showDst ? "AEDT" : "AEST"}
+              </span>
+            {/if}
+          </div>
+
+          {#if inspectedCompare && compareCity}
+            {@const sCmp = shiftOf(inspectedCompare)}
+            {@const cmpDaylight = inspectedCompare.sunset - inspectedCompare.sunrise}
+            <div class="grid grid-cols-[1fr_auto_auto] gap-x-3 gap-y-0.5 font-mono text-[11px] tabular-nums">
+              <span></span>
+              <span class="text-right font-sans font-semibold text-gray-800">Sydney</span>
+              <span class="text-right font-sans font-semibold text-teal-700">{compareCity.name}</span>
+
+              <span class="text-orange-600">Sunrise</span>
+              <span class="text-right">{timeLabel(inspectedSydney.sunrise + sSyd)}</span>
+              <span class="text-right text-teal-700">{timeLabel(inspectedCompare.sunrise + sCmp)}</span>
+
+              <span class="text-violet-700">Sunset</span>
+              <span class="text-right">{timeLabel(inspectedSydney.sunset + sSyd)}</span>
+              <span class="text-right text-teal-700">{timeLabel(inspectedCompare.sunset + sCmp)}</span>
+
+              <span class="text-gray-500 pt-1 border-t border-gray-100">Daylight</span>
+              <span class="text-right font-semibold pt-1 border-t border-gray-100">{formatDuration(sydDaylight)}</span>
+              <span class="text-right font-semibold text-teal-700 pt-1 border-t border-gray-100">{formatDuration(cmpDaylight)}</span>
+
+              <span class="text-gray-400">DST</span>
+              <span class="text-right text-gray-500">{inspectedSydney.isDst && showDst ? "on" : "off"}</span>
+              <span class="text-right text-teal-600">{inspectedCompare.isDst && showDst ? "on" : "off"}</span>
+            </div>
+          {:else}
+            <div class="font-mono text-[11px] space-y-0.5 tabular-nums">
+              <div class="flex justify-between">
+                <span class="text-indigo-500">Dawn</span>
+                <span>{timeLabel(inspectedSydney.twiStart + sSyd)}</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-orange-600 font-semibold">Sunrise</span>
+                <span class="font-semibold">{timeLabel(inspectedSydney.sunrise + sSyd)}</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-amber-600">Noon</span>
+                <span>{timeLabel(inspectedSydney.noon + sSyd)}</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-violet-700 font-semibold">Sunset</span>
+                <span class="font-semibold">{timeLabel(inspectedSydney.sunset + sSyd)}</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-indigo-500">Dusk</span>
+                <span>{timeLabel(inspectedSydney.twiEnd + sSyd)}</span>
+              </div>
+              <div class="flex justify-between border-t border-gray-100 pt-1 mt-1 text-gray-500">
+                <span>Daylight</span>
+                <span class="font-semibold text-gray-800">{formatDuration(sydDaylight)}</span>
+              </div>
+            </div>
+          {/if}
+        </div>
+      {/if}
+    {/snippet}
+  </DrawableCanvas>
+
+  <!-- Footer -->
+  <div class="shrink-0 px-4 py-2.5 sm:px-6 text-xs text-gray-400 bg-white border-t border-gray-100 flex flex-wrap items-center justify-between gap-2">
+    <span>
+      Local clock times computed via NOAA solar equations + browser IANA DST rules. QLD, WA, and NT don't do daylight saving — lucky them.
+    </span>
+    <span class="font-mono text-[11px] {htmlInCanvasSupported ? 'text-emerald-600' : 'text-gray-400'}">
+      {htmlInCanvasSupported ? "HTML-in-Canvas" : "Canvas + DOM overlay"}
+    </span>
+  </div>
 </div>

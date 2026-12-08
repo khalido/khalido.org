@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
+@source "../../node_modules/svelte-streamdown/dist/**/*";
 
 @custom-variant dark (&:is(.dark *));
 

@@ -13,6 +13,10 @@ marks a period, not an API contract. History before this file starts lives in
 
 ### Added
 
+- `/tools/models` — jaldi-inspired AI Models Explorer combining Vercel AI Gateway + OpenRouter live catalogues, per-provider tok/s & TTFT speed bars, ZDR/CN/quantization flags, interactive call & monthly budget estimator, newer-in-line detection, and Hacker News discussion threads.
+- `/tools/transcribe` — browser-side speech-to-text workbench supporting 3 user-space ASR engines (`@huggingface/transformers` v4, `parakeet.js`, `@moonshine-ai/moonshine-js`) with WebGPU/WASM selection, pause-chunked live mic dictation, audio/video file transcription, word-level click-to-seek timestamps, SRT/JSON export, and model comparison history.
+- Reusable `DrawableCanvas.svelte` HTML-in-Canvas primitive (`<canvas content="drawable">` + `drawElementImage` on Chrome/Edge 157+, automatic DOM overlay fallback on Safari/Firefox).
+- `AGENTS.md -> CLAUDE.md` symlink for cross-agent discovery.
 - Post filter niceties: `/` focuses the search box, Esc clears it, and the query
   syncs to the URL (`?q=`) so a filtered view is shareable and survives reload.
 - `CHANGELOG.md` (this file) and a `/release` skill for cutting CalVer releases.
@@ -21,6 +25,8 @@ marks a period, not an API contract. History before this file starts lives in
 
 ### Changed
 
+- Upgraded `/tools/sydney-clock` (animated With DST / No DST morph, anti-collision HTML-in-Canvas callout pills, year-wrapping countdown, day scrubber), `/tools/timezone-converter` (interactive 24h sky overlap scrubber + swap button + half-hour overlap fix), and `/tools/word-counter` (Svelte 5 runes + reading time / ~token stats).
+- Updated dependencies: Astro 7.4, `@astrojs/mdx` 8.1, `astro-embed` 0.14, Svelte 5.60, Bits UI 2.24, LayerChart 2.16, and `svelte-streamdown` 5.1 (routed `AgentChat.svelte` through `Markdown.svelte` wrapper).
 - Markdown now renders single newlines as `<br>` (Obsidian/GitHub style) via a
   custom Sätteri mdast plugin; plain `.md` files moved off the MDX pipeline onto
   Astro 7's native Rust markdown processor.

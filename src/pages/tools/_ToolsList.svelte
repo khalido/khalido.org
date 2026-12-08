@@ -17,6 +17,8 @@
     {
       name: "AI",
       tools: [
+        { name: "AI Models", url: "/tools/models", desc: "Live Vercel AI Gateway + OpenRouter catalogue — pricing, call estimator, provider tok/s & TTFT, ZDR, HN threads" },
+        { name: "Browser Transcribe", url: "/tools/transcribe", desc: "Local speech-to-text in the browser (Transformers.js, Parakeet.js, MoonshineJS) — live mic or files" },
         { name: "Research Agent", url: "/tools/research-agent", desc: "Papers (OpenAlex), Hacker News, trending ML, and page reading — browser-side", test: true },
         { name: "Oil Price Agent", url: "/tools/agent-test", desc: "Pi-agent + pi-ai running browser-side with OpenRouter", test: true },
         { name: "LayerChart Test", url: "/tools/layerchart-test", desc: "LayerChart 2.0 charts with the oil price dataset", test: true },
