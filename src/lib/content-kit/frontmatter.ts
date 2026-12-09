@@ -52,7 +52,7 @@ export const isoDateSchema = z.preprocess((val) => {
 export function stripMarkdownExcerpt(body: string, maxLen = 190): string {
 	const cleaned = body
 		.replace(/^:::ai[\s\S]*?^:::/gm, '')
-		.replace(/^::[a-z0-9_-]+\[[^\]]*\](?:\{[^}]*\})?$/gim, '')
+		.replace(/^[ \t]*<[A-Z][A-Za-z0-9]*[^>]*\/>[ \t]*$/gm, '')
 		.replace(/```[\s\S]*?```/g, '')
 		.replace(/^import .*$/gm, '')
 		.replace(/!\[[^\]]*\]\([^)]*\)/g, '')

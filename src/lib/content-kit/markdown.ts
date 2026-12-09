@@ -19,9 +19,14 @@ export interface MarkdownRendererOptions {
 	langAlias?: Record<string, string>;
 	/**
 	 * Convert fenced code blocks tagged with `run` / `live` (e.g. ```` ```js run title="Demo" ````)
-	 * into `{ type: 'embed', name: 'coderunner', props }` segments. Default: true
+	 * into `{ type: 'embed', name: 'CodeRunner', props }` segments. Default: true
 	 */
 	runnableCodeBlocks?: boolean;
+	/**
+	 * Parse standalone PascalCase MDX/MDsveX component tags (e.g. `<OilPriceChart />`,
+	 * `<QuickChart src="..." height={280} />`) into embed segments. Default: true
+	 */
+	jsxComponents?: boolean;
 }
 
 const DEFAULT_LANG_ALIAS: Record<string, string> = {
@@ -72,76 +77,179 @@ function decodeHtmlEntities(s: string): string {
 }
 
 /**
- * Parse lightweight key=value or boolean flag attributes on fences / directives:
- * e.g. `title="Oil Demo" collapsed height=320`
+ * Safely parse a `{...}` JSX/Svelte expression literal (number, boolean, null, string, JSON array/object).
+ * Never uses eval/Function.
  */
-function parseInlineProps(raw: string): Record<string, unknown> {
-	const props: Record<string, unknown> = {};
-	if (!raw.trim()) return props;
-	const tokenRe = /([a-zA-Z0-9_-]+)(?:=(?:"([^"]*)"|'([^']*)'|([^\s}]+)))?/g;
-	for (const match of raw.matchAll(tokenRe)) {
-		const key = match[1];
-		const val = match[2] ?? match[3] ?? match[4];
-		if (val === undefined) {
-			props[key] = true;
-		} else if (val === 'true') {
-			props[key] = true;
-		} else if (val === 'false') {
-			props[key] = false;
-		} else if (/^-?\d+(\.\d+)?$/.test(val)) {
-			props[key] = Number(val);
-		} else {
-			props[key] = val;
+function parseJsxExpr(raw: string): unknown {
+	const trimmed = raw.trim();
+	if (trimmed === 'true') return true;
+	if (trimmed === 'false') return false;
+	if (trimmed === 'null') return null;
+	if (/^-?\d+(\.\d+)?$/.test(trimmed)) return Number(trimmed);
+	// Single-quoted string literal
+	if (
+		(trimmed.startsWith("'") && trimmed.endsWith("'")) ||
+		(trimmed.startsWith('"') && trimmed.endsWith('"'))
+	) {
+		return trimmed.slice(1, -1);
+	}
+	try {
+		return JSON.parse(trimmed);
+	} catch {
+		// Allow simple JS object/array literals with single quotes
+		try {
+			const normalized = trimmed.replace(/'([^'\\]*)'/g, '"$1"');
+			return JSON.parse(normalized);
+		} catch {
+			return trimmed;
 		}
 	}
+}
+
+/**
+ * Parse MDX/Svelte-style component attributes and fence metadata:
+ *   `src="/data/oil.json" height={320} collapsed title='Oil'`
+ */
+function parseComponentProps(raw: string): Record<string, unknown> {
+	const props: Record<string, unknown> = {};
+	let i = 0;
+	const len = raw.length;
+
+	while (i < len) {
+		while (i < len && /\s/.test(raw[i])) i++;
+		if (i >= len) break;
+
+		const keyStart = i;
+		while (i < len && /[a-zA-Z0-9_-]/.test(raw[i])) i++;
+		const key = raw.slice(keyStart, i);
+		if (!key) {
+			i++;
+			continue;
+		}
+
+		while (i < len && /\s/.test(raw[i])) i++;
+		if (raw[i] !== '=') {
+			props[key] = true;
+			continue;
+		}
+		i++; // skip '='
+		while (i < len && /\s/.test(raw[i])) i++;
+
+		const ch = raw[i];
+		if (ch === '"' || ch === "'") {
+			const quote = ch;
+			i++;
+			let val = '';
+			while (i < len && raw[i] !== quote) {
+				if (raw[i] === '\\' && i + 1 < len) {
+					val += raw[i + 1];
+					i += 2;
+				} else {
+					val += raw[i++];
+				}
+			}
+			i++; // skip closing quote
+			props[key] = val;
+		} else if (ch === '{') {
+			i++;
+			let depth = 1;
+			const exprStart = i;
+			while (i < len && depth > 0) {
+				if (raw[i] === '{') depth++;
+				else if (raw[i] === '}') depth--;
+				i++;
+			}
+			const expr = raw.slice(exprStart, i - 1);
+			props[key] = parseJsxExpr(expr);
+		} else {
+			const valStart = i;
+			while (i < len && !/\s/.test(raw[i])) i++;
+			props[key] = parseJsxExpr(raw.slice(valStart, i));
+		}
+	}
+
 	return props;
 }
 
 /**
- * Extract runnable code fences (```js run ...```) and leaf embed directives (`::embed[name]{...}`)
- * before Sätteri compiles markdown, replacing them with stable HTML comment sentinels.
+ * Extract runnable code fences (```` ```js run ````) and standalone PascalCase MDX/MDsveX
+ * component tags (`<OilPriceChart />`, `<QuickChart src="..." height={280} />`) BEFORE
+ * Sätteri compiles markdown, leaving code fences untouched so examples never get hijacked.
  */
 function extractEmbeds(
 	markdown: string,
-	runnableCodeBlocks: boolean
+	runnableCodeBlocks: boolean,
+	jsxComponents: boolean
 ): {
 	markdown: string;
 	embeds: Array<{ name: string; props: Record<string, unknown> }>;
 } {
 	const embeds: Array<{ name: string; props: Record<string, unknown> }> = [];
-	let out = markdown;
+	const fenceRe = /^```([^\n]*)\r?\n([\s\S]*?)^```[ \t]*$/gm;
 
-	if (runnableCodeBlocks) {
-		// Match fenced JS/TS blocks whose info string contains `run` or `live`, e.g. ```js run title="Demo"
-		const runnableRe =
-			/^```(js|javascript|ts|typescript)\s+(?:run|live)(?:[ \t]+([^\n]*))?\r?\n([\s\S]*?)^```[ \t]*$/gm;
-		out = out.replace(runnableRe, (_full, lang: string, meta = '', code: string) => {
+	let out = '';
+	let lastIndex = 0;
+
+	const processProse = (chunk: string): string => {
+		if (!jsxComponents) return chunk;
+		// Match standalone PascalCase self-closing (`<Comp ... />`) or paired (`<Comp ...>...</Comp>`)
+		// tags on their own lines so inline code or lowercase HTML tags are never touched.
+		const pairedRe =
+			/^[ \t]*<([A-Z][A-Za-z0-9]*)((?:\s+(?:[^>"'{]*"[^"]*"|[^>"'{]*'[^']*'|[^>"'{]*\{[^}]*\}|[^>"'/])*?)?)[ \t]*>([\s\S]*?)<\/\1>[ \t]*$/gm;
+		let replaced = chunk.replace(
+			pairedRe,
+			(_full, name: string, rawAttrs = '', inner = '') => {
+				const idx = embeds.length;
+				const props = parseComponentProps(rawAttrs);
+				const content = inner.trim();
+				if (content) props.content = content;
+				embeds.push({ name, props });
+				return `\n\n<!--CK_EMBED:${idx}-->\n\n`;
+			}
+		);
+
+		const selfClosingRe =
+			/^[ \t]*<([A-Z][A-Za-z0-9]*)((?:\s+(?:[^>"'{]*"[^"]*"|[^>"'{]*'[^']*'|[^>"'{]*\{[^}]*\}|[^>"'/])*?)?)[ \t]*\/>[ \t]*$/gm;
+		replaced = replaced.replace(selfClosingRe, (_full, name: string, rawAttrs = '') => {
 			const idx = embeds.length;
-			const parsed = parseInlineProps(meta);
+			embeds.push({ name, props: parseComponentProps(rawAttrs) });
+			return `\n\n<!--CK_EMBED:${idx}-->\n\n`;
+		});
+
+		return replaced;
+	};
+
+	for (const match of markdown.matchAll(fenceRe)) {
+		const idx = match.index ?? 0;
+		out += processProse(markdown.slice(lastIndex, idx));
+
+		const info = (match[1] ?? '').trim();
+		const code = match[2] ?? '';
+		const runMatch = runnableCodeBlocks
+			? info.match(/^(js|javascript|ts|typescript)\s+(?:run|live)(?:\s+(.*))?$/)
+			: null;
+
+		if (runMatch) {
+			const embedIdx = embeds.length;
+			const parsed = parseComponentProps(runMatch[2] ?? '');
 			embeds.push({
-				name: 'coderunner',
+				name: 'CodeRunner',
 				props: {
 					code: code.trimEnd(),
-					lang,
+					lang: runMatch[1],
 					collapsed: false,
 					...parsed
 				}
 			});
-			return `\n\n<!--CK_EMBED:${idx}-->\n\n`;
-		});
+			out += `\n\n<!--CK_EMBED:${embedIdx}-->\n\n`;
+		} else {
+			out += match[0];
+		}
+
+		lastIndex = idx + match[0].length;
 	}
 
-	// Match standalone component embeds: `::embed[oil-chart]{height=320}` or `::component[name]`
-	const embedDirectiveRe = /^::(?:embed|component)\[([a-zA-Z0-9_-]+)\](?:\{([^}]*)\})?[ \t]*$/gm;
-	out = out.replace(embedDirectiveRe, (_full, name: string, rawAttrs = '') => {
-		const idx = embeds.length;
-		embeds.push({
-			name,
-			props: parseInlineProps(rawAttrs)
-		});
-		return `\n\n<!--CK_EMBED:${idx}-->\n\n`;
-	});
-
+	out += processProse(markdown.slice(lastIndex));
 	return { markdown: out, embeds };
 }
 
@@ -154,7 +262,6 @@ function splitSegments(
 	const segments: MarkdownSegment[] = [];
 	let lastIndex = 0;
 
-	// Sätteri may wrap comment sentinels in <p>...</p>; strip that wrapper when splitting
 	const wrappedSentinelRe = /(?:<p>)?<!--CK_EMBED:(\d+)-->(?:<\/p>)?/g;
 	for (const match of html.matchAll(wrappedSentinelRe)) {
 		const idx = match.index ?? 0;
@@ -240,6 +347,7 @@ export function createMarkdownRenderer(options: MarkdownRendererOptions = {}) {
 	const useAiBlocks = options.aiBlocks ?? true;
 	const theme = options.theme ?? 'github-light';
 	const runnableCodeBlocks = options.runnableCodeBlocks ?? true;
+	const jsxComponents = options.jsxComponents ?? true;
 	const langAlias = { ...DEFAULT_LANG_ALIAS, ...options.langAlias };
 
 	const mdastPlugins = [
@@ -297,7 +405,11 @@ export function createMarkdownRenderer(options: MarkdownRendererOptions = {}) {
 	}
 
 	return async function render(bodyMarkdown: string): Promise<RenderedMarkdown> {
-		const { markdown: preprocessed, embeds } = extractEmbeds(bodyMarkdown, runnableCodeBlocks);
+		const { markdown: preprocessed, embeds } = extractEmbeds(
+			bodyMarkdown,
+			runnableCodeBlocks,
+			jsxComponents
+		);
 
 		const result = markdownToHtml(preprocessed, {
 			features: {
@@ -311,7 +423,6 @@ export function createMarkdownRenderer(options: MarkdownRendererOptions = {}) {
 		const highlighted = await highlightCodeBlocks(result.html);
 		const { html, headings } = addHeadingIds(highlighted);
 		const segments = splitSegments(html, embeds);
-		// Strip raw embed comments from flat html fallback
 		const cleanHtml = embeds.length ? html.replace(EMBED_SENTINEL_RE, '') : html;
 
 		return { html: cleanHtml, headings, segments };

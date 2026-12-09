@@ -2,6 +2,7 @@
 	import { browser } from '$app/env';
 	import ArticleLayout from '#lib/components/ArticleLayout.svelte';
 	import CodeRunner from '#lib/components/CodeRunner.svelte';
+	import QuickChart from '#lib/components/QuickChart.svelte';
 	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();
@@ -19,6 +20,8 @@
 	const headings = [
 		{ depth: 2, slug: 'fibonacci-sequence', text: 'Fibonacci sequence' },
 		{ depth: 2, slug: 'interactive-chart-with-inputs', text: 'Interactive chart with Inputs' },
+		{ depth: 2, slug: 'reactive-cells-and-tables', text: 'Reactive cells & tables' },
+		{ depth: 2, slug: 'quickchart-component', text: 'QuickChart component' },
 		{ depth: 2, slug: 'csv-data', text: 'CSV data' }
 	];
 
@@ -48,6 +51,18 @@ return Plot.plot({
     showDots.value ? Plot.dot(data, { x: "x", y: "y", fill: color.value, r: 2 }) : null,
   ].filter(Boolean),
 });`;
+
+	const sharedCellA = `const months = Inputs.slider(6, 48, { value: 18, label: "Months", step: 6 });
+const data = await fetchJson("/data/oil/prices.json");
+const slice = data.brent.filter((d) => d.value !== null).slice(-months.value);
+cells.oilSlice = slice;
+console.log(\`Published \${slice.length} months (avg $\${stats.mean(slice.map((d) => d.value)).toFixed(2)})\`);`;
+
+	const sharedCellB = `const slice = cells.oilSlice ?? [];
+return Inputs.table(
+  [...slice].reverse().map((d) => ({ Date: d.date, "Brent ($/bbl)": d.value })),
+  { maxRows: 8 }
+);`;
 
 	const csvCode = `const res = await fetch("https://raw.githubusercontent.com/datasets/oil-prices/refs/heads/main/data/brent-daily.csv");
 const oil = csvParse(await res.text(), autoType);
@@ -83,6 +98,27 @@ return Plot.plot({
 	{@html data.inputsAiHtml}
 	{#if browser}
 		<CodeRunner collapsed={false} code={plotCode} />
+	{/if}
+
+	<h2 id="reactive-cells-and-tables">Reactive cells &amp; tables</h2>
+	{#if browser}
+		<CodeRunner collapsed={false} title="Cell A — fetchJson + cells.oilSlice" code={sharedCellA} />
+		<CodeRunner collapsed={false} title="Cell B — reacts automatically + Inputs.table" code={sharedCellB} />
+	{/if}
+
+	<h2 id="quickchart-component">QuickChart component</h2>
+	{#if browser}
+		<QuickChart
+			src="/data/oil/prices.json"
+			path="brent"
+			x="date"
+			y="value"
+			type="area"
+			limit={60}
+			yPrefix="$"
+			title="Brent crude (last 5 years, nominal)"
+			subtitle="Drop-in <QuickChart /> powered by LayerChart 2.16"
+		/>
 	{/if}
 
 	<h2 id="csv-data">CSV data</h2>
