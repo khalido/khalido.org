@@ -1,0 +1,5 @@
+/tools/transcribe
+  Referrer-Policy: no-referrer
+
+/_app/immutable/workers/*
+  Referrer-Policy: no-referrer

@@ -1,0 +1,14 @@
+{
+	"$schema": "./node_modules/wrangler/config-schema.json",
+	"name": "khalido-org",
+	"compatibility_date": "2026-12-08",
+	"compatibility_flags": ["nodejs_als"],
+	"main": ".svelte-kit/cloudflare/_worker.js",
+	"assets": {
+		"binding": "ASSETS",
+		"directory": ".svelte-kit/cloudflare",
+		"html_handling": "drop-trailing-slash"
+	},
+	"workers_dev": true,
+	"preview_urls": true
+}
