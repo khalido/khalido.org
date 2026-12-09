@@ -1,3 +1,4 @@
+import { dev } from '$app/env';
 import { error } from '@sveltejs/kit';
 import { getDrawerEntries, getRenderedEntry } from '#lib/server/content.ts';
 import type { EntryGenerator, PageServerLoad } from './$types';
@@ -11,7 +12,7 @@ export const entries: EntryGenerator = () => {
 };
 
 export const load: PageServerLoad = async ({ params }) => {
-	const post = await getRenderedEntry('posts', params.slug);
+	const post = await getRenderedEntry('posts', params.slug, { includeDrafts: dev });
 	if (!post) error(404, 'Post not found');
 	return { post };
 };

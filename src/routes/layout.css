@@ -3,6 +3,7 @@
 @plugin '@tailwindcss/typography';
 @source '../../node_modules/svelte-streamdown/dist/**/*';
 @source '../../node_modules/layerchart/dist/**/*';
+@source '../../content/**/*.svelte';
 
 @custom-variant dark (&:is(.dark *));
 

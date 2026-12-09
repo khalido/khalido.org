@@ -1,0 +1,6670 @@
+{
+  "generatedAt": "2026-12-09",
+  "sources": {
+    "oecd": {
+      "name": "OECD Analytical House Prices (HPI_YDH, 2015=100)",
+      "url": "https://sdmx.oecd.org/public/rest/data/OECD.ECO.MPD,DSD_AN_HOUSE_PRICES@DF_HOUSE_PRICES,1.0/",
+      "latestPeriod": "2026-Q3"
+    },
+    "grattan": {
+      "name": "Grattan Institute 2026 Budget Cheat Sheet (May 2026, HILDA in 2026 AUD)",
+      "url": "https://grattan.edu.au/news/what-do-australians-earn-and-own-grattan-institutes-2026-budget-cheat-sheet-has-the-answers/"
+    },
+    "demographia": {
+      "name": "Demographia International Housing Affordability (2026 Edition, Q3 2025 data)",
+      "url": "https://www.fcpp.org/wp-content/uploads/Demographia2026.pdf"
+    },
+    "cotality": {
+      "name": "Cotality (formerly CoreLogic) Home Value Index (Nov 2026)",
+      "url": "https://www.cotality.com/"
+    },
+    "abs": {
+      "name": "ABS Total Value of Dwellings (Sep Qtr 2026, rel. 1 Dec 2026)",
+      "url": "https://www.abs.gov.au/statistics/economy/price-indexes-and-inflation/total-value-dwellings/latest-release"
+    }
+  },
+  "incomePercentiles": [
+    {
+      "p": 10,
+      "gross": 32000,
+      "disposable": 32000,
+      "reported": true
+    },
+    {
+      "p": 20,
+      "gross": 53000,
+      "disposable": 51000,
+      "reported": true
+    },
+    {
+      "p": 25,
+      "gross": 62000,
+      "disposable": 58000,
+      "reported": false
+    },
+    {
+      "p": 50,
+      "gross": 127000,
+      "disposable": 106000,
+      "reported": true
+    },
+    {
+      "p": 75,
+      "gross": 211000,
+      "disposable": 168000,
+      "reported": false
+    },
+    {
+      "p": 80,
+      "gross": 233000,
+      "disposable": 183000,
+      "reported": true
+    },
+    {
+      "p": 90,
+      "gross": 310000,
+      "disposable": 235000,
+      "reported": true
+    },
+    {
+      "p": 95,
+      "gross": 387000,
+      "disposable": 292000,
+      "reported": true
+    }
+  ],
+  "sydneyIncomeMultiplier": 1.19,
+  "houseBenchmarks": [
+    {
+      "id": "melb-dwelling",
+      "label": "Melbourne dwelling (median)",
+      "price": 767581,
+      "tier": "verified",
+      "source": "Cotality HVI Nov 2026"
+    },
+    {
+      "id": "syd-unit",
+      "label": "Sydney unit (median)",
+      "price": 850696,
+      "tier": "verified",
+      "source": "Cotality HVI Nov 2026"
+    },
+    {
+      "id": "aus-dwelling",
+      "label": "Australia dwelling (median)",
+      "price": 867834,
+      "tier": "verified",
+      "source": "Cotality HVI Nov 2026 (down 8.5% from Apr 2026 peak)"
+    },
+    {
+      "id": "syd-dwelling",
+      "label": "Sydney dwelling (median)",
+      "price": 1153298,
+      "tier": "verified",
+      "source": "Cotality HVI Nov 2026 (down 11.9% from Feb 2026 peak)"
+    },
+    {
+      "id": "syd-house",
+      "label": "Sydney house (median, Nov 2026)",
+      "price": 1403117,
+      "tier": "verified",
+      "source": "Cotality HVI Nov 2026 (down 13.6% from Feb 2026 peak)"
+    },
+    {
+      "id": "syd-house-peak",
+      "label": "Sydney house (Feb 2026 peak)",
+      "price": 1624500,
+      "tier": "verified",
+      "source": "Cotality HVI Feb 2026 peak"
+    },
+    {
+      "id": "syd-upper-q",
+      "label": "Sydney upper-quartile house (~75th)",
+      "price": 2100000,
+      "tier": "illustrative",
+      "source": "Illustrative 2026 market tier (exact quartiles paywalled)"
+    },
+    {
+      "id": "syd-top-10",
+      "label": "Sydney prestige house (~90th)",
+      "price": 3400000,
+      "tier": "illustrative",
+      "source": "Illustrative 2026 market tier (exact deciles paywalled)"
+    }
+  ],
+  "demographiaBenchmarks": [
+    {
+      "id": "usa",
+      "label": "United States",
+      "multiple": 4.5,
+      "kind": "country"
+    },
+    {
+      "id": "aus-tx",
+      "label": "Austin, TX",
+      "multiple": 4.6,
+      "kind": "city"
+    },
+    {
+      "id": "gbr",
+      "label": "United Kingdom",
+      "multiple": 5.2,
+      "kind": "country"
+    },
+    {
+      "id": "can",
+      "label": "Canada",
+      "multiple": 5.4,
+      "kind": "country"
+    },
+    {
+      "id": "ny",
+      "label": "New York",
+      "multiple": 7.5,
+      "kind": "city"
+    },
+    {
+      "id": "nzl",
+      "label": "New Zealand (Auckland)",
+      "multiple": 7.7,
+      "kind": "country"
+    },
+    {
+      "id": "lon",
+      "label": "London",
+      "multiple": 8.5,
+      "kind": "city"
+    },
+    {
+      "id": "mel",
+      "label": "Melbourne",
+      "multiple": 9.5,
+      "kind": "aus-city"
+    },
+    {
+      "id": "aus",
+      "label": "Australia (major markets)",
+      "multiple": 9.9,
+      "kind": "aus-country"
+    },
+    {
+      "id": "van",
+      "label": "Vancouver",
+      "multiple": 10.8,
+      "kind": "city"
+    },
+    {
+      "id": "syd",
+      "label": "Sydney",
+      "multiple": 14,
+      "kind": "aus-city"
+    },
+    {
+      "id": "hk",
+      "label": "Hong Kong",
+      "multiple": 14.1,
+      "kind": "city"
+    }
+  ],
+  "history": {
+    "anchorNote": "OECD quarterly Price-to-Income index (HPI_YDH, 1975–2026-Q3) scaled to Demographia 2026 Q3-2025 multiples (Australia = 9.9x, Sydney = 14.0x).",
+    "peak": {
+      "period": "2026-Q1",
+      "date": "2026-01-01",
+      "oecdIndex": 125.6,
+      "ausMultiple": 10.23,
+      "sydneyMultiple": 14.46
+    },
+    "latest": {
+      "period": "2026-Q3",
+      "date": "2026-07-01",
+      "oecdIndex": 118.15,
+      "ausMultiple": 9.62,
+      "sydneyMultiple": 13.61
+    },
+    "equivalentPast": {
+      "period": "2025-Q1",
+      "date": "2025-01-01",
+      "oecdIndex": 117.62,
+      "ausMultiple": 9.58,
+      "sydneyMultiple": 13.55
+    },
+    "australia": [
+      {
+        "period": "1980-Q1",
+        "date": "1980-01-01",
+        "oecdIndex": 54.24,
+        "ausMultiple": 4.42,
+        "sydneyMultiple": 6.25
+      },
+      {
+        "period": "1980-Q2",
+        "date": "1980-04-01",
+        "oecdIndex": 54.23,
+        "ausMultiple": 4.42,
+        "sydneyMultiple": 6.25
+      },
+      {
+        "period": "1980-Q3",
+        "date": "1980-07-01",
+        "oecdIndex": 55.83,
+        "ausMultiple": 4.55,
+        "sydneyMultiple": 6.43
+      },
+      {
+        "period": "1980-Q4",
+        "date": "1980-10-01",
+        "oecdIndex": 56.07,
+        "ausMultiple": 4.57,
+        "sydneyMultiple": 6.46
+      },
+      {
+        "period": "1981-Q1",
+        "date": "1981-01-01",
+        "oecdIndex": 58.02,
+        "ausMultiple": 4.72,
+        "sydneyMultiple": 6.68
+      },
+      {
+        "period": "1981-Q2",
+        "date": "1981-04-01",
+        "oecdIndex": 56.96,
+        "ausMultiple": 4.64,
+        "sydneyMultiple": 6.56
+      },
+      {
+        "period": "1981-Q3",
+        "date": "1981-07-01",
+        "oecdIndex": 55.77,
+        "ausMultiple": 4.54,
+        "sydneyMultiple": 6.42
+      },
+      {
+        "period": "1981-Q4",
+        "date": "1981-10-01",
+        "oecdIndex": 56.51,
+        "ausMultiple": 4.6,
+        "sydneyMultiple": 6.51
+      },
+      {
+        "period": "1982-Q1",
+        "date": "1982-01-01",
+        "oecdIndex": 54.55,
+        "ausMultiple": 4.44,
+        "sydneyMultiple": 6.28
+      },
+      {
+        "period": "1982-Q2",
+        "date": "1982-04-01",
+        "oecdIndex": 53.35,
+        "ausMultiple": 4.34,
+        "sydneyMultiple": 6.14
+      },
+      {
+        "period": "1982-Q3",
+        "date": "1982-07-01",
+        "oecdIndex": 53.08,
+        "ausMultiple": 4.32,
+        "sydneyMultiple": 6.11
+      },
+      {
+        "period": "1982-Q4",
+        "date": "1982-10-01",
+        "oecdIndex": 51.71,
+        "ausMultiple": 4.21,
+        "sydneyMultiple": 5.95
+      },
+      {
+        "period": "1983-Q1",
+        "date": "1983-01-01",
+        "oecdIndex": 51.44,
+        "ausMultiple": 4.19,
+        "sydneyMultiple": 5.92
+      },
+      {
+        "period": "1983-Q2",
+        "date": "1983-04-01",
+        "oecdIndex": 53.83,
+        "ausMultiple": 4.38,
+        "sydneyMultiple": 6.2
+      },
+      {
+        "period": "1983-Q3",
+        "date": "1983-07-01",
+        "oecdIndex": 50.3,
+        "ausMultiple": 4.1,
+        "sydneyMultiple": 5.79
+      },
+      {
+        "period": "1983-Q4",
+        "date": "1983-10-01",
+        "oecdIndex": 52.56,
+        "ausMultiple": 4.28,
+        "sydneyMultiple": 6.05
+      },
+      {
+        "period": "1984-Q1",
+        "date": "1984-01-01",
+        "oecdIndex": 52.37,
+        "ausMultiple": 4.26,
+        "sydneyMultiple": 6.03
+      },
+      {
+        "period": "1984-Q2",
+        "date": "1984-04-01",
+        "oecdIndex": 52.24,
+        "ausMultiple": 4.25,
+        "sydneyMultiple": 6.02
+      },
+      {
+        "period": "1984-Q3",
+        "date": "1984-07-01",
+        "oecdIndex": 55.29,
+        "ausMultiple": 4.5,
+        "sydneyMultiple": 6.37
+      },
+      {
+        "period": "1984-Q4",
+        "date": "1984-10-01",
+        "oecdIndex": 53.91,
+        "ausMultiple": 4.39,
+        "sydneyMultiple": 6.21
+      },
+      {
+        "period": "1985-Q1",
+        "date": "1985-01-01",
+        "oecdIndex": 55.07,
+        "ausMultiple": 4.48,
+        "sydneyMultiple": 6.34
+      },
+      {
+        "period": "1985-Q2",
+        "date": "1985-04-01",
+        "oecdIndex": 55.22,
+        "ausMultiple": 4.5,
+        "sydneyMultiple": 6.36
+      },
+      {
+        "period": "1985-Q3",
+        "date": "1985-07-01",
+        "oecdIndex": 56.32,
+        "ausMultiple": 4.59,
+        "sydneyMultiple": 6.49
+      },
+      {
+        "period": "1985-Q4",
+        "date": "1985-10-01",
+        "oecdIndex": 55.16,
+        "ausMultiple": 4.49,
+        "sydneyMultiple": 6.35
+      },
+      {
+        "period": "1986-Q1",
+        "date": "1986-01-01",
+        "oecdIndex": 54.95,
+        "ausMultiple": 4.47,
+        "sydneyMultiple": 6.33
+      },
+      {
+        "period": "1986-Q2",
+        "date": "1986-04-01",
+        "oecdIndex": 56.12,
+        "ausMultiple": 4.57,
+        "sydneyMultiple": 6.46
+      },
+      {
+        "period": "1986-Q3",
+        "date": "1986-07-01",
+        "oecdIndex": 55.88,
+        "ausMultiple": 4.55,
+        "sydneyMultiple": 6.44
+      },
+      {
+        "period": "1986-Q4",
+        "date": "1986-10-01",
+        "oecdIndex": 54.57,
+        "ausMultiple": 4.44,
+        "sydneyMultiple": 6.28
+      },
+      {
+        "period": "1987-Q1",
+        "date": "1987-01-01",
+        "oecdIndex": 55.19,
+        "ausMultiple": 4.49,
+        "sydneyMultiple": 6.36
+      },
+      {
+        "period": "1987-Q2",
+        "date": "1987-04-01",
+        "oecdIndex": 54.48,
+        "ausMultiple": 4.44,
+        "sydneyMultiple": 6.27
+      },
+      {
+        "period": "1987-Q3",
+        "date": "1987-07-01",
+        "oecdIndex": 53.99,
+        "ausMultiple": 4.4,
+        "sydneyMultiple": 6.22
+      },
+      {
+        "period": "1987-Q4",
+        "date": "1987-10-01",
+        "oecdIndex": 56.45,
+        "ausMultiple": 4.6,
+        "sydneyMultiple": 6.5
+      },
+      {
+        "period": "1988-Q1",
+        "date": "1988-01-01",
+        "oecdIndex": 56.76,
+        "ausMultiple": 4.62,
+        "sydneyMultiple": 6.54
+      },
+      {
+        "period": "1988-Q2",
+        "date": "1988-04-01",
+        "oecdIndex": 58.77,
+        "ausMultiple": 4.79,
+        "sydneyMultiple": 6.77
+      },
+      {
+        "period": "1988-Q3",
+        "date": "1988-07-01",
+        "oecdIndex": 64.45,
+        "ausMultiple": 5.25,
+        "sydneyMultiple": 7.42
+      },
+      {
+        "period": "1988-Q4",
+        "date": "1988-10-01",
+        "oecdIndex": 67.27,
+        "ausMultiple": 5.48,
+        "sydneyMultiple": 7.75
+      },
+      {
+        "period": "1989-Q1",
+        "date": "1989-01-01",
+        "oecdIndex": 70.56,
+        "ausMultiple": 5.75,
+        "sydneyMultiple": 8.13
+      },
+      {
+        "period": "1989-Q2",
+        "date": "1989-04-01",
+        "oecdIndex": 70.31,
+        "ausMultiple": 5.73,
+        "sydneyMultiple": 8.1
+      },
+      {
+        "period": "1989-Q3",
+        "date": "1989-07-01",
+        "oecdIndex": 71.23,
+        "ausMultiple": 5.8,
+        "sydneyMultiple": 8.2
+      },
+      {
+        "period": "1989-Q4",
+        "date": "1989-10-01",
+        "oecdIndex": 66.84,
+        "ausMultiple": 5.44,
+        "sydneyMultiple": 7.7
+      },
+      {
+        "period": "1990-Q1",
+        "date": "1990-01-01",
+        "oecdIndex": 66.21,
+        "ausMultiple": 5.39,
+        "sydneyMultiple": 7.62
+      },
+      {
+        "period": "1990-Q2",
+        "date": "1990-04-01",
+        "oecdIndex": 66.68,
+        "ausMultiple": 5.43,
+        "sydneyMultiple": 7.68
+      },
+      {
+        "period": "1990-Q3",
+        "date": "1990-07-01",
+        "oecdIndex": 66.09,
+        "ausMultiple": 5.38,
+        "sydneyMultiple": 7.61
+      },
+      {
+        "period": "1990-Q4",
+        "date": "1990-10-01",
+        "oecdIndex": 64.28,
+        "ausMultiple": 5.23,
+        "sydneyMultiple": 7.4
+      },
+      {
+        "period": "1991-Q1",
+        "date": "1991-01-01",
+        "oecdIndex": 66.03,
+        "ausMultiple": 5.38,
+        "sydneyMultiple": 7.6
+      },
+      {
+        "period": "1991-Q2",
+        "date": "1991-04-01",
+        "oecdIndex": 66.12,
+        "ausMultiple": 5.38,
+        "sydneyMultiple": 7.61
+      },
+      {
+        "period": "1991-Q3",
+        "date": "1991-07-01",
+        "oecdIndex": 67.86,
+        "ausMultiple": 5.53,
+        "sydneyMultiple": 7.81
+      },
+      {
+        "period": "1991-Q4",
+        "date": "1991-10-01",
+        "oecdIndex": 67.92,
+        "ausMultiple": 5.53,
+        "sydneyMultiple": 7.82
+      },
+      {
+        "period": "1992-Q1",
+        "date": "1992-01-01",
+        "oecdIndex": 66.28,
+        "ausMultiple": 5.4,
+        "sydneyMultiple": 7.63
+      },
+      {
+        "period": "1992-Q2",
+        "date": "1992-04-01",
+        "oecdIndex": 66.45,
+        "ausMultiple": 5.41,
+        "sydneyMultiple": 7.65
+      },
+      {
+        "period": "1992-Q3",
+        "date": "1992-07-01",
+        "oecdIndex": 65.38,
+        "ausMultiple": 5.32,
+        "sydneyMultiple": 7.53
+      },
+      {
+        "period": "1992-Q4",
+        "date": "1992-10-01",
+        "oecdIndex": 65.94,
+        "ausMultiple": 5.37,
+        "sydneyMultiple": 7.59
+      },
+      {
+        "period": "1993-Q1",
+        "date": "1993-01-01",
+        "oecdIndex": 66.21,
+        "ausMultiple": 5.39,
+        "sydneyMultiple": 7.62
+      },
+      {
+        "period": "1993-Q2",
+        "date": "1993-04-01",
+        "oecdIndex": 65.49,
+        "ausMultiple": 5.33,
+        "sydneyMultiple": 7.54
+      },
+      {
+        "period": "1993-Q3",
+        "date": "1993-07-01",
+        "oecdIndex": 66.32,
+        "ausMultiple": 5.4,
+        "sydneyMultiple": 7.64
+      },
+      {
+        "period": "1993-Q4",
+        "date": "1993-10-01",
+        "oecdIndex": 66.1,
+        "ausMultiple": 5.38,
+        "sydneyMultiple": 7.61
+      },
+      {
+        "period": "1994-Q1",
+        "date": "1994-01-01",
+        "oecdIndex": 65.57,
+        "ausMultiple": 5.34,
+        "sydneyMultiple": 7.55
+      },
+      {
+        "period": "1994-Q2",
+        "date": "1994-04-01",
+        "oecdIndex": 64.85,
+        "ausMultiple": 5.28,
+        "sydneyMultiple": 7.47
+      },
+      {
+        "period": "1994-Q3",
+        "date": "1994-07-01",
+        "oecdIndex": 66.14,
+        "ausMultiple": 5.39,
+        "sydneyMultiple": 7.62
+      },
+      {
+        "period": "1994-Q4",
+        "date": "1994-10-01",
+        "oecdIndex": 64.94,
+        "ausMultiple": 5.29,
+        "sydneyMultiple": 7.48
+      },
+      {
+        "period": "1995-Q1",
+        "date": "1995-01-01",
+        "oecdIndex": 65.02,
+        "ausMultiple": 5.29,
+        "sydneyMultiple": 7.49
+      },
+      {
+        "period": "1995-Q2",
+        "date": "1995-04-01",
+        "oecdIndex": 64.13,
+        "ausMultiple": 5.22,
+        "sydneyMultiple": 7.39
+      },
+      {
+        "period": "1995-Q3",
+        "date": "1995-07-01",
+        "oecdIndex": 62.9,
+        "ausMultiple": 5.12,
+        "sydneyMultiple": 7.24
+      },
+      {
+        "period": "1995-Q4",
+        "date": "1995-10-01",
+        "oecdIndex": 62.02,
+        "ausMultiple": 5.05,
+        "sydneyMultiple": 7.14
+      },
+      {
+        "period": "1996-Q1",
+        "date": "1996-01-01",
+        "oecdIndex": 61.35,
+        "ausMultiple": 5,
+        "sydneyMultiple": 7.07
+      },
+      {
+        "period": "1996-Q2",
+        "date": "1996-04-01",
+        "oecdIndex": 60.96,
+        "ausMultiple": 4.96,
+        "sydneyMultiple": 7.02
+      },
+      {
+        "period": "1996-Q3",
+        "date": "1996-07-01",
+        "oecdIndex": 60.98,
+        "ausMultiple": 4.97,
+        "sydneyMultiple": 7.02
+      },
+      {
+        "period": "1996-Q4",
+        "date": "1996-10-01",
+        "oecdIndex": 60.32,
+        "ausMultiple": 4.91,
+        "sydneyMultiple": 6.95
+      },
+      {
+        "period": "1997-Q1",
+        "date": "1997-01-01",
+        "oecdIndex": 60.36,
+        "ausMultiple": 4.92,
+        "sydneyMultiple": 6.95
+      },
+      {
+        "period": "1997-Q2",
+        "date": "1997-04-01",
+        "oecdIndex": 60.33,
+        "ausMultiple": 4.91,
+        "sydneyMultiple": 6.95
+      },
+      {
+        "period": "1997-Q3",
+        "date": "1997-07-01",
+        "oecdIndex": 61.33,
+        "ausMultiple": 4.99,
+        "sydneyMultiple": 7.06
+      },
+      {
+        "period": "1997-Q4",
+        "date": "1997-10-01",
+        "oecdIndex": 62.36,
+        "ausMultiple": 5.08,
+        "sydneyMultiple": 7.18
+      },
+      {
+        "period": "1998-Q1",
+        "date": "1998-01-01",
+        "oecdIndex": 64.34,
+        "ausMultiple": 5.24,
+        "sydneyMultiple": 7.41
+      },
+      {
+        "period": "1998-Q2",
+        "date": "1998-04-01",
+        "oecdIndex": 64.99,
+        "ausMultiple": 5.29,
+        "sydneyMultiple": 7.48
+      },
+      {
+        "period": "1998-Q3",
+        "date": "1998-07-01",
+        "oecdIndex": 63.85,
+        "ausMultiple": 5.2,
+        "sydneyMultiple": 7.35
+      },
+      {
+        "period": "1998-Q4",
+        "date": "1998-10-01",
+        "oecdIndex": 65.67,
+        "ausMultiple": 5.35,
+        "sydneyMultiple": 7.56
+      },
+      {
+        "period": "1999-Q1",
+        "date": "1999-01-01",
+        "oecdIndex": 66.26,
+        "ausMultiple": 5.4,
+        "sydneyMultiple": 7.63
+      },
+      {
+        "period": "1999-Q2",
+        "date": "1999-04-01",
+        "oecdIndex": 64.98,
+        "ausMultiple": 5.29,
+        "sydneyMultiple": 7.48
+      },
+      {
+        "period": "1999-Q3",
+        "date": "1999-07-01",
+        "oecdIndex": 66.62,
+        "ausMultiple": 5.43,
+        "sydneyMultiple": 7.67
+      },
+      {
+        "period": "1999-Q4",
+        "date": "1999-10-01",
+        "oecdIndex": 67.43,
+        "ausMultiple": 5.49,
+        "sydneyMultiple": 7.77
+      },
+      {
+        "period": "2000-Q1",
+        "date": "2000-01-01",
+        "oecdIndex": 68.14,
+        "ausMultiple": 5.55,
+        "sydneyMultiple": 7.85
+      },
+      {
+        "period": "2000-Q2",
+        "date": "2000-04-01",
+        "oecdIndex": 70.75,
+        "ausMultiple": 5.76,
+        "sydneyMultiple": 8.15
+      },
+      {
+        "period": "2000-Q3",
+        "date": "2000-07-01",
+        "oecdIndex": 65.1,
+        "ausMultiple": 5.3,
+        "sydneyMultiple": 7.5
+      },
+      {
+        "period": "2000-Q4",
+        "date": "2000-10-01",
+        "oecdIndex": 68.39,
+        "ausMultiple": 5.57,
+        "sydneyMultiple": 7.88
+      },
+      {
+        "period": "2001-Q1",
+        "date": "2001-01-01",
+        "oecdIndex": 68.51,
+        "ausMultiple": 5.58,
+        "sydneyMultiple": 7.89
+      },
+      {
+        "period": "2001-Q2",
+        "date": "2001-04-01",
+        "oecdIndex": 69.22,
+        "ausMultiple": 5.64,
+        "sydneyMultiple": 7.97
+      },
+      {
+        "period": "2001-Q3",
+        "date": "2001-07-01",
+        "oecdIndex": 71.44,
+        "ausMultiple": 5.82,
+        "sydneyMultiple": 8.23
+      },
+      {
+        "period": "2001-Q4",
+        "date": "2001-10-01",
+        "oecdIndex": 71.17,
+        "ausMultiple": 5.8,
+        "sydneyMultiple": 8.2
+      },
+      {
+        "period": "2002-Q1",
+        "date": "2002-01-01",
+        "oecdIndex": 74.75,
+        "ausMultiple": 6.09,
+        "sydneyMultiple": 8.61
+      },
+      {
+        "period": "2002-Q2",
+        "date": "2002-04-01",
+        "oecdIndex": 82.03,
+        "ausMultiple": 6.68,
+        "sydneyMultiple": 9.45
+      },
+      {
+        "period": "2002-Q3",
+        "date": "2002-07-01",
+        "oecdIndex": 83.83,
+        "ausMultiple": 6.83,
+        "sydneyMultiple": 9.65
+      },
+      {
+        "period": "2002-Q4",
+        "date": "2002-10-01",
+        "oecdIndex": 85.84,
+        "ausMultiple": 6.99,
+        "sydneyMultiple": 9.89
+      },
+      {
+        "period": "2003-Q1",
+        "date": "2003-01-01",
+        "oecdIndex": 87.25,
+        "ausMultiple": 7.11,
+        "sydneyMultiple": 10.05
+      },
+      {
+        "period": "2003-Q2",
+        "date": "2003-04-01",
+        "oecdIndex": 90.58,
+        "ausMultiple": 7.38,
+        "sydneyMultiple": 10.43
+      },
+      {
+        "period": "2003-Q3",
+        "date": "2003-07-01",
+        "oecdIndex": 95.02,
+        "ausMultiple": 7.74,
+        "sydneyMultiple": 10.94
+      },
+      {
+        "period": "2003-Q4",
+        "date": "2003-10-01",
+        "oecdIndex": 95.91,
+        "ausMultiple": 7.81,
+        "sydneyMultiple": 11.04
+      },
+      {
+        "period": "2004-Q1",
+        "date": "2004-01-01",
+        "oecdIndex": 95.05,
+        "ausMultiple": 7.74,
+        "sydneyMultiple": 10.95
+      },
+      {
+        "period": "2004-Q2",
+        "date": "2004-04-01",
+        "oecdIndex": 90.11,
+        "ausMultiple": 7.34,
+        "sydneyMultiple": 10.38
+      },
+      {
+        "period": "2004-Q3",
+        "date": "2004-07-01",
+        "oecdIndex": 91.28,
+        "ausMultiple": 7.43,
+        "sydneyMultiple": 10.51
+      },
+      {
+        "period": "2004-Q4",
+        "date": "2004-10-01",
+        "oecdIndex": 89.98,
+        "ausMultiple": 7.33,
+        "sydneyMultiple": 10.36
+      },
+      {
+        "period": "2005-Q1",
+        "date": "2005-01-01",
+        "oecdIndex": 89.86,
+        "ausMultiple": 7.32,
+        "sydneyMultiple": 10.35
+      },
+      {
+        "period": "2005-Q2",
+        "date": "2005-04-01",
+        "oecdIndex": 88.26,
+        "ausMultiple": 7.19,
+        "sydneyMultiple": 10.16
+      },
+      {
+        "period": "2005-Q3",
+        "date": "2005-07-01",
+        "oecdIndex": 87.65,
+        "ausMultiple": 7.14,
+        "sydneyMultiple": 10.09
+      },
+      {
+        "period": "2005-Q4",
+        "date": "2005-10-01",
+        "oecdIndex": 89.24,
+        "ausMultiple": 7.27,
+        "sydneyMultiple": 10.28
+      },
+      {
+        "period": "2006-Q1",
+        "date": "2006-01-01",
+        "oecdIndex": 89.51,
+        "ausMultiple": 7.29,
+        "sydneyMultiple": 10.31
+      },
+      {
+        "period": "2006-Q2",
+        "date": "2006-04-01",
+        "oecdIndex": 91.83,
+        "ausMultiple": 7.48,
+        "sydneyMultiple": 10.58
+      },
+      {
+        "period": "2006-Q3",
+        "date": "2006-07-01",
+        "oecdIndex": 89.95,
+        "ausMultiple": 7.33,
+        "sydneyMultiple": 10.36
+      },
+      {
+        "period": "2006-Q4",
+        "date": "2006-10-01",
+        "oecdIndex": 89.44,
+        "ausMultiple": 7.28,
+        "sydneyMultiple": 10.3
+      },
+      {
+        "period": "2007-Q1",
+        "date": "2007-01-01",
+        "oecdIndex": 89.27,
+        "ausMultiple": 7.27,
+        "sydneyMultiple": 10.28
+      },
+      {
+        "period": "2007-Q2",
+        "date": "2007-04-01",
+        "oecdIndex": 90.23,
+        "ausMultiple": 7.35,
+        "sydneyMultiple": 10.39
+      },
+      {
+        "period": "2007-Q3",
+        "date": "2007-07-01",
+        "oecdIndex": 93.32,
+        "ausMultiple": 7.6,
+        "sydneyMultiple": 10.75
+      },
+      {
+        "period": "2007-Q4",
+        "date": "2007-10-01",
+        "oecdIndex": 94.57,
+        "ausMultiple": 7.7,
+        "sydneyMultiple": 10.89
+      },
+      {
+        "period": "2008-Q1",
+        "date": "2008-01-01",
+        "oecdIndex": 93.67,
+        "ausMultiple": 7.63,
+        "sydneyMultiple": 10.79
+      },
+      {
+        "period": "2008-Q2",
+        "date": "2008-04-01",
+        "oecdIndex": 91.53,
+        "ausMultiple": 7.45,
+        "sydneyMultiple": 10.54
+      },
+      {
+        "period": "2008-Q3",
+        "date": "2008-07-01",
+        "oecdIndex": 89.06,
+        "ausMultiple": 7.25,
+        "sydneyMultiple": 10.26
+      },
+      {
+        "period": "2008-Q4",
+        "date": "2008-10-01",
+        "oecdIndex": 82.07,
+        "ausMultiple": 6.68,
+        "sydneyMultiple": 9.45
+      },
+      {
+        "period": "2009-Q1",
+        "date": "2009-01-01",
+        "oecdIndex": 83.82,
+        "ausMultiple": 6.83,
+        "sydneyMultiple": 9.65
+      },
+      {
+        "period": "2009-Q2",
+        "date": "2009-04-01",
+        "oecdIndex": 84.33,
+        "ausMultiple": 6.87,
+        "sydneyMultiple": 9.71
+      },
+      {
+        "period": "2009-Q3",
+        "date": "2009-07-01",
+        "oecdIndex": 90.92,
+        "ausMultiple": 7.4,
+        "sydneyMultiple": 10.47
+      },
+      {
+        "period": "2009-Q4",
+        "date": "2009-10-01",
+        "oecdIndex": 93.91,
+        "ausMultiple": 7.65,
+        "sydneyMultiple": 10.81
+      },
+      {
+        "period": "2010-Q1",
+        "date": "2010-01-01",
+        "oecdIndex": 95.86,
+        "ausMultiple": 7.81,
+        "sydneyMultiple": 11.04
+      },
+      {
+        "period": "2010-Q2",
+        "date": "2010-04-01",
+        "oecdIndex": 96.68,
+        "ausMultiple": 7.87,
+        "sydneyMultiple": 11.13
+      },
+      {
+        "period": "2010-Q3",
+        "date": "2010-07-01",
+        "oecdIndex": 94.3,
+        "ausMultiple": 7.68,
+        "sydneyMultiple": 10.86
+      },
+      {
+        "period": "2010-Q4",
+        "date": "2010-10-01",
+        "oecdIndex": 91.84,
+        "ausMultiple": 7.48,
+        "sydneyMultiple": 10.58
+      },
+      {
+        "period": "2011-Q1",
+        "date": "2011-01-01",
+        "oecdIndex": 89.61,
+        "ausMultiple": 7.3,
+        "sydneyMultiple": 10.32
+      },
+      {
+        "period": "2011-Q2",
+        "date": "2011-04-01",
+        "oecdIndex": 88.19,
+        "ausMultiple": 7.18,
+        "sydneyMultiple": 10.16
+      },
+      {
+        "period": "2011-Q3",
+        "date": "2011-07-01",
+        "oecdIndex": 86.25,
+        "ausMultiple": 7.02,
+        "sydneyMultiple": 9.93
+      },
+      {
+        "period": "2011-Q4",
+        "date": "2011-10-01",
+        "oecdIndex": 83.88,
+        "ausMultiple": 6.83,
+        "sydneyMultiple": 9.66
+      },
+      {
+        "period": "2012-Q1",
+        "date": "2012-01-01",
+        "oecdIndex": 85.5,
+        "ausMultiple": 6.96,
+        "sydneyMultiple": 9.85
+      },
+      {
+        "period": "2012-Q2",
+        "date": "2012-04-01",
+        "oecdIndex": 84.09,
+        "ausMultiple": 6.85,
+        "sydneyMultiple": 9.68
+      },
+      {
+        "period": "2012-Q3",
+        "date": "2012-07-01",
+        "oecdIndex": 86.17,
+        "ausMultiple": 7.02,
+        "sydneyMultiple": 9.92
+      },
+      {
+        "period": "2012-Q4",
+        "date": "2012-10-01",
+        "oecdIndex": 86.13,
+        "ausMultiple": 7.01,
+        "sydneyMultiple": 9.92
+      },
+      {
+        "period": "2013-Q1",
+        "date": "2013-01-01",
+        "oecdIndex": 86.1,
+        "ausMultiple": 7.01,
+        "sydneyMultiple": 9.92
+      },
+      {
+        "period": "2013-Q2",
+        "date": "2013-04-01",
+        "oecdIndex": 87.74,
+        "ausMultiple": 7.15,
+        "sydneyMultiple": 10.1
+      },
+      {
+        "period": "2013-Q3",
+        "date": "2013-07-01",
+        "oecdIndex": 89.77,
+        "ausMultiple": 7.31,
+        "sydneyMultiple": 10.34
+      },
+      {
+        "period": "2013-Q4",
+        "date": "2013-10-01",
+        "oecdIndex": 91.27,
+        "ausMultiple": 7.43,
+        "sydneyMultiple": 10.51
+      },
+      {
+        "period": "2014-Q1",
+        "date": "2014-01-01",
+        "oecdIndex": 92.34,
+        "ausMultiple": 7.52,
+        "sydneyMultiple": 10.63
+      },
+      {
+        "period": "2014-Q2",
+        "date": "2014-04-01",
+        "oecdIndex": 92.4,
+        "ausMultiple": 7.52,
+        "sydneyMultiple": 10.64
+      },
+      {
+        "period": "2014-Q3",
+        "date": "2014-07-01",
+        "oecdIndex": 93.92,
+        "ausMultiple": 7.65,
+        "sydneyMultiple": 10.82
+      },
+      {
+        "period": "2014-Q4",
+        "date": "2014-10-01",
+        "oecdIndex": 94.43,
+        "ausMultiple": 7.69,
+        "sydneyMultiple": 10.87
+      },
+      {
+        "period": "2015-Q1",
+        "date": "2015-01-01",
+        "oecdIndex": 96.44,
+        "ausMultiple": 7.85,
+        "sydneyMultiple": 11.11
+      },
+      {
+        "period": "2015-Q2",
+        "date": "2015-04-01",
+        "oecdIndex": 99.32,
+        "ausMultiple": 8.09,
+        "sydneyMultiple": 11.44
+      },
+      {
+        "period": "2015-Q3",
+        "date": "2015-07-01",
+        "oecdIndex": 101.75,
+        "ausMultiple": 8.29,
+        "sydneyMultiple": 11.72
+      },
+      {
+        "period": "2015-Q4",
+        "date": "2015-10-01",
+        "oecdIndex": 102.49,
+        "ausMultiple": 8.35,
+        "sydneyMultiple": 11.8
+      },
+      {
+        "period": "2016-Q1",
+        "date": "2016-01-01",
+        "oecdIndex": 102.81,
+        "ausMultiple": 8.37,
+        "sydneyMultiple": 11.84
+      },
+      {
+        "period": "2016-Q2",
+        "date": "2016-04-01",
+        "oecdIndex": 103.53,
+        "ausMultiple": 8.43,
+        "sydneyMultiple": 11.92
+      },
+      {
+        "period": "2016-Q3",
+        "date": "2016-07-01",
+        "oecdIndex": 105.15,
+        "ausMultiple": 8.56,
+        "sydneyMultiple": 12.11
+      },
+      {
+        "period": "2016-Q4",
+        "date": "2016-10-01",
+        "oecdIndex": 108.76,
+        "ausMultiple": 8.86,
+        "sydneyMultiple": 12.52
+      },
+      {
+        "period": "2017-Q1",
+        "date": "2017-01-01",
+        "oecdIndex": 111.29,
+        "ausMultiple": 9.06,
+        "sydneyMultiple": 12.82
+      },
+      {
+        "period": "2017-Q2",
+        "date": "2017-04-01",
+        "oecdIndex": 113.11,
+        "ausMultiple": 9.21,
+        "sydneyMultiple": 13.03
+      },
+      {
+        "period": "2017-Q3",
+        "date": "2017-07-01",
+        "oecdIndex": 113.18,
+        "ausMultiple": 9.22,
+        "sydneyMultiple": 13.03
+      },
+      {
+        "period": "2017-Q4",
+        "date": "2017-10-01",
+        "oecdIndex": 111.66,
+        "ausMultiple": 9.09,
+        "sydneyMultiple": 12.86
+      },
+      {
+        "period": "2018-Q1",
+        "date": "2018-01-01",
+        "oecdIndex": 110.83,
+        "ausMultiple": 9.03,
+        "sydneyMultiple": 12.76
+      },
+      {
+        "period": "2018-Q2",
+        "date": "2018-04-01",
+        "oecdIndex": 109.24,
+        "ausMultiple": 8.9,
+        "sydneyMultiple": 12.58
+      },
+      {
+        "period": "2018-Q3",
+        "date": "2018-07-01",
+        "oecdIndex": 107.34,
+        "ausMultiple": 8.74,
+        "sydneyMultiple": 12.36
+      },
+      {
+        "period": "2018-Q4",
+        "date": "2018-10-01",
+        "oecdIndex": 102.96,
+        "ausMultiple": 8.38,
+        "sydneyMultiple": 11.86
+      },
+      {
+        "period": "2019-Q1",
+        "date": "2019-01-01",
+        "oecdIndex": 99.92,
+        "ausMultiple": 8.14,
+        "sydneyMultiple": 11.51
+      },
+      {
+        "period": "2019-Q2",
+        "date": "2019-04-01",
+        "oecdIndex": 99.51,
+        "ausMultiple": 8.1,
+        "sydneyMultiple": 11.46
+      },
+      {
+        "period": "2019-Q3",
+        "date": "2019-07-01",
+        "oecdIndex": 99.9,
+        "ausMultiple": 8.14,
+        "sydneyMultiple": 11.5
+      },
+      {
+        "period": "2019-Q4",
+        "date": "2019-10-01",
+        "oecdIndex": 103.39,
+        "ausMultiple": 8.42,
+        "sydneyMultiple": 11.91
+      },
+      {
+        "period": "2020-Q1",
+        "date": "2020-01-01",
+        "oecdIndex": 103.93,
+        "ausMultiple": 8.46,
+        "sydneyMultiple": 11.97
+      },
+      {
+        "period": "2020-Q2",
+        "date": "2020-04-01",
+        "oecdIndex": 99.15,
+        "ausMultiple": 8.07,
+        "sydneyMultiple": 11.42
+      },
+      {
+        "period": "2020-Q3",
+        "date": "2020-07-01",
+        "oecdIndex": 96.82,
+        "ausMultiple": 7.88,
+        "sydneyMultiple": 11.15
+      },
+      {
+        "period": "2020-Q4",
+        "date": "2020-10-01",
+        "oecdIndex": 101.34,
+        "ausMultiple": 8.25,
+        "sydneyMultiple": 11.67
+      },
+      {
+        "period": "2021-Q1",
+        "date": "2021-01-01",
+        "oecdIndex": 104.64,
+        "ausMultiple": 8.52,
+        "sydneyMultiple": 12.05
+      },
+      {
+        "period": "2021-Q2",
+        "date": "2021-04-01",
+        "oecdIndex": 112.78,
+        "ausMultiple": 9.18,
+        "sydneyMultiple": 12.99
+      },
+      {
+        "period": "2021-Q3",
+        "date": "2021-07-01",
+        "oecdIndex": 112.79,
+        "ausMultiple": 9.19,
+        "sydneyMultiple": 12.99
+      },
+      {
+        "period": "2021-Q4",
+        "date": "2021-10-01",
+        "oecdIndex": 119.11,
+        "ausMultiple": 9.7,
+        "sydneyMultiple": 13.72
+      },
+      {
+        "period": "2022-Q1",
+        "date": "2022-01-01",
+        "oecdIndex": 119.42,
+        "ausMultiple": 9.72,
+        "sydneyMultiple": 13.75
+      },
+      {
+        "period": "2022-Q2",
+        "date": "2022-04-01",
+        "oecdIndex": 118.14,
+        "ausMultiple": 9.62,
+        "sydneyMultiple": 13.61
+      },
+      {
+        "period": "2022-Q3",
+        "date": "2022-07-01",
+        "oecdIndex": 112.75,
+        "ausMultiple": 9.18,
+        "sydneyMultiple": 12.98
+      },
+      {
+        "period": "2022-Q4",
+        "date": "2022-10-01",
+        "oecdIndex": 113.84,
+        "ausMultiple": 9.27,
+        "sydneyMultiple": 13.11
+      },
+      {
+        "period": "2023-Q1",
+        "date": "2023-01-01",
+        "oecdIndex": 114.68,
+        "ausMultiple": 9.34,
+        "sydneyMultiple": 13.21
+      },
+      {
+        "period": "2023-Q2",
+        "date": "2023-04-01",
+        "oecdIndex": 116.69,
+        "ausMultiple": 9.5,
+        "sydneyMultiple": 13.44
+      },
+      {
+        "period": "2023-Q3",
+        "date": "2023-07-01",
+        "oecdIndex": 118.67,
+        "ausMultiple": 9.66,
+        "sydneyMultiple": 13.67
+      },
+      {
+        "period": "2023-Q4",
+        "date": "2023-10-01",
+        "oecdIndex": 118.39,
+        "ausMultiple": 9.64,
+        "sydneyMultiple": 13.63
+      },
+      {
+        "period": "2024-Q1",
+        "date": "2024-01-01",
+        "oecdIndex": 119.78,
+        "ausMultiple": 9.75,
+        "sydneyMultiple": 13.79
+      },
+      {
+        "period": "2024-Q2",
+        "date": "2024-04-01",
+        "oecdIndex": 121.21,
+        "ausMultiple": 9.87,
+        "sydneyMultiple": 13.96
+      },
+      {
+        "period": "2024-Q3",
+        "date": "2024-07-01",
+        "oecdIndex": 119.86,
+        "ausMultiple": 9.76,
+        "sydneyMultiple": 13.8
+      },
+      {
+        "period": "2024-Q4",
+        "date": "2024-10-01",
+        "oecdIndex": 118.87,
+        "ausMultiple": 9.68,
+        "sydneyMultiple": 13.69
+      },
+      {
+        "period": "2025-Q1",
+        "date": "2025-01-01",
+        "oecdIndex": 117.62,
+        "ausMultiple": 9.58,
+        "sydneyMultiple": 13.55
+      },
+      {
+        "period": "2025-Q2",
+        "date": "2025-04-01",
+        "oecdIndex": 119.72,
+        "ausMultiple": 9.75,
+        "sydneyMultiple": 13.79
+      },
+      {
+        "period": "2025-Q3",
+        "date": "2025-07-01",
+        "oecdIndex": 121.57,
+        "ausMultiple": 9.9,
+        "sydneyMultiple": 14
+      },
+      {
+        "period": "2025-Q4",
+        "date": "2025-10-01",
+        "oecdIndex": 122.2,
+        "ausMultiple": 9.95,
+        "sydneyMultiple": 14.07
+      },
+      {
+        "period": "2026-Q1",
+        "date": "2026-01-01",
+        "oecdIndex": 125.6,
+        "ausMultiple": 10.23,
+        "sydneyMultiple": 14.46
+      },
+      {
+        "period": "2026-Q2",
+        "date": "2026-04-01",
+        "oecdIndex": 122.02,
+        "ausMultiple": 9.94,
+        "sydneyMultiple": 14.05
+      },
+      {
+        "period": "2026-Q3",
+        "date": "2026-07-01",
+        "oecdIndex": 118.15,
+        "ausMultiple": 9.62,
+        "sydneyMultiple": 13.61
+      }
+    ],
+    "oecdPeerIndices": {
+      "AUS": [
+        {
+          "period": "1990-Q1",
+          "date": "1990-01-01",
+          "index": 66.21
+        },
+        {
+          "period": "1990-Q2",
+          "date": "1990-04-01",
+          "index": 66.68
+        },
+        {
+          "period": "1990-Q3",
+          "date": "1990-07-01",
+          "index": 66.09
+        },
+        {
+          "period": "1990-Q4",
+          "date": "1990-10-01",
+          "index": 64.28
+        },
+        {
+          "period": "1991-Q1",
+          "date": "1991-01-01",
+          "index": 66.03
+        },
+        {
+          "period": "1991-Q2",
+          "date": "1991-04-01",
+          "index": 66.12
+        },
+        {
+          "period": "1991-Q3",
+          "date": "1991-07-01",
+          "index": 67.86
+        },
+        {
+          "period": "1991-Q4",
+          "date": "1991-10-01",
+          "index": 67.92
+        },
+        {
+          "period": "1992-Q1",
+          "date": "1992-01-01",
+          "index": 66.28
+        },
+        {
+          "period": "1992-Q2",
+          "date": "1992-04-01",
+          "index": 66.45
+        },
+        {
+          "period": "1992-Q3",
+          "date": "1992-07-01",
+          "index": 65.38
+        },
+        {
+          "period": "1992-Q4",
+          "date": "1992-10-01",
+          "index": 65.94
+        },
+        {
+          "period": "1993-Q1",
+          "date": "1993-01-01",
+          "index": 66.21
+        },
+        {
+          "period": "1993-Q2",
+          "date": "1993-04-01",
+          "index": 65.49
+        },
+        {
+          "period": "1993-Q3",
+          "date": "1993-07-01",
+          "index": 66.32
+        },
+        {
+          "period": "1993-Q4",
+          "date": "1993-10-01",
+          "index": 66.1
+        },
+        {
+          "period": "1994-Q1",
+          "date": "1994-01-01",
+          "index": 65.57
+        },
+        {
+          "period": "1994-Q2",
+          "date": "1994-04-01",
+          "index": 64.85
+        },
+        {
+          "period": "1994-Q3",
+          "date": "1994-07-01",
+          "index": 66.14
+        },
+        {
+          "period": "1994-Q4",
+          "date": "1994-10-01",
+          "index": 64.94
+        },
+        {
+          "period": "1995-Q1",
+          "date": "1995-01-01",
+          "index": 65.02
+        },
+        {
+          "period": "1995-Q2",
+          "date": "1995-04-01",
+          "index": 64.13
+        },
+        {
+          "period": "1995-Q3",
+          "date": "1995-07-01",
+          "index": 62.9
+        },
+        {
+          "period": "1995-Q4",
+          "date": "1995-10-01",
+          "index": 62.02
+        },
+        {
+          "period": "1996-Q1",
+          "date": "1996-01-01",
+          "index": 61.35
+        },
+        {
+          "period": "1996-Q2",
+          "date": "1996-04-01",
+          "index": 60.96
+        },
+        {
+          "period": "1996-Q3",
+          "date": "1996-07-01",
+          "index": 60.98
+        },
+        {
+          "period": "1996-Q4",
+          "date": "1996-10-01",
+          "index": 60.32
+        },
+        {
+          "period": "1997-Q1",
+          "date": "1997-01-01",
+          "index": 60.36
+        },
+        {
+          "period": "1997-Q2",
+          "date": "1997-04-01",
+          "index": 60.33
+        },
+        {
+          "period": "1997-Q3",
+          "date": "1997-07-01",
+          "index": 61.33
+        },
+        {
+          "period": "1997-Q4",
+          "date": "1997-10-01",
+          "index": 62.36
+        },
+        {
+          "period": "1998-Q1",
+          "date": "1998-01-01",
+          "index": 64.34
+        },
+        {
+          "period": "1998-Q2",
+          "date": "1998-04-01",
+          "index": 64.99
+        },
+        {
+          "period": "1998-Q3",
+          "date": "1998-07-01",
+          "index": 63.85
+        },
+        {
+          "period": "1998-Q4",
+          "date": "1998-10-01",
+          "index": 65.67
+        },
+        {
+          "period": "1999-Q1",
+          "date": "1999-01-01",
+          "index": 66.26
+        },
+        {
+          "period": "1999-Q2",
+          "date": "1999-04-01",
+          "index": 64.98
+        },
+        {
+          "period": "1999-Q3",
+          "date": "1999-07-01",
+          "index": 66.62
+        },
+        {
+          "period": "1999-Q4",
+          "date": "1999-10-01",
+          "index": 67.43
+        },
+        {
+          "period": "2000-Q1",
+          "date": "2000-01-01",
+          "index": 68.14
+        },
+        {
+          "period": "2000-Q2",
+          "date": "2000-04-01",
+          "index": 70.75
+        },
+        {
+          "period": "2000-Q3",
+          "date": "2000-07-01",
+          "index": 65.1
+        },
+        {
+          "period": "2000-Q4",
+          "date": "2000-10-01",
+          "index": 68.39
+        },
+        {
+          "period": "2001-Q1",
+          "date": "2001-01-01",
+          "index": 68.51
+        },
+        {
+          "period": "2001-Q2",
+          "date": "2001-04-01",
+          "index": 69.22
+        },
+        {
+          "period": "2001-Q3",
+          "date": "2001-07-01",
+          "index": 71.44
+        },
+        {
+          "period": "2001-Q4",
+          "date": "2001-10-01",
+          "index": 71.17
+        },
+        {
+          "period": "2002-Q1",
+          "date": "2002-01-01",
+          "index": 74.75
+        },
+        {
+          "period": "2002-Q2",
+          "date": "2002-04-01",
+          "index": 82.03
+        },
+        {
+          "period": "2002-Q3",
+          "date": "2002-07-01",
+          "index": 83.83
+        },
+        {
+          "period": "2002-Q4",
+          "date": "2002-10-01",
+          "index": 85.84
+        },
+        {
+          "period": "2003-Q1",
+          "date": "2003-01-01",
+          "index": 87.25
+        },
+        {
+          "period": "2003-Q2",
+          "date": "2003-04-01",
+          "index": 90.58
+        },
+        {
+          "period": "2003-Q3",
+          "date": "2003-07-01",
+          "index": 95.02
+        },
+        {
+          "period": "2003-Q4",
+          "date": "2003-10-01",
+          "index": 95.91
+        },
+        {
+          "period": "2004-Q1",
+          "date": "2004-01-01",
+          "index": 95.05
+        },
+        {
+          "period": "2004-Q2",
+          "date": "2004-04-01",
+          "index": 90.11
+        },
+        {
+          "period": "2004-Q3",
+          "date": "2004-07-01",
+          "index": 91.28
+        },
+        {
+          "period": "2004-Q4",
+          "date": "2004-10-01",
+          "index": 89.98
+        },
+        {
+          "period": "2005-Q1",
+          "date": "2005-01-01",
+          "index": 89.86
+        },
+        {
+          "period": "2005-Q2",
+          "date": "2005-04-01",
+          "index": 88.26
+        },
+        {
+          "period": "2005-Q3",
+          "date": "2005-07-01",
+          "index": 87.65
+        },
+        {
+          "period": "2005-Q4",
+          "date": "2005-10-01",
+          "index": 89.24
+        },
+        {
+          "period": "2006-Q1",
+          "date": "2006-01-01",
+          "index": 89.51
+        },
+        {
+          "period": "2006-Q2",
+          "date": "2006-04-01",
+          "index": 91.83
+        },
+        {
+          "period": "2006-Q3",
+          "date": "2006-07-01",
+          "index": 89.95
+        },
+        {
+          "period": "2006-Q4",
+          "date": "2006-10-01",
+          "index": 89.44
+        },
+        {
+          "period": "2007-Q1",
+          "date": "2007-01-01",
+          "index": 89.27
+        },
+        {
+          "period": "2007-Q2",
+          "date": "2007-04-01",
+          "index": 90.23
+        },
+        {
+          "period": "2007-Q3",
+          "date": "2007-07-01",
+          "index": 93.32
+        },
+        {
+          "period": "2007-Q4",
+          "date": "2007-10-01",
+          "index": 94.57
+        },
+        {
+          "period": "2008-Q1",
+          "date": "2008-01-01",
+          "index": 93.67
+        },
+        {
+          "period": "2008-Q2",
+          "date": "2008-04-01",
+          "index": 91.53
+        },
+        {
+          "period": "2008-Q3",
+          "date": "2008-07-01",
+          "index": 89.06
+        },
+        {
+          "period": "2008-Q4",
+          "date": "2008-10-01",
+          "index": 82.07
+        },
+        {
+          "period": "2009-Q1",
+          "date": "2009-01-01",
+          "index": 83.82
+        },
+        {
+          "period": "2009-Q2",
+          "date": "2009-04-01",
+          "index": 84.33
+        },
+        {
+          "period": "2009-Q3",
+          "date": "2009-07-01",
+          "index": 90.92
+        },
+        {
+          "period": "2009-Q4",
+          "date": "2009-10-01",
+          "index": 93.91
+        },
+        {
+          "period": "2010-Q1",
+          "date": "2010-01-01",
+          "index": 95.86
+        },
+        {
+          "period": "2010-Q2",
+          "date": "2010-04-01",
+          "index": 96.68
+        },
+        {
+          "period": "2010-Q3",
+          "date": "2010-07-01",
+          "index": 94.3
+        },
+        {
+          "period": "2010-Q4",
+          "date": "2010-10-01",
+          "index": 91.84
+        },
+        {
+          "period": "2011-Q1",
+          "date": "2011-01-01",
+          "index": 89.61
+        },
+        {
+          "period": "2011-Q2",
+          "date": "2011-04-01",
+          "index": 88.19
+        },
+        {
+          "period": "2011-Q3",
+          "date": "2011-07-01",
+          "index": 86.25
+        },
+        {
+          "period": "2011-Q4",
+          "date": "2011-10-01",
+          "index": 83.88
+        },
+        {
+          "period": "2012-Q1",
+          "date": "2012-01-01",
+          "index": 85.5
+        },
+        {
+          "period": "2012-Q2",
+          "date": "2012-04-01",
+          "index": 84.09
+        },
+        {
+          "period": "2012-Q3",
+          "date": "2012-07-01",
+          "index": 86.17
+        },
+        {
+          "period": "2012-Q4",
+          "date": "2012-10-01",
+          "index": 86.13
+        },
+        {
+          "period": "2013-Q1",
+          "date": "2013-01-01",
+          "index": 86.1
+        },
+        {
+          "period": "2013-Q2",
+          "date": "2013-04-01",
+          "index": 87.74
+        },
+        {
+          "period": "2013-Q3",
+          "date": "2013-07-01",
+          "index": 89.77
+        },
+        {
+          "period": "2013-Q4",
+          "date": "2013-10-01",
+          "index": 91.27
+        },
+        {
+          "period": "2014-Q1",
+          "date": "2014-01-01",
+          "index": 92.34
+        },
+        {
+          "period": "2014-Q2",
+          "date": "2014-04-01",
+          "index": 92.4
+        },
+        {
+          "period": "2014-Q3",
+          "date": "2014-07-01",
+          "index": 93.92
+        },
+        {
+          "period": "2014-Q4",
+          "date": "2014-10-01",
+          "index": 94.43
+        },
+        {
+          "period": "2015-Q1",
+          "date": "2015-01-01",
+          "index": 96.44
+        },
+        {
+          "period": "2015-Q2",
+          "date": "2015-04-01",
+          "index": 99.32
+        },
+        {
+          "period": "2015-Q3",
+          "date": "2015-07-01",
+          "index": 101.75
+        },
+        {
+          "period": "2015-Q4",
+          "date": "2015-10-01",
+          "index": 102.49
+        },
+        {
+          "period": "2016-Q1",
+          "date": "2016-01-01",
+          "index": 102.81
+        },
+        {
+          "period": "2016-Q2",
+          "date": "2016-04-01",
+          "index": 103.53
+        },
+        {
+          "period": "2016-Q3",
+          "date": "2016-07-01",
+          "index": 105.15
+        },
+        {
+          "period": "2016-Q4",
+          "date": "2016-10-01",
+          "index": 108.76
+        },
+        {
+          "period": "2017-Q1",
+          "date": "2017-01-01",
+          "index": 111.29
+        },
+        {
+          "period": "2017-Q2",
+          "date": "2017-04-01",
+          "index": 113.11
+        },
+        {
+          "period": "2017-Q3",
+          "date": "2017-07-01",
+          "index": 113.18
+        },
+        {
+          "period": "2017-Q4",
+          "date": "2017-10-01",
+          "index": 111.66
+        },
+        {
+          "period": "2018-Q1",
+          "date": "2018-01-01",
+          "index": 110.83
+        },
+        {
+          "period": "2018-Q2",
+          "date": "2018-04-01",
+          "index": 109.24
+        },
+        {
+          "period": "2018-Q3",
+          "date": "2018-07-01",
+          "index": 107.34
+        },
+        {
+          "period": "2018-Q4",
+          "date": "2018-10-01",
+          "index": 102.96
+        },
+        {
+          "period": "2019-Q1",
+          "date": "2019-01-01",
+          "index": 99.92
+        },
+        {
+          "period": "2019-Q2",
+          "date": "2019-04-01",
+          "index": 99.51
+        },
+        {
+          "period": "2019-Q3",
+          "date": "2019-07-01",
+          "index": 99.9
+        },
+        {
+          "period": "2019-Q4",
+          "date": "2019-10-01",
+          "index": 103.39
+        },
+        {
+          "period": "2020-Q1",
+          "date": "2020-01-01",
+          "index": 103.93
+        },
+        {
+          "period": "2020-Q2",
+          "date": "2020-04-01",
+          "index": 99.15
+        },
+        {
+          "period": "2020-Q3",
+          "date": "2020-07-01",
+          "index": 96.82
+        },
+        {
+          "period": "2020-Q4",
+          "date": "2020-10-01",
+          "index": 101.34
+        },
+        {
+          "period": "2021-Q1",
+          "date": "2021-01-01",
+          "index": 104.64
+        },
+        {
+          "period": "2021-Q2",
+          "date": "2021-04-01",
+          "index": 112.78
+        },
+        {
+          "period": "2021-Q3",
+          "date": "2021-07-01",
+          "index": 112.79
+        },
+        {
+          "period": "2021-Q4",
+          "date": "2021-10-01",
+          "index": 119.11
+        },
+        {
+          "period": "2022-Q1",
+          "date": "2022-01-01",
+          "index": 119.42
+        },
+        {
+          "period": "2022-Q2",
+          "date": "2022-04-01",
+          "index": 118.14
+        },
+        {
+          "period": "2022-Q3",
+          "date": "2022-07-01",
+          "index": 112.75
+        },
+        {
+          "period": "2022-Q4",
+          "date": "2022-10-01",
+          "index": 113.84
+        },
+        {
+          "period": "2023-Q1",
+          "date": "2023-01-01",
+          "index": 114.68
+        },
+        {
+          "period": "2023-Q2",
+          "date": "2023-04-01",
+          "index": 116.69
+        },
+        {
+          "period": "2023-Q3",
+          "date": "2023-07-01",
+          "index": 118.67
+        },
+        {
+          "period": "2023-Q4",
+          "date": "2023-10-01",
+          "index": 118.39
+        },
+        {
+          "period": "2024-Q1",
+          "date": "2024-01-01",
+          "index": 119.78
+        },
+        {
+          "period": "2024-Q2",
+          "date": "2024-04-01",
+          "index": 121.21
+        },
+        {
+          "period": "2024-Q3",
+          "date": "2024-07-01",
+          "index": 119.86
+        },
+        {
+          "period": "2024-Q4",
+          "date": "2024-10-01",
+          "index": 118.87
+        },
+        {
+          "period": "2025-Q1",
+          "date": "2025-01-01",
+          "index": 117.62
+        },
+        {
+          "period": "2025-Q2",
+          "date": "2025-04-01",
+          "index": 119.72
+        },
+        {
+          "period": "2025-Q3",
+          "date": "2025-07-01",
+          "index": 121.57
+        },
+        {
+          "period": "2025-Q4",
+          "date": "2025-10-01",
+          "index": 122.2
+        },
+        {
+          "period": "2026-Q1",
+          "date": "2026-01-01",
+          "index": 125.6
+        },
+        {
+          "period": "2026-Q2",
+          "date": "2026-04-01",
+          "index": 122.02
+        },
+        {
+          "period": "2026-Q3",
+          "date": "2026-07-01",
+          "index": 118.15
+        }
+      ],
+      "USA": [
+        {
+          "period": "1990-Q1",
+          "date": "1990-01-01",
+          "index": 115.61
+        },
+        {
+          "period": "1990-Q2",
+          "date": "1990-04-01",
+          "index": 113.94
+        },
+        {
+          "period": "1990-Q3",
+          "date": "1990-07-01",
+          "index": 113.05
+        },
+        {
+          "period": "1990-Q4",
+          "date": "1990-10-01",
+          "index": 112.56
+        },
+        {
+          "period": "1991-Q1",
+          "date": "1991-01-01",
+          "index": 112.9
+        },
+        {
+          "period": "1991-Q2",
+          "date": "1991-04-01",
+          "index": 111.82
+        },
+        {
+          "period": "1991-Q3",
+          "date": "1991-07-01",
+          "index": 111.19
+        },
+        {
+          "period": "1991-Q4",
+          "date": "1991-10-01",
+          "index": 110.81
+        },
+        {
+          "period": "1992-Q1",
+          "date": "1992-01-01",
+          "index": 109.53
+        },
+        {
+          "period": "1992-Q2",
+          "date": "1992-04-01",
+          "index": 107.95
+        },
+        {
+          "period": "1992-Q3",
+          "date": "1992-07-01",
+          "index": 108.13
+        },
+        {
+          "period": "1992-Q4",
+          "date": "1992-10-01",
+          "index": 107.93
+        },
+        {
+          "period": "1993-Q1",
+          "date": "1993-01-01",
+          "index": 107.32
+        },
+        {
+          "period": "1993-Q2",
+          "date": "1993-04-01",
+          "index": 107.67
+        },
+        {
+          "period": "1993-Q3",
+          "date": "1993-07-01",
+          "index": 108.24
+        },
+        {
+          "period": "1993-Q4",
+          "date": "1993-10-01",
+          "index": 108.22
+        },
+        {
+          "period": "1994-Q1",
+          "date": "1994-01-01",
+          "index": 108.42
+        },
+        {
+          "period": "1994-Q2",
+          "date": "1994-04-01",
+          "index": 107.97
+        },
+        {
+          "period": "1994-Q3",
+          "date": "1994-07-01",
+          "index": 107.62
+        },
+        {
+          "period": "1994-Q4",
+          "date": "1994-10-01",
+          "index": 106.43
+        },
+        {
+          "period": "1995-Q1",
+          "date": "1995-01-01",
+          "index": 106
+        },
+        {
+          "period": "1995-Q2",
+          "date": "1995-04-01",
+          "index": 106.23
+        },
+        {
+          "period": "1995-Q3",
+          "date": "1995-07-01",
+          "index": 106.18
+        },
+        {
+          "period": "1995-Q4",
+          "date": "1995-10-01",
+          "index": 106.19
+        },
+        {
+          "period": "1996-Q1",
+          "date": "1996-01-01",
+          "index": 105.8
+        },
+        {
+          "period": "1996-Q2",
+          "date": "1996-04-01",
+          "index": 105.16
+        },
+        {
+          "period": "1996-Q3",
+          "date": "1996-07-01",
+          "index": 104.92
+        },
+        {
+          "period": "1996-Q4",
+          "date": "1996-10-01",
+          "index": 104.64
+        },
+        {
+          "period": "1997-Q1",
+          "date": "1997-01-01",
+          "index": 104.19
+        },
+        {
+          "period": "1997-Q2",
+          "date": "1997-04-01",
+          "index": 104.29
+        },
+        {
+          "period": "1997-Q3",
+          "date": "1997-07-01",
+          "index": 103.88
+        },
+        {
+          "period": "1997-Q4",
+          "date": "1997-10-01",
+          "index": 103.46
+        },
+        {
+          "period": "1998-Q1",
+          "date": "1998-01-01",
+          "index": 102.88
+        },
+        {
+          "period": "1998-Q2",
+          "date": "1998-04-01",
+          "index": 103
+        },
+        {
+          "period": "1998-Q3",
+          "date": "1998-07-01",
+          "index": 103.29
+        },
+        {
+          "period": "1998-Q4",
+          "date": "1998-10-01",
+          "index": 104.21
+        },
+        {
+          "period": "1999-Q1",
+          "date": "1999-01-01",
+          "index": 104.61
+        },
+        {
+          "period": "1999-Q2",
+          "date": "1999-04-01",
+          "index": 105.93
+        },
+        {
+          "period": "1999-Q3",
+          "date": "1999-07-01",
+          "index": 106.52
+        },
+        {
+          "period": "1999-Q4",
+          "date": "1999-10-01",
+          "index": 106.41
+        },
+        {
+          "period": "2000-Q1",
+          "date": "2000-01-01",
+          "index": 105.88
+        },
+        {
+          "period": "2000-Q2",
+          "date": "2000-04-01",
+          "index": 106.23
+        },
+        {
+          "period": "2000-Q3",
+          "date": "2000-07-01",
+          "index": 106.21
+        },
+        {
+          "period": "2000-Q4",
+          "date": "2000-10-01",
+          "index": 107.12
+        },
+        {
+          "period": "2001-Q1",
+          "date": "2001-01-01",
+          "index": 107.64
+        },
+        {
+          "period": "2001-Q2",
+          "date": "2001-04-01",
+          "index": 109.19
+        },
+        {
+          "period": "2001-Q3",
+          "date": "2001-07-01",
+          "index": 108.47
+        },
+        {
+          "period": "2001-Q4",
+          "date": "2001-10-01",
+          "index": 112.21
+        },
+        {
+          "period": "2002-Q1",
+          "date": "2002-01-01",
+          "index": 111.2
+        },
+        {
+          "period": "2002-Q2",
+          "date": "2002-04-01",
+          "index": 111.64
+        },
+        {
+          "period": "2002-Q3",
+          "date": "2002-07-01",
+          "index": 113.22
+        },
+        {
+          "period": "2002-Q4",
+          "date": "2002-10-01",
+          "index": 114.49
+        },
+        {
+          "period": "2003-Q1",
+          "date": "2003-01-01",
+          "index": 115.78
+        },
+        {
+          "period": "2003-Q2",
+          "date": "2003-04-01",
+          "index": 116.47
+        },
+        {
+          "period": "2003-Q3",
+          "date": "2003-07-01",
+          "index": 116.18
+        },
+        {
+          "period": "2003-Q4",
+          "date": "2003-10-01",
+          "index": 118.25
+        },
+        {
+          "period": "2004-Q1",
+          "date": "2004-01-01",
+          "index": 119.66
+        },
+        {
+          "period": "2004-Q2",
+          "date": "2004-04-01",
+          "index": 120.9
+        },
+        {
+          "period": "2004-Q3",
+          "date": "2004-07-01",
+          "index": 122.95
+        },
+        {
+          "period": "2004-Q4",
+          "date": "2004-10-01",
+          "index": 123.8
+        },
+        {
+          "period": "2005-Q1",
+          "date": "2005-01-01",
+          "index": 128.33
+        },
+        {
+          "period": "2005-Q2",
+          "date": "2005-04-01",
+          "index": 130.16
+        },
+        {
+          "period": "2005-Q3",
+          "date": "2005-07-01",
+          "index": 132.01
+        },
+        {
+          "period": "2005-Q4",
+          "date": "2005-10-01",
+          "index": 132.9
+        },
+        {
+          "period": "2006-Q1",
+          "date": "2006-01-01",
+          "index": 131.97
+        },
+        {
+          "period": "2006-Q2",
+          "date": "2006-04-01",
+          "index": 131.63
+        },
+        {
+          "period": "2006-Q3",
+          "date": "2006-07-01",
+          "index": 131.12
+        },
+        {
+          "period": "2006-Q4",
+          "date": "2006-10-01",
+          "index": 130.82
+        },
+        {
+          "period": "2007-Q1",
+          "date": "2007-01-01",
+          "index": 129.7
+        },
+        {
+          "period": "2007-Q2",
+          "date": "2007-04-01",
+          "index": 128.05
+        },
+        {
+          "period": "2007-Q3",
+          "date": "2007-07-01",
+          "index": 125.77
+        },
+        {
+          "period": "2007-Q4",
+          "date": "2007-10-01",
+          "index": 122.35
+        },
+        {
+          "period": "2008-Q1",
+          "date": "2008-01-01",
+          "index": 118.2
+        },
+        {
+          "period": "2008-Q2",
+          "date": "2008-04-01",
+          "index": 111.48
+        },
+        {
+          "period": "2008-Q3",
+          "date": "2008-07-01",
+          "index": 109.94
+        },
+        {
+          "period": "2008-Q4",
+          "date": "2008-10-01",
+          "index": 107.25
+        },
+        {
+          "period": "2009-Q1",
+          "date": "2009-01-01",
+          "index": 107.65
+        },
+        {
+          "period": "2009-Q2",
+          "date": "2009-04-01",
+          "index": 105.2
+        },
+        {
+          "period": "2009-Q3",
+          "date": "2009-07-01",
+          "index": 105.52
+        },
+        {
+          "period": "2009-Q4",
+          "date": "2009-10-01",
+          "index": 104.69
+        },
+        {
+          "period": "2010-Q1",
+          "date": "2010-01-01",
+          "index": 102.88
+        },
+        {
+          "period": "2010-Q2",
+          "date": "2010-04-01",
+          "index": 100.6
+        },
+        {
+          "period": "2010-Q3",
+          "date": "2010-07-01",
+          "index": 98.38
+        },
+        {
+          "period": "2010-Q4",
+          "date": "2010-10-01",
+          "index": 96.56
+        },
+        {
+          "period": "2011-Q1",
+          "date": "2011-01-01",
+          "index": 92.76
+        },
+        {
+          "period": "2011-Q2",
+          "date": "2011-04-01",
+          "index": 91.42
+        },
+        {
+          "period": "2011-Q3",
+          "date": "2011-07-01",
+          "index": 90.94
+        },
+        {
+          "period": "2011-Q4",
+          "date": "2011-10-01",
+          "index": 90.76
+        },
+        {
+          "period": "2012-Q1",
+          "date": "2012-01-01",
+          "index": 89.3
+        },
+        {
+          "period": "2012-Q2",
+          "date": "2012-04-01",
+          "index": 90.05
+        },
+        {
+          "period": "2012-Q3",
+          "date": "2012-07-01",
+          "index": 91.76
+        },
+        {
+          "period": "2012-Q4",
+          "date": "2012-10-01",
+          "index": 90.22
+        },
+        {
+          "period": "2013-Q1",
+          "date": "2013-01-01",
+          "index": 95.85
+        },
+        {
+          "period": "2013-Q2",
+          "date": "2013-04-01",
+          "index": 97.12
+        },
+        {
+          "period": "2013-Q3",
+          "date": "2013-07-01",
+          "index": 98.04
+        },
+        {
+          "period": "2013-Q4",
+          "date": "2013-10-01",
+          "index": 98.73
+        },
+        {
+          "period": "2014-Q1",
+          "date": "2014-01-01",
+          "index": 98.54
+        },
+        {
+          "period": "2014-Q2",
+          "date": "2014-04-01",
+          "index": 97.9
+        },
+        {
+          "period": "2014-Q3",
+          "date": "2014-07-01",
+          "index": 97.99
+        },
+        {
+          "period": "2014-Q4",
+          "date": "2014-10-01",
+          "index": 98.22
+        },
+        {
+          "period": "2015-Q1",
+          "date": "2015-01-01",
+          "index": 98.87
+        },
+        {
+          "period": "2015-Q2",
+          "date": "2015-04-01",
+          "index": 99.59
+        },
+        {
+          "period": "2015-Q3",
+          "date": "2015-07-01",
+          "index": 100.2
+        },
+        {
+          "period": "2015-Q4",
+          "date": "2015-10-01",
+          "index": 101.34
+        },
+        {
+          "period": "2016-Q1",
+          "date": "2016-01-01",
+          "index": 101.86
+        },
+        {
+          "period": "2016-Q2",
+          "date": "2016-04-01",
+          "index": 103.04
+        },
+        {
+          "period": "2016-Q3",
+          "date": "2016-07-01",
+          "index": 103.86
+        },
+        {
+          "period": "2016-Q4",
+          "date": "2016-10-01",
+          "index": 104.5
+        },
+        {
+          "period": "2017-Q1",
+          "date": "2017-01-01",
+          "index": 104.29
+        },
+        {
+          "period": "2017-Q2",
+          "date": "2017-04-01",
+          "index": 104.93
+        },
+        {
+          "period": "2017-Q3",
+          "date": "2017-07-01",
+          "index": 105.57
+        },
+        {
+          "period": "2017-Q4",
+          "date": "2017-10-01",
+          "index": 106.1
+        },
+        {
+          "period": "2018-Q1",
+          "date": "2018-01-01",
+          "index": 106.35
+        },
+        {
+          "period": "2018-Q2",
+          "date": "2018-04-01",
+          "index": 106.23
+        },
+        {
+          "period": "2018-Q3",
+          "date": "2018-07-01",
+          "index": 106.28
+        },
+        {
+          "period": "2018-Q4",
+          "date": "2018-10-01",
+          "index": 106.13
+        },
+        {
+          "period": "2019-Q1",
+          "date": "2019-01-01",
+          "index": 105.95
+        },
+        {
+          "period": "2019-Q2",
+          "date": "2019-04-01",
+          "index": 106.91
+        },
+        {
+          "period": "2019-Q3",
+          "date": "2019-07-01",
+          "index": 107.49
+        },
+        {
+          "period": "2019-Q4",
+          "date": "2019-10-01",
+          "index": 108.48
+        },
+        {
+          "period": "2020-Q1",
+          "date": "2020-01-01",
+          "index": 109.49
+        },
+        {
+          "period": "2020-Q2",
+          "date": "2020-04-01",
+          "index": 100.02
+        },
+        {
+          "period": "2020-Q3",
+          "date": "2020-07-01",
+          "index": 106.72
+        },
+        {
+          "period": "2020-Q4",
+          "date": "2020-10-01",
+          "index": 113.27
+        },
+        {
+          "period": "2021-Q1",
+          "date": "2021-01-01",
+          "index": 103.15
+        },
+        {
+          "period": "2021-Q2",
+          "date": "2021-04-01",
+          "index": 115.47
+        },
+        {
+          "period": "2021-Q3",
+          "date": "2021-07-01",
+          "index": 120.26
+        },
+        {
+          "period": "2021-Q4",
+          "date": "2021-10-01",
+          "index": 124.17
+        },
+        {
+          "period": "2022-Q1",
+          "date": "2022-01-01",
+          "index": 131.38
+        },
+        {
+          "period": "2022-Q2",
+          "date": "2022-04-01",
+          "index": 134.2
+        },
+        {
+          "period": "2022-Q3",
+          "date": "2022-07-01",
+          "index": 130.98
+        },
+        {
+          "period": "2022-Q4",
+          "date": "2022-10-01",
+          "index": 129.2
+        },
+        {
+          "period": "2023-Q1",
+          "date": "2023-01-01",
+          "index": 125.66
+        },
+        {
+          "period": "2023-Q2",
+          "date": "2023-04-01",
+          "index": 126.09
+        },
+        {
+          "period": "2023-Q3",
+          "date": "2023-07-01",
+          "index": 127.49
+        },
+        {
+          "period": "2023-Q4",
+          "date": "2023-10-01",
+          "index": 127.24
+        },
+        {
+          "period": "2024-Q1",
+          "date": "2024-01-01",
+          "index": 126.54
+        },
+        {
+          "period": "2024-Q2",
+          "date": "2024-04-01",
+          "index": 126.72
+        },
+        {
+          "period": "2024-Q3",
+          "date": "2024-07-01",
+          "index": 127.33
+        },
+        {
+          "period": "2024-Q4",
+          "date": "2024-10-01",
+          "index": 127.78
+        },
+        {
+          "period": "2025-Q1",
+          "date": "2025-01-01",
+          "index": 127.41
+        },
+        {
+          "period": "2025-Q2",
+          "date": "2025-04-01",
+          "index": 126.05
+        },
+        {
+          "period": "2025-Q3",
+          "date": "2025-07-01",
+          "index": 125.49
+        },
+        {
+          "period": "2025-Q4",
+          "date": "2025-10-01",
+          "index": 125.56
+        },
+        {
+          "period": "2026-Q1",
+          "date": "2026-01-01",
+          "index": 124.28
+        },
+        {
+          "period": "2026-Q2",
+          "date": "2026-04-01",
+          "index": 123.52
+        },
+        {
+          "period": "2026-Q3",
+          "date": "2026-07-01",
+          "index": 123
+        }
+      ],
+      "GBR": [
+        {
+          "period": "1990-Q1",
+          "date": "1990-01-01",
+          "index": 80.76
+        },
+        {
+          "period": "1990-Q2",
+          "date": "1990-04-01",
+          "index": 79.32
+        },
+        {
+          "period": "1990-Q3",
+          "date": "1990-07-01",
+          "index": 76.8
+        },
+        {
+          "period": "1990-Q4",
+          "date": "1990-10-01",
+          "index": 74.12
+        },
+        {
+          "period": "1991-Q1",
+          "date": "1991-01-01",
+          "index": 72.1
+        },
+        {
+          "period": "1991-Q2",
+          "date": "1991-04-01",
+          "index": 71.49
+        },
+        {
+          "period": "1991-Q3",
+          "date": "1991-07-01",
+          "index": 68.42
+        },
+        {
+          "period": "1991-Q4",
+          "date": "1991-10-01",
+          "index": 68.01
+        },
+        {
+          "period": "1992-Q1",
+          "date": "1992-01-01",
+          "index": 66.14
+        },
+        {
+          "period": "1992-Q2",
+          "date": "1992-04-01",
+          "index": 63.57
+        },
+        {
+          "period": "1992-Q3",
+          "date": "1992-07-01",
+          "index": 61.76
+        },
+        {
+          "period": "1992-Q4",
+          "date": "1992-10-01",
+          "index": 59.84
+        },
+        {
+          "period": "1993-Q1",
+          "date": "1993-01-01",
+          "index": 59.96
+        },
+        {
+          "period": "1993-Q2",
+          "date": "1993-04-01",
+          "index": 58.37
+        },
+        {
+          "period": "1993-Q3",
+          "date": "1993-07-01",
+          "index": 57.87
+        },
+        {
+          "period": "1993-Q4",
+          "date": "1993-10-01",
+          "index": 57.08
+        },
+        {
+          "period": "1994-Q1",
+          "date": "1994-01-01",
+          "index": 58.08
+        },
+        {
+          "period": "1994-Q2",
+          "date": "1994-04-01",
+          "index": 58.57
+        },
+        {
+          "period": "1994-Q3",
+          "date": "1994-07-01",
+          "index": 57.32
+        },
+        {
+          "period": "1994-Q4",
+          "date": "1994-10-01",
+          "index": 57.89
+        },
+        {
+          "period": "1995-Q1",
+          "date": "1995-01-01",
+          "index": 56.09
+        },
+        {
+          "period": "1995-Q2",
+          "date": "1995-04-01",
+          "index": 56
+        },
+        {
+          "period": "1995-Q3",
+          "date": "1995-07-01",
+          "index": 54.45
+        },
+        {
+          "period": "1995-Q4",
+          "date": "1995-10-01",
+          "index": 54.2
+        },
+        {
+          "period": "1996-Q1",
+          "date": "1996-01-01",
+          "index": 53.78
+        },
+        {
+          "period": "1996-Q2",
+          "date": "1996-04-01",
+          "index": 52.86
+        },
+        {
+          "period": "1996-Q3",
+          "date": "1996-07-01",
+          "index": 53.12
+        },
+        {
+          "period": "1996-Q4",
+          "date": "1996-10-01",
+          "index": 55.9
+        },
+        {
+          "period": "1997-Q1",
+          "date": "1997-01-01",
+          "index": 56.25
+        },
+        {
+          "period": "1997-Q2",
+          "date": "1997-04-01",
+          "index": 55.69
+        },
+        {
+          "period": "1997-Q3",
+          "date": "1997-07-01",
+          "index": 56.64
+        },
+        {
+          "period": "1997-Q4",
+          "date": "1997-10-01",
+          "index": 57.67
+        },
+        {
+          "period": "1998-Q1",
+          "date": "1998-01-01",
+          "index": 59.53
+        },
+        {
+          "period": "1998-Q2",
+          "date": "1998-04-01",
+          "index": 61.53
+        },
+        {
+          "period": "1998-Q3",
+          "date": "1998-07-01",
+          "index": 63.35
+        },
+        {
+          "period": "1998-Q4",
+          "date": "1998-10-01",
+          "index": 63.07
+        },
+        {
+          "period": "1999-Q1",
+          "date": "1999-01-01",
+          "index": 64.79
+        },
+        {
+          "period": "1999-Q2",
+          "date": "1999-04-01",
+          "index": 63.59
+        },
+        {
+          "period": "1999-Q3",
+          "date": "1999-07-01",
+          "index": 66.62
+        },
+        {
+          "period": "1999-Q4",
+          "date": "1999-10-01",
+          "index": 67.36
+        },
+        {
+          "period": "2000-Q1",
+          "date": "2000-01-01",
+          "index": 69.97
+        },
+        {
+          "period": "2000-Q2",
+          "date": "2000-04-01",
+          "index": 71.93
+        },
+        {
+          "period": "2000-Q3",
+          "date": "2000-07-01",
+          "index": 71.03
+        },
+        {
+          "period": "2000-Q4",
+          "date": "2000-10-01",
+          "index": 72.9
+        },
+        {
+          "period": "2001-Q1",
+          "date": "2001-01-01",
+          "index": 72.74
+        },
+        {
+          "period": "2001-Q2",
+          "date": "2001-04-01",
+          "index": 74.39
+        },
+        {
+          "period": "2001-Q3",
+          "date": "2001-07-01",
+          "index": 75.85
+        },
+        {
+          "period": "2001-Q4",
+          "date": "2001-10-01",
+          "index": 74.69
+        },
+        {
+          "period": "2002-Q1",
+          "date": "2002-01-01",
+          "index": 77.54
+        },
+        {
+          "period": "2002-Q2",
+          "date": "2002-04-01",
+          "index": 81.59
+        },
+        {
+          "period": "2002-Q3",
+          "date": "2002-07-01",
+          "index": 86.62
+        },
+        {
+          "period": "2002-Q4",
+          "date": "2002-10-01",
+          "index": 91.02
+        },
+        {
+          "period": "2003-Q1",
+          "date": "2003-01-01",
+          "index": 93.32
+        },
+        {
+          "period": "2003-Q2",
+          "date": "2003-04-01",
+          "index": 94.32
+        },
+        {
+          "period": "2003-Q3",
+          "date": "2003-07-01",
+          "index": 94.99
+        },
+        {
+          "period": "2003-Q4",
+          "date": "2003-10-01",
+          "index": 96.05
+        },
+        {
+          "period": "2004-Q1",
+          "date": "2004-01-01",
+          "index": 97.88
+        },
+        {
+          "period": "2004-Q2",
+          "date": "2004-04-01",
+          "index": 101.19
+        },
+        {
+          "period": "2004-Q3",
+          "date": "2004-07-01",
+          "index": 103.59
+        },
+        {
+          "period": "2004-Q4",
+          "date": "2004-10-01",
+          "index": 104.39
+        },
+        {
+          "period": "2005-Q1",
+          "date": "2005-01-01",
+          "index": 104.54
+        },
+        {
+          "period": "2005-Q2",
+          "date": "2005-04-01",
+          "index": 104.99
+        },
+        {
+          "period": "2005-Q3",
+          "date": "2005-07-01",
+          "index": 105.25
+        },
+        {
+          "period": "2005-Q4",
+          "date": "2005-10-01",
+          "index": 105.95
+        },
+        {
+          "period": "2006-Q1",
+          "date": "2006-01-01",
+          "index": 107.07
+        },
+        {
+          "period": "2006-Q2",
+          "date": "2006-04-01",
+          "index": 108.58
+        },
+        {
+          "period": "2006-Q3",
+          "date": "2006-07-01",
+          "index": 109.01
+        },
+        {
+          "period": "2006-Q4",
+          "date": "2006-10-01",
+          "index": 111.95
+        },
+        {
+          "period": "2007-Q1",
+          "date": "2007-01-01",
+          "index": 112.94
+        },
+        {
+          "period": "2007-Q2",
+          "date": "2007-04-01",
+          "index": 114.89
+        },
+        {
+          "period": "2007-Q3",
+          "date": "2007-07-01",
+          "index": 114.78
+        },
+        {
+          "period": "2007-Q4",
+          "date": "2007-10-01",
+          "index": 116.05
+        },
+        {
+          "period": "2008-Q1",
+          "date": "2008-01-01",
+          "index": 115.04
+        },
+        {
+          "period": "2008-Q2",
+          "date": "2008-04-01",
+          "index": 109.86
+        },
+        {
+          "period": "2008-Q3",
+          "date": "2008-07-01",
+          "index": 104.87
+        },
+        {
+          "period": "2008-Q4",
+          "date": "2008-10-01",
+          "index": 97.98
+        },
+        {
+          "period": "2009-Q1",
+          "date": "2009-01-01",
+          "index": 95.58
+        },
+        {
+          "period": "2009-Q2",
+          "date": "2009-04-01",
+          "index": 92.93
+        },
+        {
+          "period": "2009-Q3",
+          "date": "2009-07-01",
+          "index": 95.89
+        },
+        {
+          "period": "2009-Q4",
+          "date": "2009-10-01",
+          "index": 98.68
+        },
+        {
+          "period": "2010-Q1",
+          "date": "2010-01-01",
+          "index": 100.59
+        },
+        {
+          "period": "2010-Q2",
+          "date": "2010-04-01",
+          "index": 100.17
+        },
+        {
+          "period": "2010-Q3",
+          "date": "2010-07-01",
+          "index": 100.25
+        },
+        {
+          "period": "2010-Q4",
+          "date": "2010-10-01",
+          "index": 99.41
+        },
+        {
+          "period": "2011-Q1",
+          "date": "2011-01-01",
+          "index": 100.2
+        },
+        {
+          "period": "2011-Q2",
+          "date": "2011-04-01",
+          "index": 97.81
+        },
+        {
+          "period": "2011-Q3",
+          "date": "2011-07-01",
+          "index": 97.08
+        },
+        {
+          "period": "2011-Q4",
+          "date": "2011-10-01",
+          "index": 96.89
+        },
+        {
+          "period": "2012-Q1",
+          "date": "2012-01-01",
+          "index": 95.18
+        },
+        {
+          "period": "2012-Q2",
+          "date": "2012-04-01",
+          "index": 94.69
+        },
+        {
+          "period": "2012-Q3",
+          "date": "2012-07-01",
+          "index": 95.13
+        },
+        {
+          "period": "2012-Q4",
+          "date": "2012-10-01",
+          "index": 94.65
+        },
+        {
+          "period": "2013-Q1",
+          "date": "2013-01-01",
+          "index": 95.76
+        },
+        {
+          "period": "2013-Q2",
+          "date": "2013-04-01",
+          "index": 93.98
+        },
+        {
+          "period": "2013-Q3",
+          "date": "2013-07-01",
+          "index": 93.24
+        },
+        {
+          "period": "2013-Q4",
+          "date": "2013-10-01",
+          "index": 94.15
+        },
+        {
+          "period": "2014-Q1",
+          "date": "2014-01-01",
+          "index": 96.63
+        },
+        {
+          "period": "2014-Q2",
+          "date": "2014-04-01",
+          "index": 98.43
+        },
+        {
+          "period": "2014-Q3",
+          "date": "2014-07-01",
+          "index": 100.76
+        },
+        {
+          "period": "2014-Q4",
+          "date": "2014-10-01",
+          "index": 100.69
+        },
+        {
+          "period": "2015-Q1",
+          "date": "2015-01-01",
+          "index": 100.39
+        },
+        {
+          "period": "2015-Q2",
+          "date": "2015-04-01",
+          "index": 99.13
+        },
+        {
+          "period": "2015-Q3",
+          "date": "2015-07-01",
+          "index": 99.11
+        },
+        {
+          "period": "2015-Q4",
+          "date": "2015-10-01",
+          "index": 101.37
+        },
+        {
+          "period": "2016-Q1",
+          "date": "2016-01-01",
+          "index": 104.52
+        },
+        {
+          "period": "2016-Q2",
+          "date": "2016-04-01",
+          "index": 105.33
+        },
+        {
+          "period": "2016-Q3",
+          "date": "2016-07-01",
+          "index": 106.28
+        },
+        {
+          "period": "2016-Q4",
+          "date": "2016-10-01",
+          "index": 107.73
+        },
+        {
+          "period": "2017-Q1",
+          "date": "2017-01-01",
+          "index": 109.65
+        },
+        {
+          "period": "2017-Q2",
+          "date": "2017-04-01",
+          "index": 107.58
+        },
+        {
+          "period": "2017-Q3",
+          "date": "2017-07-01",
+          "index": 108.19
+        },
+        {
+          "period": "2017-Q4",
+          "date": "2017-10-01",
+          "index": 108.32
+        },
+        {
+          "period": "2018-Q1",
+          "date": "2018-01-01",
+          "index": 107.91
+        },
+        {
+          "period": "2018-Q2",
+          "date": "2018-04-01",
+          "index": 109.11
+        },
+        {
+          "period": "2018-Q3",
+          "date": "2018-07-01",
+          "index": 108.28
+        },
+        {
+          "period": "2018-Q4",
+          "date": "2018-10-01",
+          "index": 106.79
+        },
+        {
+          "period": "2019-Q1",
+          "date": "2019-01-01",
+          "index": 107.66
+        },
+        {
+          "period": "2019-Q2",
+          "date": "2019-04-01",
+          "index": 105.65
+        },
+        {
+          "period": "2019-Q3",
+          "date": "2019-07-01",
+          "index": 104.83
+        },
+        {
+          "period": "2019-Q4",
+          "date": "2019-10-01",
+          "index": 104.28
+        },
+        {
+          "period": "2020-Q1",
+          "date": "2020-01-01",
+          "index": 108.26
+        },
+        {
+          "period": "2020-Q2",
+          "date": "2020-04-01",
+          "index": 109.57
+        },
+        {
+          "period": "2020-Q3",
+          "date": "2020-07-01",
+          "index": 107.43
+        },
+        {
+          "period": "2020-Q4",
+          "date": "2020-10-01",
+          "index": 110.78
+        },
+        {
+          "period": "2021-Q1",
+          "date": "2021-01-01",
+          "index": 111.41
+        },
+        {
+          "period": "2021-Q2",
+          "date": "2021-04-01",
+          "index": 112.9
+        },
+        {
+          "period": "2021-Q3",
+          "date": "2021-07-01",
+          "index": 112.46
+        },
+        {
+          "period": "2021-Q4",
+          "date": "2021-10-01",
+          "index": 115.45
+        },
+        {
+          "period": "2022-Q1",
+          "date": "2022-01-01",
+          "index": 118.2
+        },
+        {
+          "period": "2022-Q2",
+          "date": "2022-04-01",
+          "index": 119.81
+        },
+        {
+          "period": "2022-Q3",
+          "date": "2022-07-01",
+          "index": 119.76
+        },
+        {
+          "period": "2022-Q4",
+          "date": "2022-10-01",
+          "index": 115.67
+        },
+        {
+          "period": "2023-Q1",
+          "date": "2023-01-01",
+          "index": 114
+        },
+        {
+          "period": "2023-Q2",
+          "date": "2023-04-01",
+          "index": 110.34
+        },
+        {
+          "period": "2023-Q3",
+          "date": "2023-07-01",
+          "index": 110.06
+        },
+        {
+          "period": "2023-Q4",
+          "date": "2023-10-01",
+          "index": 109.57
+        },
+        {
+          "period": "2024-Q1",
+          "date": "2024-01-01",
+          "index": 106.75
+        },
+        {
+          "period": "2024-Q2",
+          "date": "2024-04-01",
+          "index": 106.25
+        },
+        {
+          "period": "2024-Q3",
+          "date": "2024-07-01",
+          "index": 104.98
+        },
+        {
+          "period": "2024-Q4",
+          "date": "2024-10-01",
+          "index": 103.77
+        },
+        {
+          "period": "2025-Q1",
+          "date": "2025-01-01",
+          "index": 104.62
+        },
+        {
+          "period": "2025-Q2",
+          "date": "2025-04-01",
+          "index": 103
+        },
+        {
+          "period": "2025-Q3",
+          "date": "2025-07-01",
+          "index": 104.22
+        },
+        {
+          "period": "2025-Q4",
+          "date": "2025-10-01",
+          "index": 103.6
+        },
+        {
+          "period": "2026-Q1",
+          "date": "2026-01-01",
+          "index": 104.24
+        },
+        {
+          "period": "2026-Q2",
+          "date": "2026-04-01",
+          "index": 103.46
+        }
+      ],
+      "CAN": [
+        {
+          "period": "1990-Q1",
+          "date": "1990-01-01",
+          "index": 74.07
+        },
+        {
+          "period": "1990-Q2",
+          "date": "1990-04-01",
+          "index": 72.74
+        },
+        {
+          "period": "1990-Q3",
+          "date": "1990-07-01",
+          "index": 72.8
+        },
+        {
+          "period": "1990-Q4",
+          "date": "1990-10-01",
+          "index": 70.51
+        },
+        {
+          "period": "1991-Q1",
+          "date": "1991-01-01",
+          "index": 73.15
+        },
+        {
+          "period": "1991-Q2",
+          "date": "1991-04-01",
+          "index": 77.33
+        },
+        {
+          "period": "1991-Q3",
+          "date": "1991-07-01",
+          "index": 73.15
+        },
+        {
+          "period": "1991-Q4",
+          "date": "1991-10-01",
+          "index": 72.55
+        },
+        {
+          "period": "1992-Q1",
+          "date": "1992-01-01",
+          "index": 73.31
+        },
+        {
+          "period": "1992-Q2",
+          "date": "1992-04-01",
+          "index": 73.43
+        },
+        {
+          "period": "1992-Q3",
+          "date": "1992-07-01",
+          "index": 73.08
+        },
+        {
+          "period": "1992-Q4",
+          "date": "1992-10-01",
+          "index": 75.1
+        },
+        {
+          "period": "1993-Q1",
+          "date": "1993-01-01",
+          "index": 74.31
+        },
+        {
+          "period": "1993-Q2",
+          "date": "1993-04-01",
+          "index": 71.79
+        },
+        {
+          "period": "1993-Q3",
+          "date": "1993-07-01",
+          "index": 73.79
+        },
+        {
+          "period": "1993-Q4",
+          "date": "1993-10-01",
+          "index": 74.1
+        },
+        {
+          "period": "1994-Q1",
+          "date": "1994-01-01",
+          "index": 76.3
+        },
+        {
+          "period": "1994-Q2",
+          "date": "1994-04-01",
+          "index": 75.17
+        },
+        {
+          "period": "1994-Q3",
+          "date": "1994-07-01",
+          "index": 75.27
+        },
+        {
+          "period": "1994-Q4",
+          "date": "1994-10-01",
+          "index": 74.83
+        },
+        {
+          "period": "1995-Q1",
+          "date": "1995-01-01",
+          "index": 72.02
+        },
+        {
+          "period": "1995-Q2",
+          "date": "1995-04-01",
+          "index": 69.6
+        },
+        {
+          "period": "1995-Q3",
+          "date": "1995-07-01",
+          "index": 71.49
+        },
+        {
+          "period": "1995-Q4",
+          "date": "1995-10-01",
+          "index": 70.76
+        },
+        {
+          "period": "1996-Q1",
+          "date": "1996-01-01",
+          "index": 70.13
+        },
+        {
+          "period": "1996-Q2",
+          "date": "1996-04-01",
+          "index": 70.67
+        },
+        {
+          "period": "1996-Q3",
+          "date": "1996-07-01",
+          "index": 70.61
+        },
+        {
+          "period": "1996-Q4",
+          "date": "1996-10-01",
+          "index": 70.08
+        },
+        {
+          "period": "1997-Q1",
+          "date": "1997-01-01",
+          "index": 70.73
+        },
+        {
+          "period": "1997-Q2",
+          "date": "1997-04-01",
+          "index": 71.12
+        },
+        {
+          "period": "1997-Q3",
+          "date": "1997-07-01",
+          "index": 69.6
+        },
+        {
+          "period": "1997-Q4",
+          "date": "1997-10-01",
+          "index": 69.31
+        },
+        {
+          "period": "1998-Q1",
+          "date": "1998-01-01",
+          "index": 67.96
+        },
+        {
+          "period": "1998-Q2",
+          "date": "1998-04-01",
+          "index": 67.54
+        },
+        {
+          "period": "1998-Q3",
+          "date": "1998-07-01",
+          "index": 66.1
+        },
+        {
+          "period": "1998-Q4",
+          "date": "1998-10-01",
+          "index": 65.94
+        },
+        {
+          "period": "1999-Q1",
+          "date": "1999-01-01",
+          "index": 66.36
+        },
+        {
+          "period": "1999-Q2",
+          "date": "1999-04-01",
+          "index": 66.17
+        },
+        {
+          "period": "1999-Q3",
+          "date": "1999-07-01",
+          "index": 65.7
+        },
+        {
+          "period": "1999-Q4",
+          "date": "1999-10-01",
+          "index": 65.77
+        },
+        {
+          "period": "2000-Q1",
+          "date": "2000-01-01",
+          "index": 65.58
+        },
+        {
+          "period": "2000-Q2",
+          "date": "2000-04-01",
+          "index": 65.41
+        },
+        {
+          "period": "2000-Q3",
+          "date": "2000-07-01",
+          "index": 64.96
+        },
+        {
+          "period": "2000-Q4",
+          "date": "2000-10-01",
+          "index": 64.51
+        },
+        {
+          "period": "2001-Q1",
+          "date": "2001-01-01",
+          "index": 64.31
+        },
+        {
+          "period": "2001-Q2",
+          "date": "2001-04-01",
+          "index": 66.56
+        },
+        {
+          "period": "2001-Q3",
+          "date": "2001-07-01",
+          "index": 66.33
+        },
+        {
+          "period": "2001-Q4",
+          "date": "2001-10-01",
+          "index": 66.82
+        },
+        {
+          "period": "2002-Q1",
+          "date": "2002-01-01",
+          "index": 66.87
+        },
+        {
+          "period": "2002-Q2",
+          "date": "2002-04-01",
+          "index": 69.26
+        },
+        {
+          "period": "2002-Q3",
+          "date": "2002-07-01",
+          "index": 69.97
+        },
+        {
+          "period": "2002-Q4",
+          "date": "2002-10-01",
+          "index": 70.47
+        },
+        {
+          "period": "2003-Q1",
+          "date": "2003-01-01",
+          "index": 71.66
+        },
+        {
+          "period": "2003-Q2",
+          "date": "2003-04-01",
+          "index": 72
+        },
+        {
+          "period": "2003-Q3",
+          "date": "2003-07-01",
+          "index": 73.56
+        },
+        {
+          "period": "2003-Q4",
+          "date": "2003-10-01",
+          "index": 74.87
+        },
+        {
+          "period": "2004-Q1",
+          "date": "2004-01-01",
+          "index": 75.49
+        },
+        {
+          "period": "2004-Q2",
+          "date": "2004-04-01",
+          "index": 75.31
+        },
+        {
+          "period": "2004-Q3",
+          "date": "2004-07-01",
+          "index": 75.93
+        },
+        {
+          "period": "2004-Q4",
+          "date": "2004-10-01",
+          "index": 76.58
+        },
+        {
+          "period": "2005-Q1",
+          "date": "2005-01-01",
+          "index": 78.88
+        },
+        {
+          "period": "2005-Q2",
+          "date": "2005-04-01",
+          "index": 78.62
+        },
+        {
+          "period": "2005-Q3",
+          "date": "2005-07-01",
+          "index": 78.64
+        },
+        {
+          "period": "2005-Q4",
+          "date": "2005-10-01",
+          "index": 80.1
+        },
+        {
+          "period": "2006-Q1",
+          "date": "2006-01-01",
+          "index": 80.18
+        },
+        {
+          "period": "2006-Q2",
+          "date": "2006-04-01",
+          "index": 82.82
+        },
+        {
+          "period": "2006-Q3",
+          "date": "2006-07-01",
+          "index": 84.65
+        },
+        {
+          "period": "2006-Q4",
+          "date": "2006-10-01",
+          "index": 85.09
+        },
+        {
+          "period": "2007-Q1",
+          "date": "2007-01-01",
+          "index": 84.67
+        },
+        {
+          "period": "2007-Q2",
+          "date": "2007-04-01",
+          "index": 88.88
+        },
+        {
+          "period": "2007-Q3",
+          "date": "2007-07-01",
+          "index": 90.39
+        },
+        {
+          "period": "2007-Q4",
+          "date": "2007-10-01",
+          "index": 90.65
+        },
+        {
+          "period": "2008-Q1",
+          "date": "2008-01-01",
+          "index": 90.37
+        },
+        {
+          "period": "2008-Q2",
+          "date": "2008-04-01",
+          "index": 90.05
+        },
+        {
+          "period": "2008-Q3",
+          "date": "2008-07-01",
+          "index": 88.8
+        },
+        {
+          "period": "2008-Q4",
+          "date": "2008-10-01",
+          "index": 87.28
+        },
+        {
+          "period": "2009-Q1",
+          "date": "2009-01-01",
+          "index": 85.65
+        },
+        {
+          "period": "2009-Q2",
+          "date": "2009-04-01",
+          "index": 85.2
+        },
+        {
+          "period": "2009-Q3",
+          "date": "2009-07-01",
+          "index": 87.35
+        },
+        {
+          "period": "2009-Q4",
+          "date": "2009-10-01",
+          "index": 90.65
+        },
+        {
+          "period": "2010-Q1",
+          "date": "2010-01-01",
+          "index": 90.97
+        },
+        {
+          "period": "2010-Q2",
+          "date": "2010-04-01",
+          "index": 93.5
+        },
+        {
+          "period": "2010-Q3",
+          "date": "2010-07-01",
+          "index": 91.68
+        },
+        {
+          "period": "2010-Q4",
+          "date": "2010-10-01",
+          "index": 91.03
+        },
+        {
+          "period": "2011-Q1",
+          "date": "2011-01-01",
+          "index": 92.13
+        },
+        {
+          "period": "2011-Q2",
+          "date": "2011-04-01",
+          "index": 93.3
+        },
+        {
+          "period": "2011-Q3",
+          "date": "2011-07-01",
+          "index": 94.33
+        },
+        {
+          "period": "2011-Q4",
+          "date": "2011-10-01",
+          "index": 94.45
+        },
+        {
+          "period": "2012-Q1",
+          "date": "2012-01-01",
+          "index": 94.87
+        },
+        {
+          "period": "2012-Q2",
+          "date": "2012-04-01",
+          "index": 95.91
+        },
+        {
+          "period": "2012-Q3",
+          "date": "2012-07-01",
+          "index": 95.29
+        },
+        {
+          "period": "2012-Q4",
+          "date": "2012-10-01",
+          "index": 95.2
+        },
+        {
+          "period": "2013-Q1",
+          "date": "2013-01-01",
+          "index": 94.44
+        },
+        {
+          "period": "2013-Q2",
+          "date": "2013-04-01",
+          "index": 94.96
+        },
+        {
+          "period": "2013-Q3",
+          "date": "2013-07-01",
+          "index": 95.22
+        },
+        {
+          "period": "2013-Q4",
+          "date": "2013-10-01",
+          "index": 95.96
+        },
+        {
+          "period": "2014-Q1",
+          "date": "2014-01-01",
+          "index": 97.7
+        },
+        {
+          "period": "2014-Q2",
+          "date": "2014-04-01",
+          "index": 97.27
+        },
+        {
+          "period": "2014-Q3",
+          "date": "2014-07-01",
+          "index": 97.86
+        },
+        {
+          "period": "2014-Q4",
+          "date": "2014-10-01",
+          "index": 98.9
+        },
+        {
+          "period": "2015-Q1",
+          "date": "2015-01-01",
+          "index": 98.72
+        },
+        {
+          "period": "2015-Q2",
+          "date": "2015-04-01",
+          "index": 98.47
+        },
+        {
+          "period": "2015-Q3",
+          "date": "2015-07-01",
+          "index": 100.24
+        },
+        {
+          "period": "2015-Q4",
+          "date": "2015-10-01",
+          "index": 102.57
+        },
+        {
+          "period": "2016-Q1",
+          "date": "2016-01-01",
+          "index": 107.81
+        },
+        {
+          "period": "2016-Q2",
+          "date": "2016-04-01",
+          "index": 109.17
+        },
+        {
+          "period": "2016-Q3",
+          "date": "2016-07-01",
+          "index": 112.49
+        },
+        {
+          "period": "2016-Q4",
+          "date": "2016-10-01",
+          "index": 114.35
+        },
+        {
+          "period": "2017-Q1",
+          "date": "2017-01-01",
+          "index": 117.77
+        },
+        {
+          "period": "2017-Q2",
+          "date": "2017-04-01",
+          "index": 120.56
+        },
+        {
+          "period": "2017-Q3",
+          "date": "2017-07-01",
+          "index": 119.97
+        },
+        {
+          "period": "2017-Q4",
+          "date": "2017-10-01",
+          "index": 119.6
+        },
+        {
+          "period": "2018-Q1",
+          "date": "2018-01-01",
+          "index": 121.29
+        },
+        {
+          "period": "2018-Q2",
+          "date": "2018-04-01",
+          "index": 122.19
+        },
+        {
+          "period": "2018-Q3",
+          "date": "2018-07-01",
+          "index": 122.69
+        },
+        {
+          "period": "2018-Q4",
+          "date": "2018-10-01",
+          "index": 122.44
+        },
+        {
+          "period": "2019-Q1",
+          "date": "2019-01-01",
+          "index": 122.02
+        },
+        {
+          "period": "2019-Q2",
+          "date": "2019-04-01",
+          "index": 118.7
+        },
+        {
+          "period": "2019-Q3",
+          "date": "2019-07-01",
+          "index": 119.44
+        },
+        {
+          "period": "2019-Q4",
+          "date": "2019-10-01",
+          "index": 120.39
+        },
+        {
+          "period": "2020-Q1",
+          "date": "2020-01-01",
+          "index": 122.27
+        },
+        {
+          "period": "2020-Q2",
+          "date": "2020-04-01",
+          "index": 113.3
+        },
+        {
+          "period": "2020-Q3",
+          "date": "2020-07-01",
+          "index": 119.39
+        },
+        {
+          "period": "2020-Q4",
+          "date": "2020-10-01",
+          "index": 126.81
+        },
+        {
+          "period": "2021-Q1",
+          "date": "2021-01-01",
+          "index": 125.6
+        },
+        {
+          "period": "2021-Q2",
+          "date": "2021-04-01",
+          "index": 132.56
+        },
+        {
+          "period": "2021-Q3",
+          "date": "2021-07-01",
+          "index": 136.29
+        },
+        {
+          "period": "2021-Q4",
+          "date": "2021-10-01",
+          "index": 143.26
+        },
+        {
+          "period": "2022-Q1",
+          "date": "2022-01-01",
+          "index": 147.22
+        },
+        {
+          "period": "2022-Q2",
+          "date": "2022-04-01",
+          "index": 151.24
+        },
+        {
+          "period": "2022-Q3",
+          "date": "2022-07-01",
+          "index": 145.43
+        },
+        {
+          "period": "2022-Q4",
+          "date": "2022-10-01",
+          "index": 138.28
+        },
+        {
+          "period": "2023-Q1",
+          "date": "2023-01-01",
+          "index": 137.7
+        },
+        {
+          "period": "2023-Q2",
+          "date": "2023-04-01",
+          "index": 137.26
+        },
+        {
+          "period": "2023-Q3",
+          "date": "2023-07-01",
+          "index": 140.37
+        },
+        {
+          "period": "2023-Q4",
+          "date": "2023-10-01",
+          "index": 139.63
+        },
+        {
+          "period": "2024-Q1",
+          "date": "2024-01-01",
+          "index": 138.69
+        },
+        {
+          "period": "2024-Q2",
+          "date": "2024-04-01",
+          "index": 137.6
+        },
+        {
+          "period": "2024-Q3",
+          "date": "2024-07-01",
+          "index": 135.71
+        },
+        {
+          "period": "2024-Q4",
+          "date": "2024-10-01",
+          "index": 136.04
+        },
+        {
+          "period": "2025-Q1",
+          "date": "2025-01-01",
+          "index": 134.63
+        },
+        {
+          "period": "2025-Q2",
+          "date": "2025-04-01",
+          "index": 131.04
+        },
+        {
+          "period": "2025-Q3",
+          "date": "2025-07-01",
+          "index": 127.85
+        },
+        {
+          "period": "2025-Q4",
+          "date": "2025-10-01",
+          "index": 127.14
+        },
+        {
+          "period": "2026-Q1",
+          "date": "2026-01-01",
+          "index": 125.29
+        },
+        {
+          "period": "2026-Q2",
+          "date": "2026-04-01",
+          "index": 120.22
+        },
+        {
+          "period": "2026-Q3",
+          "date": "2026-07-01",
+          "index": 119.95
+        }
+      ],
+      "NZL": [
+        {
+          "period": "1990-Q1",
+          "date": "1990-01-01",
+          "index": 52.9
+        },
+        {
+          "period": "1990-Q2",
+          "date": "1990-04-01",
+          "index": 53.06
+        },
+        {
+          "period": "1990-Q3",
+          "date": "1990-07-01",
+          "index": 52.68
+        },
+        {
+          "period": "1990-Q4",
+          "date": "1990-10-01",
+          "index": 52.31
+        },
+        {
+          "period": "1991-Q1",
+          "date": "1991-01-01",
+          "index": 50.16
+        },
+        {
+          "period": "1991-Q2",
+          "date": "1991-04-01",
+          "index": 50
+        },
+        {
+          "period": "1991-Q3",
+          "date": "1991-07-01",
+          "index": 50.82
+        },
+        {
+          "period": "1991-Q4",
+          "date": "1991-10-01",
+          "index": 51.27
+        },
+        {
+          "period": "1992-Q1",
+          "date": "1992-01-01",
+          "index": 51.96
+        },
+        {
+          "period": "1992-Q2",
+          "date": "1992-04-01",
+          "index": 52.85
+        },
+        {
+          "period": "1992-Q3",
+          "date": "1992-07-01",
+          "index": 52.89
+        },
+        {
+          "period": "1992-Q4",
+          "date": "1992-10-01",
+          "index": 52.9
+        },
+        {
+          "period": "1993-Q1",
+          "date": "1993-01-01",
+          "index": 53.08
+        },
+        {
+          "period": "1993-Q2",
+          "date": "1993-04-01",
+          "index": 53.46
+        },
+        {
+          "period": "1993-Q3",
+          "date": "1993-07-01",
+          "index": 54.27
+        },
+        {
+          "period": "1993-Q4",
+          "date": "1993-10-01",
+          "index": 55.5
+        },
+        {
+          "period": "1994-Q1",
+          "date": "1994-01-01",
+          "index": 58.77
+        },
+        {
+          "period": "1994-Q2",
+          "date": "1994-04-01",
+          "index": 60.04
+        },
+        {
+          "period": "1994-Q3",
+          "date": "1994-07-01",
+          "index": 60.84
+        },
+        {
+          "period": "1994-Q4",
+          "date": "1994-10-01",
+          "index": 61.15
+        },
+        {
+          "period": "1995-Q1",
+          "date": "1995-01-01",
+          "index": 60.66
+        },
+        {
+          "period": "1995-Q2",
+          "date": "1995-04-01",
+          "index": 60.99
+        },
+        {
+          "period": "1995-Q3",
+          "date": "1995-07-01",
+          "index": 62
+        },
+        {
+          "period": "1995-Q4",
+          "date": "1995-10-01",
+          "index": 62.74
+        },
+        {
+          "period": "1996-Q1",
+          "date": "1996-01-01",
+          "index": 64.03
+        },
+        {
+          "period": "1996-Q2",
+          "date": "1996-04-01",
+          "index": 64.53
+        },
+        {
+          "period": "1996-Q3",
+          "date": "1996-07-01",
+          "index": 64.09
+        },
+        {
+          "period": "1996-Q4",
+          "date": "1996-10-01",
+          "index": 64.62
+        },
+        {
+          "period": "1997-Q1",
+          "date": "1997-01-01",
+          "index": 65.16
+        },
+        {
+          "period": "1997-Q2",
+          "date": "1997-04-01",
+          "index": 65.79
+        },
+        {
+          "period": "1997-Q3",
+          "date": "1997-07-01",
+          "index": 65.94
+        },
+        {
+          "period": "1997-Q4",
+          "date": "1997-10-01",
+          "index": 65.59
+        },
+        {
+          "period": "1998-Q1",
+          "date": "1998-01-01",
+          "index": 65.08
+        },
+        {
+          "period": "1998-Q2",
+          "date": "1998-04-01",
+          "index": 62.86
+        },
+        {
+          "period": "1998-Q3",
+          "date": "1998-07-01",
+          "index": 61.74
+        },
+        {
+          "period": "1998-Q4",
+          "date": "1998-10-01",
+          "index": 60.83
+        },
+        {
+          "period": "1999-Q1",
+          "date": "1999-01-01",
+          "index": 58.35
+        },
+        {
+          "period": "1999-Q2",
+          "date": "1999-04-01",
+          "index": 59.15
+        },
+        {
+          "period": "1999-Q3",
+          "date": "1999-07-01",
+          "index": 59.85
+        },
+        {
+          "period": "1999-Q4",
+          "date": "1999-10-01",
+          "index": 60.48
+        },
+        {
+          "period": "2000-Q1",
+          "date": "2000-01-01",
+          "index": 61.99
+        },
+        {
+          "period": "2000-Q2",
+          "date": "2000-04-01",
+          "index": 61.55
+        },
+        {
+          "period": "2000-Q3",
+          "date": "2000-07-01",
+          "index": 60.27
+        },
+        {
+          "period": "2000-Q4",
+          "date": "2000-10-01",
+          "index": 59.06
+        },
+        {
+          "period": "2001-Q1",
+          "date": "2001-01-01",
+          "index": 57.64
+        },
+        {
+          "period": "2001-Q2",
+          "date": "2001-04-01",
+          "index": 57.97
+        },
+        {
+          "period": "2001-Q3",
+          "date": "2001-07-01",
+          "index": 58.76
+        },
+        {
+          "period": "2001-Q4",
+          "date": "2001-10-01",
+          "index": 59.79
+        },
+        {
+          "period": "2002-Q1",
+          "date": "2002-01-01",
+          "index": 62.84
+        },
+        {
+          "period": "2002-Q2",
+          "date": "2002-04-01",
+          "index": 63.95
+        },
+        {
+          "period": "2002-Q3",
+          "date": "2002-07-01",
+          "index": 64.88
+        },
+        {
+          "period": "2002-Q4",
+          "date": "2002-10-01",
+          "index": 65.68
+        },
+        {
+          "period": "2003-Q1",
+          "date": "2003-01-01",
+          "index": 67.23
+        },
+        {
+          "period": "2003-Q2",
+          "date": "2003-04-01",
+          "index": 68.93
+        },
+        {
+          "period": "2003-Q3",
+          "date": "2003-07-01",
+          "index": 72.75
+        },
+        {
+          "period": "2003-Q4",
+          "date": "2003-10-01",
+          "index": 76.48
+        },
+        {
+          "period": "2004-Q1",
+          "date": "2004-01-01",
+          "index": 77.79
+        },
+        {
+          "period": "2004-Q2",
+          "date": "2004-04-01",
+          "index": 79.17
+        },
+        {
+          "period": "2004-Q3",
+          "date": "2004-07-01",
+          "index": 80.32
+        },
+        {
+          "period": "2004-Q4",
+          "date": "2004-10-01",
+          "index": 82.06
+        },
+        {
+          "period": "2005-Q1",
+          "date": "2005-01-01",
+          "index": 84.96
+        },
+        {
+          "period": "2005-Q2",
+          "date": "2005-04-01",
+          "index": 87.1
+        },
+        {
+          "period": "2005-Q3",
+          "date": "2005-07-01",
+          "index": 88.91
+        },
+        {
+          "period": "2005-Q4",
+          "date": "2005-10-01",
+          "index": 90.45
+        },
+        {
+          "period": "2006-Q1",
+          "date": "2006-01-01",
+          "index": 91.33
+        },
+        {
+          "period": "2006-Q2",
+          "date": "2006-04-01",
+          "index": 90.78
+        },
+        {
+          "period": "2006-Q3",
+          "date": "2006-07-01",
+          "index": 91.13
+        },
+        {
+          "period": "2006-Q4",
+          "date": "2006-10-01",
+          "index": 92.21
+        },
+        {
+          "period": "2007-Q1",
+          "date": "2007-01-01",
+          "index": 91.99
+        },
+        {
+          "period": "2007-Q2",
+          "date": "2007-04-01",
+          "index": 94.73
+        },
+        {
+          "period": "2007-Q3",
+          "date": "2007-07-01",
+          "index": 95.41
+        },
+        {
+          "period": "2007-Q4",
+          "date": "2007-10-01",
+          "index": 95.41
+        },
+        {
+          "period": "2008-Q1",
+          "date": "2008-01-01",
+          "index": 95.94
+        },
+        {
+          "period": "2008-Q2",
+          "date": "2008-04-01",
+          "index": 91.33
+        },
+        {
+          "period": "2008-Q3",
+          "date": "2008-07-01",
+          "index": 88.5
+        },
+        {
+          "period": "2008-Q4",
+          "date": "2008-10-01",
+          "index": 85.04
+        },
+        {
+          "period": "2009-Q1",
+          "date": "2009-01-01",
+          "index": 83.26
+        },
+        {
+          "period": "2009-Q2",
+          "date": "2009-04-01",
+          "index": 84.13
+        },
+        {
+          "period": "2009-Q3",
+          "date": "2009-07-01",
+          "index": 85.24
+        },
+        {
+          "period": "2009-Q4",
+          "date": "2009-10-01",
+          "index": 85.99
+        },
+        {
+          "period": "2010-Q1",
+          "date": "2010-01-01",
+          "index": 85.92
+        },
+        {
+          "period": "2010-Q2",
+          "date": "2010-04-01",
+          "index": 83.96
+        },
+        {
+          "period": "2010-Q3",
+          "date": "2010-07-01",
+          "index": 81.97
+        },
+        {
+          "period": "2010-Q4",
+          "date": "2010-10-01",
+          "index": 80.76
+        },
+        {
+          "period": "2011-Q1",
+          "date": "2011-01-01",
+          "index": 78.98
+        },
+        {
+          "period": "2011-Q2",
+          "date": "2011-04-01",
+          "index": 79.03
+        },
+        {
+          "period": "2011-Q3",
+          "date": "2011-07-01",
+          "index": 79.59
+        },
+        {
+          "period": "2011-Q4",
+          "date": "2011-10-01",
+          "index": 79.6
+        },
+        {
+          "period": "2012-Q1",
+          "date": "2012-01-01",
+          "index": 80.49
+        },
+        {
+          "period": "2012-Q2",
+          "date": "2012-04-01",
+          "index": 81.09
+        },
+        {
+          "period": "2012-Q3",
+          "date": "2012-07-01",
+          "index": 81.8
+        },
+        {
+          "period": "2012-Q4",
+          "date": "2012-10-01",
+          "index": 83.07
+        },
+        {
+          "period": "2013-Q1",
+          "date": "2013-01-01",
+          "index": 83.8
+        },
+        {
+          "period": "2013-Q2",
+          "date": "2013-04-01",
+          "index": 85.67
+        },
+        {
+          "period": "2013-Q3",
+          "date": "2013-07-01",
+          "index": 88.22
+        },
+        {
+          "period": "2013-Q4",
+          "date": "2013-10-01",
+          "index": 89.56
+        },
+        {
+          "period": "2014-Q1",
+          "date": "2014-01-01",
+          "index": 91.71
+        },
+        {
+          "period": "2014-Q2",
+          "date": "2014-04-01",
+          "index": 92.07
+        },
+        {
+          "period": "2014-Q3",
+          "date": "2014-07-01",
+          "index": 92.3
+        },
+        {
+          "period": "2014-Q4",
+          "date": "2014-10-01",
+          "index": 94.53
+        },
+        {
+          "period": "2015-Q1",
+          "date": "2015-01-01",
+          "index": 96.94
+        },
+        {
+          "period": "2015-Q2",
+          "date": "2015-04-01",
+          "index": 98.99
+        },
+        {
+          "period": "2015-Q3",
+          "date": "2015-07-01",
+          "index": 102.1
+        },
+        {
+          "period": "2015-Q4",
+          "date": "2015-10-01",
+          "index": 101.97
+        },
+        {
+          "period": "2016-Q1",
+          "date": "2016-01-01",
+          "index": 104.19
+        },
+        {
+          "period": "2016-Q2",
+          "date": "2016-04-01",
+          "index": 108.76
+        },
+        {
+          "period": "2016-Q3",
+          "date": "2016-07-01",
+          "index": 111.43
+        },
+        {
+          "period": "2016-Q4",
+          "date": "2016-10-01",
+          "index": 111.55
+        },
+        {
+          "period": "2017-Q1",
+          "date": "2017-01-01",
+          "index": 112.51
+        },
+        {
+          "period": "2017-Q2",
+          "date": "2017-04-01",
+          "index": 111.93
+        },
+        {
+          "period": "2017-Q3",
+          "date": "2017-07-01",
+          "index": 111.17
+        },
+        {
+          "period": "2017-Q4",
+          "date": "2017-10-01",
+          "index": 111.19
+        },
+        {
+          "period": "2018-Q1",
+          "date": "2018-01-01",
+          "index": 111.04
+        },
+        {
+          "period": "2018-Q2",
+          "date": "2018-04-01",
+          "index": 110.99
+        },
+        {
+          "period": "2018-Q3",
+          "date": "2018-07-01",
+          "index": 110.48
+        },
+        {
+          "period": "2018-Q4",
+          "date": "2018-10-01",
+          "index": 109.49
+        },
+        {
+          "period": "2019-Q1",
+          "date": "2019-01-01",
+          "index": 109.04
+        },
+        {
+          "period": "2019-Q2",
+          "date": "2019-04-01",
+          "index": 108.36
+        },
+        {
+          "period": "2019-Q3",
+          "date": "2019-07-01",
+          "index": 108.48
+        },
+        {
+          "period": "2019-Q4",
+          "date": "2019-10-01",
+          "index": 108.43
+        },
+        {
+          "period": "2020-Q1",
+          "date": "2020-01-01",
+          "index": 109.43
+        },
+        {
+          "period": "2020-Q2",
+          "date": "2020-04-01",
+          "index": 108.71
+        },
+        {
+          "period": "2020-Q3",
+          "date": "2020-07-01",
+          "index": 112.66
+        },
+        {
+          "period": "2020-Q4",
+          "date": "2020-10-01",
+          "index": 119.14
+        },
+        {
+          "period": "2021-Q1",
+          "date": "2021-01-01",
+          "index": 128.76
+        },
+        {
+          "period": "2021-Q2",
+          "date": "2021-04-01",
+          "index": 134.07
+        },
+        {
+          "period": "2021-Q3",
+          "date": "2021-07-01",
+          "index": 138.75
+        },
+        {
+          "period": "2021-Q4",
+          "date": "2021-10-01",
+          "index": 142.94
+        },
+        {
+          "period": "2022-Q1",
+          "date": "2022-01-01",
+          "index": 139.4
+        },
+        {
+          "period": "2022-Q2",
+          "date": "2022-04-01",
+          "index": 133.97
+        },
+        {
+          "period": "2022-Q3",
+          "date": "2022-07-01",
+          "index": 126.82
+        },
+        {
+          "period": "2022-Q4",
+          "date": "2022-10-01",
+          "index": 120.49
+        },
+        {
+          "period": "2023-Q1",
+          "date": "2023-01-01",
+          "index": 115.76
+        },
+        {
+          "period": "2023-Q2",
+          "date": "2023-04-01",
+          "index": 114.24
+        },
+        {
+          "period": "2023-Q3",
+          "date": "2023-07-01",
+          "index": 113.58
+        },
+        {
+          "period": "2023-Q4",
+          "date": "2023-10-01",
+          "index": 111.78
+        },
+        {
+          "period": "2024-Q1",
+          "date": "2024-01-01",
+          "index": 111.32
+        },
+        {
+          "period": "2024-Q2",
+          "date": "2024-04-01",
+          "index": 109.45
+        },
+        {
+          "period": "2024-Q3",
+          "date": "2024-07-01",
+          "index": 107.15
+        },
+        {
+          "period": "2024-Q4",
+          "date": "2024-10-01",
+          "index": 105.97
+        },
+        {
+          "period": "2025-Q1",
+          "date": "2025-01-01",
+          "index": 104.05
+        },
+        {
+          "period": "2025-Q2",
+          "date": "2025-04-01",
+          "index": 103.59
+        },
+        {
+          "period": "2025-Q3",
+          "date": "2025-07-01",
+          "index": 102.58
+        },
+        {
+          "period": "2025-Q4",
+          "date": "2025-10-01",
+          "index": 100.84
+        },
+        {
+          "period": "2026-Q1",
+          "date": "2026-01-01",
+          "index": 100
+        }
+      ],
+      "JPN": [
+        {
+          "period": "1990-Q1",
+          "date": "1990-01-01",
+          "index": 179.29
+        },
+        {
+          "period": "1990-Q2",
+          "date": "1990-04-01",
+          "index": 182.73
+        },
+        {
+          "period": "1990-Q3",
+          "date": "1990-07-01",
+          "index": 185.05
+        },
+        {
+          "period": "1990-Q4",
+          "date": "1990-10-01",
+          "index": 180.72
+        },
+        {
+          "period": "1991-Q1",
+          "date": "1991-01-01",
+          "index": 182.39
+        },
+        {
+          "period": "1991-Q2",
+          "date": "1991-04-01",
+          "index": 180.16
+        },
+        {
+          "period": "1991-Q3",
+          "date": "1991-07-01",
+          "index": 176.43
+        },
+        {
+          "period": "1991-Q4",
+          "date": "1991-10-01",
+          "index": 173.82
+        },
+        {
+          "period": "1992-Q1",
+          "date": "1992-01-01",
+          "index": 169.82
+        },
+        {
+          "period": "1992-Q2",
+          "date": "1992-04-01",
+          "index": 169.55
+        },
+        {
+          "period": "1992-Q3",
+          "date": "1992-07-01",
+          "index": 166.16
+        },
+        {
+          "period": "1992-Q4",
+          "date": "1992-10-01",
+          "index": 162.79
+        },
+        {
+          "period": "1993-Q1",
+          "date": "1993-01-01",
+          "index": 160.91
+        },
+        {
+          "period": "1993-Q2",
+          "date": "1993-04-01",
+          "index": 159.14
+        },
+        {
+          "period": "1993-Q3",
+          "date": "1993-07-01",
+          "index": 157.08
+        },
+        {
+          "period": "1993-Q4",
+          "date": "1993-10-01",
+          "index": 156.54
+        },
+        {
+          "period": "1994-Q1",
+          "date": "1994-01-01",
+          "index": 153.1
+        },
+        {
+          "period": "1994-Q2",
+          "date": "1994-04-01",
+          "index": 151.39
+        },
+        {
+          "period": "1994-Q3",
+          "date": "1994-07-01",
+          "index": 153.4
+        },
+        {
+          "period": "1994-Q4",
+          "date": "1994-10-01",
+          "index": 151.39
+        },
+        {
+          "period": "1995-Q1",
+          "date": "1995-01-01",
+          "index": 151.13
+        },
+        {
+          "period": "1995-Q2",
+          "date": "1995-04-01",
+          "index": 149.62
+        },
+        {
+          "period": "1995-Q3",
+          "date": "1995-07-01",
+          "index": 148.43
+        },
+        {
+          "period": "1995-Q4",
+          "date": "1995-10-01",
+          "index": 146.49
+        },
+        {
+          "period": "1996-Q1",
+          "date": "1996-01-01",
+          "index": 148.27
+        },
+        {
+          "period": "1996-Q2",
+          "date": "1996-04-01",
+          "index": 146.94
+        },
+        {
+          "period": "1996-Q3",
+          "date": "1996-07-01",
+          "index": 145.73
+        },
+        {
+          "period": "1996-Q4",
+          "date": "1996-10-01",
+          "index": 144.51
+        },
+        {
+          "period": "1997-Q1",
+          "date": "1997-01-01",
+          "index": 143.74
+        },
+        {
+          "period": "1997-Q2",
+          "date": "1997-04-01",
+          "index": 141.62
+        },
+        {
+          "period": "1997-Q3",
+          "date": "1997-07-01",
+          "index": 140.45
+        },
+        {
+          "period": "1997-Q4",
+          "date": "1997-10-01",
+          "index": 139.45
+        },
+        {
+          "period": "1998-Q1",
+          "date": "1998-01-01",
+          "index": 137.98
+        },
+        {
+          "period": "1998-Q2",
+          "date": "1998-04-01",
+          "index": 139.32
+        },
+        {
+          "period": "1998-Q3",
+          "date": "1998-07-01",
+          "index": 139.34
+        },
+        {
+          "period": "1998-Q4",
+          "date": "1998-10-01",
+          "index": 137.18
+        },
+        {
+          "period": "1999-Q1",
+          "date": "1999-01-01",
+          "index": 138.92
+        },
+        {
+          "period": "1999-Q2",
+          "date": "1999-04-01",
+          "index": 136.46
+        },
+        {
+          "period": "1999-Q3",
+          "date": "1999-07-01",
+          "index": 134.97
+        },
+        {
+          "period": "1999-Q4",
+          "date": "1999-10-01",
+          "index": 133.6
+        },
+        {
+          "period": "2000-Q1",
+          "date": "2000-01-01",
+          "index": 132.68
+        },
+        {
+          "period": "2000-Q2",
+          "date": "2000-04-01",
+          "index": 133.02
+        },
+        {
+          "period": "2000-Q3",
+          "date": "2000-07-01",
+          "index": 132.77
+        },
+        {
+          "period": "2000-Q4",
+          "date": "2000-10-01",
+          "index": 131.45
+        },
+        {
+          "period": "2001-Q1",
+          "date": "2001-01-01",
+          "index": 130.6
+        },
+        {
+          "period": "2001-Q2",
+          "date": "2001-04-01",
+          "index": 132.95
+        },
+        {
+          "period": "2001-Q3",
+          "date": "2001-07-01",
+          "index": 131.4
+        },
+        {
+          "period": "2001-Q4",
+          "date": "2001-10-01",
+          "index": 131.58
+        },
+        {
+          "period": "2002-Q1",
+          "date": "2002-01-01",
+          "index": 127.52
+        },
+        {
+          "period": "2002-Q2",
+          "date": "2002-04-01",
+          "index": 127.47
+        },
+        {
+          "period": "2002-Q3",
+          "date": "2002-07-01",
+          "index": 124.99
+        },
+        {
+          "period": "2002-Q4",
+          "date": "2002-10-01",
+          "index": 124.82
+        },
+        {
+          "period": "2003-Q1",
+          "date": "2003-01-01",
+          "index": 121.97
+        },
+        {
+          "period": "2003-Q2",
+          "date": "2003-04-01",
+          "index": 121.5
+        },
+        {
+          "period": "2003-Q3",
+          "date": "2003-07-01",
+          "index": 120.49
+        },
+        {
+          "period": "2003-Q4",
+          "date": "2003-10-01",
+          "index": 116.98
+        },
+        {
+          "period": "2004-Q1",
+          "date": "2004-01-01",
+          "index": 114.84
+        },
+        {
+          "period": "2004-Q2",
+          "date": "2004-04-01",
+          "index": 112.81
+        },
+        {
+          "period": "2004-Q3",
+          "date": "2004-07-01",
+          "index": 110.47
+        },
+        {
+          "period": "2004-Q4",
+          "date": "2004-10-01",
+          "index": 108.85
+        },
+        {
+          "period": "2005-Q1",
+          "date": "2005-01-01",
+          "index": 107.24
+        },
+        {
+          "period": "2005-Q2",
+          "date": "2005-04-01",
+          "index": 106.28
+        },
+        {
+          "period": "2005-Q3",
+          "date": "2005-07-01",
+          "index": 104.89
+        },
+        {
+          "period": "2005-Q4",
+          "date": "2005-10-01",
+          "index": 104.42
+        },
+        {
+          "period": "2006-Q1",
+          "date": "2006-01-01",
+          "index": 103.37
+        },
+        {
+          "period": "2006-Q2",
+          "date": "2006-04-01",
+          "index": 101.44
+        },
+        {
+          "period": "2006-Q3",
+          "date": "2006-07-01",
+          "index": 99.87
+        },
+        {
+          "period": "2006-Q4",
+          "date": "2006-10-01",
+          "index": 99.69
+        },
+        {
+          "period": "2007-Q1",
+          "date": "2007-01-01",
+          "index": 99.35
+        },
+        {
+          "period": "2007-Q2",
+          "date": "2007-04-01",
+          "index": 99.41
+        },
+        {
+          "period": "2007-Q3",
+          "date": "2007-07-01",
+          "index": 99.19
+        },
+        {
+          "period": "2007-Q4",
+          "date": "2007-10-01",
+          "index": 99.27
+        },
+        {
+          "period": "2008-Q1",
+          "date": "2008-01-01",
+          "index": 99.26
+        },
+        {
+          "period": "2008-Q2",
+          "date": "2008-04-01",
+          "index": 102.62
+        },
+        {
+          "period": "2008-Q3",
+          "date": "2008-07-01",
+          "index": 100.97
+        },
+        {
+          "period": "2008-Q4",
+          "date": "2008-10-01",
+          "index": 98.43
+        },
+        {
+          "period": "2009-Q1",
+          "date": "2009-01-01",
+          "index": 95.93
+        },
+        {
+          "period": "2009-Q2",
+          "date": "2009-04-01",
+          "index": 95.75
+        },
+        {
+          "period": "2009-Q3",
+          "date": "2009-07-01",
+          "index": 96.48
+        },
+        {
+          "period": "2009-Q4",
+          "date": "2009-10-01",
+          "index": 95.67
+        },
+        {
+          "period": "2010-Q1",
+          "date": "2010-01-01",
+          "index": 96.68
+        },
+        {
+          "period": "2010-Q2",
+          "date": "2010-04-01",
+          "index": 97.15
+        },
+        {
+          "period": "2010-Q3",
+          "date": "2010-07-01",
+          "index": 97.23
+        },
+        {
+          "period": "2010-Q4",
+          "date": "2010-10-01",
+          "index": 98.71
+        },
+        {
+          "period": "2011-Q1",
+          "date": "2011-01-01",
+          "index": 98.4
+        },
+        {
+          "period": "2011-Q2",
+          "date": "2011-04-01",
+          "index": 98.03
+        },
+        {
+          "period": "2011-Q3",
+          "date": "2011-07-01",
+          "index": 98.08
+        },
+        {
+          "period": "2011-Q4",
+          "date": "2011-10-01",
+          "index": 97.69
+        },
+        {
+          "period": "2012-Q1",
+          "date": "2012-01-01",
+          "index": 96.7
+        },
+        {
+          "period": "2012-Q2",
+          "date": "2012-04-01",
+          "index": 96.58
+        },
+        {
+          "period": "2012-Q3",
+          "date": "2012-07-01",
+          "index": 96.25
+        },
+        {
+          "period": "2012-Q4",
+          "date": "2012-10-01",
+          "index": 97.19
+        },
+        {
+          "period": "2013-Q1",
+          "date": "2013-01-01",
+          "index": 96.86
+        },
+        {
+          "period": "2013-Q2",
+          "date": "2013-04-01",
+          "index": 97.39
+        },
+        {
+          "period": "2013-Q3",
+          "date": "2013-07-01",
+          "index": 98.6
+        },
+        {
+          "period": "2013-Q4",
+          "date": "2013-10-01",
+          "index": 99.5
+        },
+        {
+          "period": "2014-Q1",
+          "date": "2014-01-01",
+          "index": 98.78
+        },
+        {
+          "period": "2014-Q2",
+          "date": "2014-04-01",
+          "index": 98.76
+        },
+        {
+          "period": "2014-Q3",
+          "date": "2014-07-01",
+          "index": 99.28
+        },
+        {
+          "period": "2014-Q4",
+          "date": "2014-10-01",
+          "index": 100.12
+        },
+        {
+          "period": "2015-Q1",
+          "date": "2015-01-01",
+          "index": 100.89
+        },
+        {
+          "period": "2015-Q2",
+          "date": "2015-04-01",
+          "index": 99.16
+        },
+        {
+          "period": "2015-Q3",
+          "date": "2015-07-01",
+          "index": 100.06
+        },
+        {
+          "period": "2015-Q4",
+          "date": "2015-10-01",
+          "index": 99.89
+        },
+        {
+          "period": "2016-Q1",
+          "date": "2016-01-01",
+          "index": 99.99
+        },
+        {
+          "period": "2016-Q2",
+          "date": "2016-04-01",
+          "index": 102.21
+        },
+        {
+          "period": "2016-Q3",
+          "date": "2016-07-01",
+          "index": 102.21
+        },
+        {
+          "period": "2016-Q4",
+          "date": "2016-10-01",
+          "index": 102.43
+        },
+        {
+          "period": "2017-Q1",
+          "date": "2017-01-01",
+          "index": 104.65
+        },
+        {
+          "period": "2017-Q2",
+          "date": "2017-04-01",
+          "index": 103.67
+        },
+        {
+          "period": "2017-Q3",
+          "date": "2017-07-01",
+          "index": 102.93
+        },
+        {
+          "period": "2017-Q4",
+          "date": "2017-10-01",
+          "index": 102.73
+        },
+        {
+          "period": "2018-Q1",
+          "date": "2018-01-01",
+          "index": 104.11
+        },
+        {
+          "period": "2018-Q2",
+          "date": "2018-04-01",
+          "index": 103.81
+        },
+        {
+          "period": "2018-Q3",
+          "date": "2018-07-01",
+          "index": 104.29
+        },
+        {
+          "period": "2018-Q4",
+          "date": "2018-10-01",
+          "index": 104.9
+        },
+        {
+          "period": "2019-Q1",
+          "date": "2019-01-01",
+          "index": 107.03
+        },
+        {
+          "period": "2019-Q2",
+          "date": "2019-04-01",
+          "index": 105.6
+        },
+        {
+          "period": "2019-Q3",
+          "date": "2019-07-01",
+          "index": 103.71
+        },
+        {
+          "period": "2019-Q4",
+          "date": "2019-10-01",
+          "index": 101.67
+        },
+        {
+          "period": "2020-Q1",
+          "date": "2020-01-01",
+          "index": 97.16
+        },
+        {
+          "period": "2020-Q2",
+          "date": "2020-04-01",
+          "index": 100.64
+        },
+        {
+          "period": "2020-Q3",
+          "date": "2020-07-01",
+          "index": 99.08
+        },
+        {
+          "period": "2020-Q4",
+          "date": "2020-10-01",
+          "index": 100.65
+        },
+        {
+          "period": "2021-Q1",
+          "date": "2021-01-01",
+          "index": 102.08
+        },
+        {
+          "period": "2021-Q2",
+          "date": "2021-04-01",
+          "index": 105.79
+        },
+        {
+          "period": "2021-Q3",
+          "date": "2021-07-01",
+          "index": 109.59
+        },
+        {
+          "period": "2021-Q4",
+          "date": "2021-10-01",
+          "index": 111.53
+        },
+        {
+          "period": "2022-Q1",
+          "date": "2022-01-01",
+          "index": 111.22
+        },
+        {
+          "period": "2022-Q2",
+          "date": "2022-04-01",
+          "index": 114.01
+        },
+        {
+          "period": "2022-Q3",
+          "date": "2022-07-01",
+          "index": 113.23
+        },
+        {
+          "period": "2022-Q4",
+          "date": "2022-10-01",
+          "index": 112.74
+        },
+        {
+          "period": "2023-Q1",
+          "date": "2023-01-01",
+          "index": 113
+        },
+        {
+          "period": "2023-Q2",
+          "date": "2023-04-01",
+          "index": 114.2
+        },
+        {
+          "period": "2023-Q3",
+          "date": "2023-07-01",
+          "index": 115.47
+        },
+        {
+          "period": "2023-Q4",
+          "date": "2023-10-01",
+          "index": 118
+        },
+        {
+          "period": "2024-Q1",
+          "date": "2024-01-01",
+          "index": 116.77
+        },
+        {
+          "period": "2024-Q2",
+          "date": "2024-04-01",
+          "index": 113.95
+        },
+        {
+          "period": "2024-Q3",
+          "date": "2024-07-01",
+          "index": 112.2
+        },
+        {
+          "period": "2024-Q4",
+          "date": "2024-10-01",
+          "index": 112.56
+        },
+        {
+          "period": "2025-Q1",
+          "date": "2025-01-01",
+          "index": 113.02
+        },
+        {
+          "period": "2025-Q2",
+          "date": "2025-04-01",
+          "index": 115.37
+        },
+        {
+          "period": "2025-Q3",
+          "date": "2025-07-01",
+          "index": 115.07
+        },
+        {
+          "period": "2025-Q4",
+          "date": "2025-10-01",
+          "index": 114.97
+        }
+      ],
+      "DEU": [
+        {
+          "period": "1990-Q1",
+          "date": "1990-01-01",
+          "index": 133.82
+        },
+        {
+          "period": "1990-Q2",
+          "date": "1990-04-01",
+          "index": 134.15
+        },
+        {
+          "period": "1990-Q3",
+          "date": "1990-07-01",
+          "index": 133.51
+        },
+        {
+          "period": "1990-Q4",
+          "date": "1990-10-01",
+          "index": 132.21
+        },
+        {
+          "period": "1991-Q1",
+          "date": "1991-01-01",
+          "index": 132.32
+        },
+        {
+          "period": "1991-Q2",
+          "date": "1991-04-01",
+          "index": 129.39
+        },
+        {
+          "period": "1991-Q3",
+          "date": "1991-07-01",
+          "index": 132.47
+        },
+        {
+          "period": "1991-Q4",
+          "date": "1991-10-01",
+          "index": 129.85
+        },
+        {
+          "period": "1992-Q1",
+          "date": "1992-01-01",
+          "index": 128.82
+        },
+        {
+          "period": "1992-Q2",
+          "date": "1992-04-01",
+          "index": 129.52
+        },
+        {
+          "period": "1992-Q3",
+          "date": "1992-07-01",
+          "index": 130.15
+        },
+        {
+          "period": "1992-Q4",
+          "date": "1992-10-01",
+          "index": 129.98
+        },
+        {
+          "period": "1993-Q1",
+          "date": "1993-01-01",
+          "index": 130.9
+        },
+        {
+          "period": "1993-Q2",
+          "date": "1993-04-01",
+          "index": 131.01
+        },
+        {
+          "period": "1993-Q3",
+          "date": "1993-07-01",
+          "index": 132.46
+        },
+        {
+          "period": "1993-Q4",
+          "date": "1993-10-01",
+          "index": 131.67
+        },
+        {
+          "period": "1994-Q1",
+          "date": "1994-01-01",
+          "index": 132.61
+        },
+        {
+          "period": "1994-Q2",
+          "date": "1994-04-01",
+          "index": 134.08
+        },
+        {
+          "period": "1994-Q3",
+          "date": "1994-07-01",
+          "index": 133.62
+        },
+        {
+          "period": "1994-Q4",
+          "date": "1994-10-01",
+          "index": 133.01
+        },
+        {
+          "period": "1995-Q1",
+          "date": "1995-01-01",
+          "index": 133.99
+        },
+        {
+          "period": "1995-Q2",
+          "date": "1995-04-01",
+          "index": 133.07
+        },
+        {
+          "period": "1995-Q3",
+          "date": "1995-07-01",
+          "index": 132.34
+        },
+        {
+          "period": "1995-Q4",
+          "date": "1995-10-01",
+          "index": 131.55
+        },
+        {
+          "period": "1996-Q1",
+          "date": "1996-01-01",
+          "index": 129.36
+        },
+        {
+          "period": "1996-Q2",
+          "date": "1996-04-01",
+          "index": 128.97
+        },
+        {
+          "period": "1996-Q3",
+          "date": "1996-07-01",
+          "index": 128
+        },
+        {
+          "period": "1996-Q4",
+          "date": "1996-10-01",
+          "index": 127.42
+        },
+        {
+          "period": "1997-Q1",
+          "date": "1997-01-01",
+          "index": 126.48
+        },
+        {
+          "period": "1997-Q2",
+          "date": "1997-04-01",
+          "index": 124.86
+        },
+        {
+          "period": "1997-Q3",
+          "date": "1997-07-01",
+          "index": 123.59
+        },
+        {
+          "period": "1997-Q4",
+          "date": "1997-10-01",
+          "index": 122.63
+        },
+        {
+          "period": "1998-Q1",
+          "date": "1998-01-01",
+          "index": 122.45
+        },
+        {
+          "period": "1998-Q2",
+          "date": "1998-04-01",
+          "index": 122.32
+        },
+        {
+          "period": "1998-Q3",
+          "date": "1998-07-01",
+          "index": 120.87
+        },
+        {
+          "period": "1998-Q4",
+          "date": "1998-10-01",
+          "index": 119.9
+        },
+        {
+          "period": "1999-Q1",
+          "date": "1999-01-01",
+          "index": 119.09
+        },
+        {
+          "period": "1999-Q2",
+          "date": "1999-04-01",
+          "index": 118.25
+        },
+        {
+          "period": "1999-Q3",
+          "date": "1999-07-01",
+          "index": 117.48
+        },
+        {
+          "period": "1999-Q4",
+          "date": "1999-10-01",
+          "index": 116.73
+        },
+        {
+          "period": "2000-Q1",
+          "date": "2000-01-01",
+          "index": 116.89
+        },
+        {
+          "period": "2000-Q2",
+          "date": "2000-04-01",
+          "index": 115.71
+        },
+        {
+          "period": "2000-Q3",
+          "date": "2000-07-01",
+          "index": 116.44
+        },
+        {
+          "period": "2000-Q4",
+          "date": "2000-10-01",
+          "index": 117.01
+        },
+        {
+          "period": "2001-Q1",
+          "date": "2001-01-01",
+          "index": 112.64
+        },
+        {
+          "period": "2001-Q2",
+          "date": "2001-04-01",
+          "index": 112.4
+        },
+        {
+          "period": "2001-Q3",
+          "date": "2001-07-01",
+          "index": 111.96
+        },
+        {
+          "period": "2001-Q4",
+          "date": "2001-10-01",
+          "index": 109.51
+        },
+        {
+          "period": "2002-Q1",
+          "date": "2002-01-01",
+          "index": 109.81
+        },
+        {
+          "period": "2002-Q2",
+          "date": "2002-04-01",
+          "index": 110.43
+        },
+        {
+          "period": "2002-Q3",
+          "date": "2002-07-01",
+          "index": 108.91
+        },
+        {
+          "period": "2002-Q4",
+          "date": "2002-10-01",
+          "index": 107.94
+        },
+        {
+          "period": "2003-Q1",
+          "date": "2003-01-01",
+          "index": 105.93
+        },
+        {
+          "period": "2003-Q2",
+          "date": "2003-04-01",
+          "index": 108.14
+        },
+        {
+          "period": "2003-Q3",
+          "date": "2003-07-01",
+          "index": 105.82
+        },
+        {
+          "period": "2003-Q4",
+          "date": "2003-10-01",
+          "index": 106.25
+        },
+        {
+          "period": "2004-Q1",
+          "date": "2004-01-01",
+          "index": 104.72
+        },
+        {
+          "period": "2004-Q2",
+          "date": "2004-04-01",
+          "index": 103.21
+        },
+        {
+          "period": "2004-Q3",
+          "date": "2004-07-01",
+          "index": 102.25
+        },
+        {
+          "period": "2004-Q4",
+          "date": "2004-10-01",
+          "index": 101.25
+        },
+        {
+          "period": "2005-Q1",
+          "date": "2005-01-01",
+          "index": 103.72
+        },
+        {
+          "period": "2005-Q2",
+          "date": "2005-04-01",
+          "index": 100.47
+        },
+        {
+          "period": "2005-Q3",
+          "date": "2005-07-01",
+          "index": 102.86
+        },
+        {
+          "period": "2005-Q4",
+          "date": "2005-10-01",
+          "index": 100.42
+        },
+        {
+          "period": "2006-Q1",
+          "date": "2006-01-01",
+          "index": 99.92
+        },
+        {
+          "period": "2006-Q2",
+          "date": "2006-04-01",
+          "index": 99.34
+        },
+        {
+          "period": "2006-Q3",
+          "date": "2006-07-01",
+          "index": 98.26
+        },
+        {
+          "period": "2006-Q4",
+          "date": "2006-10-01",
+          "index": 98.6
+        },
+        {
+          "period": "2007-Q1",
+          "date": "2007-01-01",
+          "index": 93.91
+        },
+        {
+          "period": "2007-Q2",
+          "date": "2007-04-01",
+          "index": 95.4
+        },
+        {
+          "period": "2007-Q3",
+          "date": "2007-07-01",
+          "index": 95.75
+        },
+        {
+          "period": "2007-Q4",
+          "date": "2007-10-01",
+          "index": 94.81
+        },
+        {
+          "period": "2008-Q1",
+          "date": "2008-01-01",
+          "index": 95.06
+        },
+        {
+          "period": "2008-Q2",
+          "date": "2008-04-01",
+          "index": 93.47
+        },
+        {
+          "period": "2008-Q3",
+          "date": "2008-07-01",
+          "index": 92.56
+        },
+        {
+          "period": "2008-Q4",
+          "date": "2008-10-01",
+          "index": 95.3
+        },
+        {
+          "period": "2009-Q1",
+          "date": "2009-01-01",
+          "index": 94.8
+        },
+        {
+          "period": "2009-Q2",
+          "date": "2009-04-01",
+          "index": 94.48
+        },
+        {
+          "period": "2009-Q3",
+          "date": "2009-07-01",
+          "index": 95.2
+        },
+        {
+          "period": "2009-Q4",
+          "date": "2009-10-01",
+          "index": 95.86
+        },
+        {
+          "period": "2010-Q1",
+          "date": "2010-01-01",
+          "index": 94.83
+        },
+        {
+          "period": "2010-Q2",
+          "date": "2010-04-01",
+          "index": 94.27
+        },
+        {
+          "period": "2010-Q3",
+          "date": "2010-07-01",
+          "index": 94.19
+        },
+        {
+          "period": "2010-Q4",
+          "date": "2010-10-01",
+          "index": 92.09
+        },
+        {
+          "period": "2011-Q1",
+          "date": "2011-01-01",
+          "index": 95.25
+        },
+        {
+          "period": "2011-Q2",
+          "date": "2011-04-01",
+          "index": 93.98
+        },
+        {
+          "period": "2011-Q3",
+          "date": "2011-07-01",
+          "index": 93.82
+        },
+        {
+          "period": "2011-Q4",
+          "date": "2011-10-01",
+          "index": 93.7
+        },
+        {
+          "period": "2012-Q1",
+          "date": "2012-01-01",
+          "index": 93.4
+        },
+        {
+          "period": "2012-Q2",
+          "date": "2012-04-01",
+          "index": 94.72
+        },
+        {
+          "period": "2012-Q3",
+          "date": "2012-07-01",
+          "index": 96.11
+        },
+        {
+          "period": "2012-Q4",
+          "date": "2012-10-01",
+          "index": 97.47
+        },
+        {
+          "period": "2013-Q1",
+          "date": "2013-01-01",
+          "index": 97.57
+        },
+        {
+          "period": "2013-Q2",
+          "date": "2013-04-01",
+          "index": 97.23
+        },
+        {
+          "period": "2013-Q3",
+          "date": "2013-07-01",
+          "index": 96.65
+        },
+        {
+          "period": "2013-Q4",
+          "date": "2013-10-01",
+          "index": 97.42
+        },
+        {
+          "period": "2014-Q1",
+          "date": "2014-01-01",
+          "index": 97.65
+        },
+        {
+          "period": "2014-Q2",
+          "date": "2014-04-01",
+          "index": 97.95
+        },
+        {
+          "period": "2014-Q3",
+          "date": "2014-07-01",
+          "index": 97.9
+        },
+        {
+          "period": "2014-Q4",
+          "date": "2014-10-01",
+          "index": 97.64
+        },
+        {
+          "period": "2015-Q1",
+          "date": "2015-01-01",
+          "index": 100.05
+        },
+        {
+          "period": "2015-Q2",
+          "date": "2015-04-01",
+          "index": 99.79
+        },
+        {
+          "period": "2015-Q3",
+          "date": "2015-07-01",
+          "index": 99.77
+        },
+        {
+          "period": "2015-Q4",
+          "date": "2015-10-01",
+          "index": 100.39
+        },
+        {
+          "period": "2016-Q1",
+          "date": "2016-01-01",
+          "index": 103.32
+        },
+        {
+          "period": "2016-Q2",
+          "date": "2016-04-01",
+          "index": 103.96
+        },
+        {
+          "period": "2016-Q3",
+          "date": "2016-07-01",
+          "index": 105.58
+        },
+        {
+          "period": "2016-Q4",
+          "date": "2016-10-01",
+          "index": 106.11
+        },
+        {
+          "period": "2017-Q1",
+          "date": "2017-01-01",
+          "index": 106.37
+        },
+        {
+          "period": "2017-Q2",
+          "date": "2017-04-01",
+          "index": 106.68
+        },
+        {
+          "period": "2017-Q3",
+          "date": "2017-07-01",
+          "index": 107.76
+        },
+        {
+          "period": "2017-Q4",
+          "date": "2017-10-01",
+          "index": 108.82
+        },
+        {
+          "period": "2018-Q1",
+          "date": "2018-01-01",
+          "index": 108.81
+        },
+        {
+          "period": "2018-Q2",
+          "date": "2018-04-01",
+          "index": 109.25
+        },
+        {
+          "period": "2018-Q3",
+          "date": "2018-07-01",
+          "index": 110.74
+        },
+        {
+          "period": "2018-Q4",
+          "date": "2018-10-01",
+          "index": 110.97
+        },
+        {
+          "period": "2019-Q1",
+          "date": "2019-01-01",
+          "index": 112.03
+        },
+        {
+          "period": "2019-Q2",
+          "date": "2019-04-01",
+          "index": 113.07
+        },
+        {
+          "period": "2019-Q3",
+          "date": "2019-07-01",
+          "index": 112.7
+        },
+        {
+          "period": "2019-Q4",
+          "date": "2019-10-01",
+          "index": 115.45
+        },
+        {
+          "period": "2020-Q1",
+          "date": "2020-01-01",
+          "index": 118.19
+        },
+        {
+          "period": "2020-Q2",
+          "date": "2020-04-01",
+          "index": 122.1
+        },
+        {
+          "period": "2020-Q3",
+          "date": "2020-07-01",
+          "index": 121.61
+        },
+        {
+          "period": "2020-Q4",
+          "date": "2020-10-01",
+          "index": 123.6
+        },
+        {
+          "period": "2021-Q1",
+          "date": "2021-01-01",
+          "index": 126.26
+        },
+        {
+          "period": "2021-Q2",
+          "date": "2021-04-01",
+          "index": 128.97
+        },
+        {
+          "period": "2021-Q3",
+          "date": "2021-07-01",
+          "index": 134.57
+        },
+        {
+          "period": "2021-Q4",
+          "date": "2021-10-01",
+          "index": 133.77
+        },
+        {
+          "period": "2022-Q1",
+          "date": "2022-01-01",
+          "index": 133.04
+        },
+        {
+          "period": "2022-Q2",
+          "date": "2022-04-01",
+          "index": 131.82
+        },
+        {
+          "period": "2022-Q3",
+          "date": "2022-07-01",
+          "index": 128.36
+        },
+        {
+          "period": "2022-Q4",
+          "date": "2022-10-01",
+          "index": 121.09
+        },
+        {
+          "period": "2023-Q1",
+          "date": "2023-01-01",
+          "index": 116.64
+        },
+        {
+          "period": "2023-Q2",
+          "date": "2023-04-01",
+          "index": 111.62
+        },
+        {
+          "period": "2023-Q3",
+          "date": "2023-07-01",
+          "index": 109.79
+        },
+        {
+          "period": "2023-Q4",
+          "date": "2023-10-01",
+          "index": 107.81
+        },
+        {
+          "period": "2024-Q1",
+          "date": "2024-01-01",
+          "index": 105.36
+        },
+        {
+          "period": "2024-Q2",
+          "date": "2024-04-01",
+          "index": 105.06
+        },
+        {
+          "period": "2024-Q3",
+          "date": "2024-07-01",
+          "index": 104.64
+        },
+        {
+          "period": "2024-Q4",
+          "date": "2024-10-01",
+          "index": 104.78
+        },
+        {
+          "period": "2025-Q1",
+          "date": "2025-01-01",
+          "index": 106.4
+        },
+        {
+          "period": "2025-Q2",
+          "date": "2025-04-01",
+          "index": 105.74
+        },
+        {
+          "period": "2025-Q3",
+          "date": "2025-07-01",
+          "index": 104.99
+        },
+        {
+          "period": "2025-Q4",
+          "date": "2025-10-01",
+          "index": 104.35
+        },
+        {
+          "period": "2026-Q1",
+          "date": "2026-01-01",
+          "index": 104.22
+        },
+        {
+          "period": "2026-Q2",
+          "date": "2026-04-01",
+          "index": 103.01
+        }
+      ]
+    }
+  }
+}

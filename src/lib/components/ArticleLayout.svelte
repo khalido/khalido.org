@@ -3,12 +3,13 @@
 	import { resolve } from '$app/paths';
 	import MarkdownBody from '#lib/content-kit/MarkdownBody.svelte';
 	import type { MarkdownSegment } from '#lib/content-kit/types.ts';
-	import { EMBEDS } from './embeds.ts';
+	import { resolveEmbed } from './embeds.ts';
 	import TOC, { type TocHeading } from './TOC.svelte';
 
 	interface ArticleMeta {
 		slug: string;
 		drawer: 'posts' | 'notes' | 'books' | 'recipes';
+		sourcePath?: string;
 		title: string;
 		hasExplicitTitle: boolean;
 		date: string;
@@ -127,7 +128,7 @@
 
 		<div class="prose max-w-none">
 			{#if segments.length > 0 || html}
-				<MarkdownBody {segments} {html} embeds={EMBEDS} />
+				<MarkdownBody {segments} {html} {resolveEmbed} sourcePath={meta.sourcePath ?? ''} />
 			{/if}
 			{#if children}
 				{@render children()}

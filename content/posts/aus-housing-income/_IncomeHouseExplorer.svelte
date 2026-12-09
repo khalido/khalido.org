@@ -1,0 +1,316 @@
+<script lang="ts">
+	import { BarChart, Tooltip, defaultChartPadding } from 'layerchart';
+	import rawData from './data.json';
+
+	const { incomePercentiles, sydneyIncomeMultiplier, houseBenchmarks, demographiaBenchmarks, history } =
+		rawData;
+
+	let incomePct = $state(50);
+	let housePrice = $state(1403117); // Sydney median house (Nov 2026)
+	let incomeBasis = $state<'gross' | 'disposable'>('gross');
+	let regionScale = $state<'aus' | 'sydney'>('aus');
+
+	// Interpolate smoothly between reported Grattan 2026 income percentiles
+	const incomeInfo = $derived.by(() => {
+		const pts = incomePercentiles;
+		let lower = pts[0];
+		let upper = pts[pts.length - 1];
+		for (let i = 0; i < pts.length; i++) {
+			if (pts[i].p <= incomePct) lower = pts[i];
+			if (pts[i].p >= incomePct) {
+				upper = pts[i];
+				break;
+			}
+		}
+		const exact = lower.p === upper.p ? lower : null;
+		const frac = exact ? 0 : (incomePct - lower.p) / (upper.p - lower.p);
+		const baseVal = exact
+			? exact[incomeBasis]
+			: lower[incomeBasis] + frac * (upper[incomeBasis] - lower[incomeBasis]);
+		const scaled = regionScale === 'sydney' ? baseVal * sydneyIncomeMultiplier : baseVal;
+		const isReported = Boolean(exact?.reported) && regionScale === 'aus';
+		return {
+			amount: Math.round(scaled / 1000) * 1000,
+			isReported
+		};
+	});
+
+	const multiple = $derived(incomeInfo.amount > 0 ? housePrice / incomeInfo.amount : 0);
+
+	const rating = $derived.by(() => {
+		if (multiple <= 3.0) return { label: 'Affordable', cls: 'bg-emerald-100 text-emerald-800' };
+		if (multiple <= 4.0) return { label: 'Moderately unaffordable', cls: 'bg-lime-100 text-lime-800' };
+		if (multiple <= 5.0) return { label: 'Seriously unaffordable', cls: 'bg-amber-100 text-amber-800' };
+		if (multiple < 9.0) return { label: 'Severely unaffordable', cls: 'bg-orange-100 text-orange-800' };
+		return { label: 'Impossibly unaffordable', cls: 'bg-rose-100 text-rose-800' };
+	});
+
+	// Closest matching historical Australian median-multiple quarter
+	const historicalMatch = $derived.by(() => {
+		const series = history.australia;
+		const peak = history.peak;
+		if (multiple > peak.ausMultiple) {
+			return `Above Australia's all-time median peak (${peak.ausMultiple.toFixed(1)}× in ${peak.period})`;
+		}
+		// Find latest pre-peak quarter where Australia's median multiple was at or below this ratio
+		let match = series[0];
+		for (const pt of series) {
+			if (pt.ausMultiple <= multiple) match = pt;
+		}
+		return `Roughly what a median Aussie earner paid in ${match.period.slice(0, 4)} (${match.ausMultiple.toFixed(1)}×)`;
+	});
+
+	// Rough deposit & mortgage servicing check (80% LVR, 30yr @ 6.25% p.a.)
+	const mortgageStats = $derived.by(() => {
+		const deposit = housePrice * 0.2;
+		const loan = housePrice * 0.8;
+		const r = 0.0625 / 12;
+		const n = 360;
+		const monthly = (loan * (r * Math.pow(1 + r, n))) / (Math.pow(1 + r, n) - 1);
+		const annualRepayment = monthly * 12;
+		const sharePct = incomeInfo.amount > 0 ? (annualRepayment / incomeInfo.amount) * 100 : 0;
+		return {
+			deposit,
+			monthly,
+			sharePct
+		};
+	});
+
+	const matchedHouse = $derived.by(() => {
+		let best = houseBenchmarks[0];
+		let bestDiff = Infinity;
+		for (const b of houseBenchmarks) {
+			const diff = Math.abs(b.price - housePrice);
+			if (diff < bestDiff) {
+				bestDiff = diff;
+				best = b;
+			}
+		}
+		return bestDiff <= 45000 ? best : null;
+	});
+
+	// Horizontal BarChart comparison against Demographia 2026 peers
+	const comparisonRows = $derived.by(() => {
+		const peerIds = ['usa', 'gbr', 'can', 'nzl', 'lon', 'aus', 'van', 'syd'];
+		const peers = demographiaBenchmarks
+			.filter((b) => peerIds.includes(b.id))
+			.map((b) => ({
+				label: b.label,
+				multiple: b.multiple,
+				isYou: false
+			}));
+		peers.push({
+			label: `Your slider (P${incomePct})`,
+			multiple: Number(multiple.toFixed(1)),
+			isYou: true
+		});
+		return peers.sort((a, b) => a.multiple - b.multiple);
+	});
+
+	const maxBarX = $derived(Math.max(15, Math.ceil(Math.max(...comparisonRows.map((r) => r.multiple)) + 1)));
+
+	const presets = [
+		{ label: 'Median buys Aus median', pct: 50, price: 867834 },
+		{ label: 'Median buys Sydney house', pct: 50, price: 1403117 },
+		{ label: '90th buys Sydney house', pct: 90, price: 1403117 },
+		{ label: '90th buys prestige (~90th)', pct: 90, price: 3400000 },
+		{ label: 'Feb 2026 Sydney peak', pct: 50, price: 1624500 }
+	];
+
+	function fmtAud(n: number): string {
+		if (n >= 1_000_000) return `$${(n / 1_000_000).toFixed(2)}M`;
+		return `$${Math.round(n / 1000).toLocaleString('en-US')}k`;
+	}
+</script>
+
+<div class="not-prose my-6 rounded-xl border border-stone-200 bg-white p-4 sm:p-5">
+	<div class="flex flex-wrap items-baseline justify-between gap-2">
+		<div>
+			<div class="text-base font-semibold text-stone-900">
+				Income percentile vs house price explorer
+			</div>
+			<p class="mt-0.5 text-xs text-stone-500">
+				Slide household income and dwelling price to compare multiples against Demographia 2026 peers.
+			</p>
+		</div>
+		<div class="flex items-center gap-1.5 text-xs">
+			<button
+				type="button"
+				onclick={() => (incomeBasis = incomeBasis === 'gross' ? 'disposable' : 'gross')}
+				class="rounded border border-stone-200 bg-stone-50 px-2 py-1 text-stone-700 hover:bg-stone-100"
+			>
+				Income: <strong>{incomeBasis}</strong>
+			</button>
+			<button
+				type="button"
+				onclick={() => (regionScale = regionScale === 'aus' ? 'sydney' : 'aus')}
+				title="ABS 2021 Census: Greater Sydney median household income is 1.19× Australia"
+				class="rounded border border-stone-200 bg-stone-50 px-2 py-1 text-stone-700 hover:bg-stone-100"
+			>
+				Scale: <strong>{regionScale === 'aus' ? 'Australia' : 'Sydney (×1.19)'}</strong>
+			</button>
+		</div>
+	</div>
+
+	<!-- Quick preset scenarios -->
+	<div class="mt-3 flex flex-wrap gap-1.5">
+		{#each presets as p (p.label)}
+			{@const active = incomePct === p.pct && Math.abs(housePrice - p.price) < 20000}
+			<button
+				type="button"
+				onclick={() => {
+					incomePct = p.pct;
+					housePrice = p.price;
+				}}
+				class="rounded-full border px-2.5 py-1 text-xs transition-colors {active
+					? 'border-stone-900 bg-stone-900 text-white'
+					: 'border-stone-200 bg-stone-50 text-stone-600 hover:border-stone-300 hover:text-stone-900'}"
+			>
+				{p.label}
+			</button>
+		{/each}
+	</div>
+
+	<!-- Two sliders -->
+	<div class="mt-5 grid gap-4 sm:grid-cols-2">
+		<label class="block rounded-lg border border-stone-200/80 bg-stone-50/50 p-3">
+			<div class="flex items-baseline justify-between gap-2 text-xs">
+				<span class="font-medium text-stone-700">Household income percentile</span>
+				<span class="font-mono text-sm font-semibold text-stone-900">
+					P{incomePct} · {fmtAud(incomeInfo.amount)}/yr
+				</span>
+			</div>
+			<input
+				type="range"
+				min={10}
+				max={95}
+				step={5}
+				bind:value={incomePct}
+				class="mt-2.5 w-full accent-blue-700"
+			/>
+			<div class="mt-1 flex justify-between text-[11px] text-stone-400">
+				<span>10th ($32k)</span>
+				<span>50th ($127k)</span>
+				<span>90th ($310k)</span>
+				<span>95th ($387k)</span>
+			</div>
+			{#if !incomeInfo.isReported}
+				<div class="mt-1 text-[10px] text-stone-400">
+					{regionScale === 'sydney'
+						? 'Scaled from Grattan 2026 national percentiles via ABS 2021 Census Sydney ratio (1.19×).'
+						: 'Interpolated between reported Grattan 2026 percentiles.'}
+				</div>
+			{/if}
+		</label>
+
+		<label class="block rounded-lg border border-stone-200/80 bg-stone-50/50 p-3">
+			<div class="flex items-baseline justify-between gap-2 text-xs">
+				<span class="font-medium text-stone-700">Dwelling purchase price</span>
+				<span class="font-mono text-sm font-semibold text-stone-900">
+					{fmtAud(housePrice)}
+				</span>
+			</div>
+			<input
+				type="range"
+				min={500000}
+				max={3800000}
+				step={25000}
+				bind:value={housePrice}
+				class="mt-2.5 w-full accent-rose-600"
+			/>
+			<div class="mt-1 flex justify-between text-[11px] text-stone-400">
+				<span>$500k</span>
+				<span>Aus $868k</span>
+				<span>Syd $1.40M</span>
+				<span>$3.8M</span>
+			</div>
+			{#if matchedHouse}
+				<div class="mt-1 text-[10px] text-stone-500">
+					Near: <strong>{matchedHouse.label}</strong>
+					{#if matchedHouse.tier === 'illustrative'}
+						<span class="text-stone-400">(illustrative tier)</span>
+					{/if}
+				</div>
+			{/if}
+		</label>
+	</div>
+
+	<!-- Key computed callout strip -->
+	<div class="mt-4 grid gap-3 rounded-lg border border-stone-200 bg-stone-50/70 p-3.5 sm:grid-cols-3">
+		<div>
+			<div class="text-[11px] font-medium uppercase tracking-wide text-stone-400">
+				Price-to-income multiple
+			</div>
+			<div class="mt-1 flex items-baseline gap-2">
+				<span class="font-mono text-2xl font-bold text-stone-900">{multiple.toFixed(1)}×</span>
+				<span class="rounded px-1.5 py-0.5 text-[10px] font-medium {rating.cls}">
+					{rating.label}
+				</span>
+			</div>
+		</div>
+
+		<div>
+			<div class="text-[11px] font-medium uppercase tracking-wide text-stone-400">
+				Historical equivalent
+			</div>
+			<div class="mt-1 text-xs leading-snug text-stone-700">
+				{historicalMatch}
+			</div>
+		</div>
+
+		<div>
+			<div class="text-[11px] font-medium uppercase tracking-wide text-stone-400">
+				80% LVR @ 6.25% (30yr)
+			</div>
+			<div class="mt-1 text-xs text-stone-700">
+				<span
+					class="font-mono font-semibold {mortgageStats.sharePct > 30
+						? 'text-rose-700'
+						: 'text-emerald-700'}"
+				>
+					{mortgageStats.sharePct.toFixed(0)}% of {incomeBasis} income
+				</span>
+				<span class="block text-[11px] text-stone-400">
+					20% deposit: {fmtAud(mortgageStats.deposit)} · ~${Math.round(mortgageStats.monthly).toLocaleString('en-US')}/mo
+				</span>
+			</div>
+		</div>
+	</div>
+
+	<!-- Horizontal LayerChart 2.16 comparison against rich countries -->
+	<div class="mt-5 text-xs font-medium text-stone-600">
+		How {multiple.toFixed(1)}× compares to Demographia 2026 median multiples (rich-country peers)
+	</div>
+	<div class="mt-2 h-[250px] w-full min-w-0">
+		<BarChart
+			data={comparisonRows}
+			orientation="horizontal"
+			y="label"
+			x="multiple"
+			xDomain={[0, maxBarX]}
+			xNice={false}
+			c={(d) => (d.isYou ? '#e11d48' : d.label.includes('Australia') || d.label === 'Sydney' ? '#1e40af' : '#cbd5e1')}
+			seriesLayout="overlap"
+			padding={defaultChartPadding({ left: 138, right: 28, top: 6, bottom: 24 })}
+			props={{
+				grid: { x: true, y: false, class: 'stroke-stone-200/80' },
+				xAxis: { format: (v: number) => `${v}×`, ticks: 5 }
+			}}
+		>
+			{#snippet tooltip()}
+				<Tooltip.Root variant="none">
+					{#snippet children({ data })}
+						{#if data}
+							<div class="rounded-md border border-stone-200 bg-white/95 px-2.5 py-1.5 text-xs shadow-md">
+								<div class="font-medium text-stone-800">{data.label}</div>
+								<div class="mt-0.5 font-mono font-semibold text-stone-900">
+									{Number(data.multiple).toFixed(1)}× income
+								</div>
+							</div>
+						{/if}
+					{/snippet}
+				</Tooltip.Root>
+			{/snippet}
+		</BarChart>
+	</div>
+</div>
