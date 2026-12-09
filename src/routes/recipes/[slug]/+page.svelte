@@ -9,4 +9,9 @@
 	<title>{data.recipe.title} — Recipes — khalido.org</title>
 </svelte:head>
 
-<ArticleLayout meta={data.recipe} headings={data.recipe.headings} html={data.recipe.html} />
+<ArticleLayout
+	meta={data.recipe}
+	headings={data.recipe.headings}
+	html={data.recipe.html}
+	segments={data.recipe.segments}
+/>

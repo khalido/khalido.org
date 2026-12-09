@@ -9,4 +9,9 @@
 	<title>{data.book.title} — Books — khalido.org</title>
 </svelte:head>
 
-<ArticleLayout meta={data.book} headings={data.book.headings} html={data.book.html} />
+<ArticleLayout
+	meta={data.book}
+	headings={data.book.headings}
+	html={data.book.html}
+	segments={data.book.segments}
+/>

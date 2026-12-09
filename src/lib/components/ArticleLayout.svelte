@@ -1,6 +1,9 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
 	import { resolve } from '$app/paths';
+	import MarkdownBody from '#lib/content-kit/MarkdownBody.svelte';
+	import type { MarkdownSegment } from '#lib/content-kit/types.ts';
+	import { EMBEDS } from './embeds.ts';
 	import TOC, { type TocHeading } from './TOC.svelte';
 
 	interface ArticleMeta {
@@ -23,11 +26,13 @@
 		meta,
 		headings = [],
 		html = '',
+		segments = [],
 		children
 	}: {
 		meta: ArticleMeta;
 		headings?: TocHeading[];
 		html?: string;
+		segments?: MarkdownSegment[];
 		children?: Snippet;
 	} = $props();
 
@@ -121,9 +126,8 @@
 		</header>
 
 		<div class="prose max-w-none">
-			{#if html}
-				<!-- eslint-disable-next-line svelte/no-at-html-tags -->
-				{@html html}
+			{#if segments.length > 0 || html}
+				<MarkdownBody {segments} {html} embeds={EMBEDS} />
 			{/if}
 			{#if children}
 				{@render children()}

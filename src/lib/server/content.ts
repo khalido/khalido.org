@@ -1,7 +1,10 @@
-import fs from 'node:fs';
-import path from 'node:path';
-import { parse as parseYaml } from 'yaml';
-import { renderMarkdown, type Heading } from './markdown.ts';
+import {
+	booksCollection,
+	notesCollection,
+	postsCollection,
+	recipesCollection
+} from '#lib/content.config.ts';
+import { renderMarkdown, type Heading, type MarkdownSegment } from './markdown.ts';
 
 export type Drawer = 'posts' | 'notes' | 'books' | 'recipes';
 export type ContentKind = 'post' | 'link' | 'quote' | 'note' | 'book' | 'recipe' | 'data';
@@ -21,6 +24,7 @@ export interface ContentEntry {
 	excerpt: string;
 	tags: string[];
 	draft: boolean;
+	readingMinutes: number;
 	link?: string;
 	via?: string;
 	viaTitle?: string;
@@ -36,100 +40,10 @@ export interface ContentEntry {
 export interface RenderedContent extends ContentEntry {
 	html: string;
 	headings: Heading[];
+	segments: MarkdownSegment[];
 }
 
-const CONTENT_ROOT = path.resolve(process.cwd(), 'content');
-const DRAWERS: Drawer[] = ['posts', 'notes', 'books', 'recipes'];
-
-function normalizeSlug(fileName: string): string {
-	return fileName
-		.replace(/\.(md|mdx)$/i, '')
-		.replace(/\/index$/i, '')
-		.toLowerCase()
-		.replace(/\s+/g, '-')
-		.replace(/[^a-z0-9-_]/g, '');
-}
-
-function walkMarkdownFiles(dir: string): string[] {
-	if (!fs.existsSync(dir)) return [];
-	const results: string[] = [];
-	for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
-		if (entry.name.startsWith('.') || entry.name.startsWith('_')) continue;
-		const full = path.join(dir, entry.name);
-		if (entry.isDirectory()) {
-			results.push(...walkMarkdownFiles(full));
-		} else if (/\.(md|mdx)$/i.test(entry.name)) {
-			results.push(full);
-		}
-	}
-	return results;
-}
-
-function splitFrontmatter(raw: string): { data: Record<string, unknown>; body: string } {
-	const match = raw.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?([\s\S]*)$/);
-	if (!match) return { data: {}, body: raw };
-	const data = (parseYaml(match[1]) as Record<string, unknown> | null) ?? {};
-	return { data, body: match[2] };
-}
-
-function formatDateIso(val: unknown): string {
-	if (val instanceof Date && !Number.isNaN(val.getTime())) return val.toISOString().slice(0, 10);
-	if (typeof val === 'string') {
-		const trimmed = val.trim();
-		const m = trimmed.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
-		if (m) return `${m[1]}-${m[2].padStart(2, '0')}-${m[3].padStart(2, '0')}`;
-		const d = new Date(trimmed);
-		if (!Number.isNaN(d.getTime())) return d.toISOString().slice(0, 10);
-	}
-	return '';
-}
-
-function stripMarkdownExcerpt(body: string, maxLen = 190): string {
-	const cleaned = body
-		.replace(/^:::ai[\s\S]*?^:::/gm, '')
-		.replace(/```[\s\S]*?```/g, '')
-		.replace(/^import .*$/gm, '')
-		.replace(/!\[[^\]]*\]\([^)]*\)/g, '')
-		.replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
-		.replace(/^#+\s+/gm, '')
-		.replace(/[*_`>~]/g, '')
-		.replace(/\s+/g, ' ')
-		.trim();
-	if (cleaned.length <= maxLen) return cleaned;
-	return cleaned.slice(0, maxLen).replace(/\s+\S*$/, '') + '…';
-}
-
-function resolveKind(drawer: Drawer, data: Record<string, unknown>): ContentKind {
-	const explicit = typeof data.kind === 'string' ? data.kind : undefined;
-	if (
-		explicit === 'post' ||
-		explicit === 'link' ||
-		explicit === 'quote' ||
-		explicit === 'note' ||
-		explicit === 'book' ||
-		explicit === 'recipe'
-	) {
-		return explicit;
-	}
-	if (drawer === 'books') return 'book';
-	if (drawer === 'recipes') return 'recipe';
-	if (drawer === 'notes') {
-		if (typeof data.quoteSource === 'string' && data.quoteSource) return 'quote';
-		if (typeof data.link === 'string' && data.link) return 'link';
-		return 'note';
-	}
-	return 'post';
-}
-
-function hostnameLabel(url: string): string {
-	try {
-		return new URL(url).hostname.replace(/^www\./, '');
-	} catch {
-		return url;
-	}
-}
-
-// Interactive routes registered alongside markdown content so they appear in indexes, tags, RSS, and llms.txt
+// Interactive SvelteKit routes registered alongside markdown posts so they appear in indexes, tags, RSS, and llms.txt
 const INTERACTIVE_ENTRIES: ContentEntry[] = [
 	{
 		slug: 'coderunner',
@@ -145,6 +59,7 @@ const INTERACTIVE_ENTRIES: ContentEntry[] = [
 		excerpt: 'Run interactive JavaScript and Observable Plot charts inline in blog posts.',
 		tags: ['javascript', 'dataviz', 'blogging'],
 		draft: false,
+		readingMinutes: 3,
 		rawMarkdown: '',
 		bodyMarkdown: '',
 		isInteractiveRoute: true
@@ -163,106 +78,121 @@ const INTERACTIVE_ENTRIES: ContentEntry[] = [
 		excerpt: 'Brent crude oil prices adjusted for inflation since 1987, plus live-refreshable daily prices.',
 		tags: ['oil', 'energy', 'data'],
 		draft: false,
+		readingMinutes: 2,
 		rawMarkdown: '',
 		bodyMarkdown: '',
 		isInteractiveRoute: true
 	}
 ];
 
-function loadDrawerRaw(drawer: Drawer): ContentEntry[] {
-	const dir = path.join(CONTENT_ROOT, drawer);
-	const files = walkMarkdownFiles(dir);
-	const seenSlugs = new Map<string, string>();
-	const entries: ContentEntry[] = [];
+function collectAll(includeDrafts: boolean): ContentEntry[] {
+	const opts = { includeDrafts };
 
-	for (const file of files) {
-		const rel = path.relative(dir, file);
-		const baseName = path.basename(rel);
-		const slug = normalizeSlug(baseName);
-		if (seenSlugs.has(slug)) {
-			throw new Error(`Duplicate normalized slug "${slug}" in ${drawer}: ${seenSlugs.get(slug)} vs ${rel}`);
-		}
-		seenSlugs.set(slug, rel);
+	const posts: ContentEntry[] = [
+		...postsCollection.all(opts).map((doc) => ({
+			slug: doc.slug,
+			drawer: 'posts' as const,
+			kind: 'post' as const,
+			url: `/posts/${doc.slug}`,
+			mdUrl: `/posts/${doc.slug}.md`,
+			sourcePath: doc.sourcePath,
+			title: doc.data.title,
+			hasExplicitTitle: true,
+			date: doc.data.date,
+			updated: doc.data.updated,
+			summary: doc.data.summary,
+			excerpt: doc.data.summary ?? doc.excerpt,
+			tags: doc.data.tags,
+			draft: doc.data.draft,
+			readingMinutes: doc.readingMinutes,
+			rawMarkdown: doc.raw,
+			bodyMarkdown: doc.body
+		})),
+		...INTERACTIVE_ENTRIES
+	];
 
-		const raw = fs.readFileSync(file, 'utf8');
-		const { data, body } = splitFrontmatter(raw);
-		const draft = Boolean(data.draft);
+	const notes: ContentEntry[] = notesCollection.all(opts).map((doc) => ({
+		slug: doc.slug,
+		drawer: 'notes' as const,
+		kind: doc.kind,
+		url: `/notes/${doc.slug}`,
+		mdUrl: `/notes/${doc.slug}.md`,
+		sourcePath: doc.sourcePath,
+		title: doc.displayTitle,
+		hasExplicitTitle: doc.hasExplicitTitle,
+		date: doc.data.date,
+		updated: doc.data.updated,
+		summary: doc.data.summary,
+		excerpt: doc.data.summary ?? doc.excerpt,
+		tags: doc.data.tags,
+		draft: doc.data.draft,
+		readingMinutes: doc.readingMinutes,
+		link: doc.data.link,
+		via: doc.data.via,
+		viaTitle: doc.data.viaTitle,
+		quoteSource: doc.data.quoteSource,
+		quoteSourceUrl: doc.data.quoteSourceUrl,
+		rawMarkdown: doc.raw,
+		bodyMarkdown: doc.body
+	}));
 
-		const rawTags = Array.isArray(data.tags) ? data.tags : [];
-		const tags = [...new Set(rawTags.map((t) => String(t).trim()).filter(Boolean))];
-		// Auto-include drawer tag for books/recipes if missing so tag pages stay complete
-		if (drawer === 'books' && !tags.includes('books')) tags.push('books');
-		if (drawer === 'recipes' && !tags.includes('recipes')) tags.push('recipes');
+	const books: ContentEntry[] = booksCollection.all(opts).map((doc) => ({
+		slug: doc.slug,
+		drawer: 'books' as const,
+		kind: 'book' as const,
+		url: `/books/${doc.slug}`,
+		mdUrl: `/books/${doc.slug}.md`,
+		sourcePath: doc.sourcePath,
+		title: doc.data.title,
+		hasExplicitTitle: true,
+		date: doc.data.date,
+		updated: doc.data.updated,
+		summary: doc.data.summary,
+		excerpt: doc.data.summary ?? doc.excerpt,
+		tags: doc.tags,
+		draft: doc.data.draft,
+		readingMinutes: doc.readingMinutes,
+		bookAuthor: doc.data.author,
+		rating: doc.data.rating,
+		rawMarkdown: doc.raw,
+		bodyMarkdown: doc.body
+	}));
 
-		const link = typeof data.link === 'string' && data.link.trim() ? data.link.trim() : undefined;
-		const explicitTitle = typeof data.title === 'string' && data.title.trim() ? data.title.trim() : undefined;
-		const summary = typeof data.summary === 'string' && data.summary.trim() ? data.summary.trim() : undefined;
-		const excerpt = summary ?? stripMarkdownExcerpt(body);
-		const fallbackTitle = link ? hostnameLabel(link) : excerpt.slice(0, 64) || slug;
+	const recipes: ContentEntry[] = recipesCollection.all(opts).map((doc) => ({
+		slug: doc.slug,
+		drawer: 'recipes' as const,
+		kind: 'recipe' as const,
+		url: `/recipes/${doc.slug}`,
+		mdUrl: `/recipes/${doc.slug}.md`,
+		sourcePath: doc.sourcePath,
+		title: doc.data.title,
+		hasExplicitTitle: true,
+		date: doc.data.date,
+		updated: doc.data.updated,
+		summary: doc.data.summary,
+		excerpt: doc.data.summary ?? doc.excerpt,
+		tags: doc.tags,
+		draft: doc.data.draft,
+		readingMinutes: doc.readingMinutes,
+		rawMarkdown: doc.raw,
+		bodyMarkdown: doc.body
+	}));
 
-		const kind = resolveKind(drawer, data);
-		const url = `/${drawer}/${slug}`;
-
-		entries.push({
-			slug,
-			drawer,
-			kind,
-			url,
-			mdUrl: `${url}.md`,
-			sourcePath: `${drawer}/${rel}`,
-			title: explicitTitle ?? fallbackTitle,
-			hasExplicitTitle: Boolean(explicitTitle),
-			date: formatDateIso(data.date),
-			updated: formatDateIso(data.updated) || undefined,
-			summary,
-			excerpt,
-			tags,
-			draft,
-			link,
-			via: typeof data.via === 'string' ? data.via : undefined,
-			viaTitle: typeof data.viaTitle === 'string' ? data.viaTitle : undefined,
-			quoteSource: typeof data.quoteSource === 'string' ? data.quoteSource : undefined,
-			quoteSourceUrl: typeof data.quoteSourceUrl === 'string' ? data.quoteSourceUrl : undefined,
-			bookAuthor:
-				typeof data.author === 'string' && data.author.trim()
-					? data.author.trim()
-					: typeof data.bookAuthor === 'string' && data.bookAuthor.trim()
-						? data.bookAuthor.trim()
-						: undefined,
-			rating: typeof data.rating === 'number' ? data.rating : undefined,
-			rawMarkdown: raw,
-			bodyMarkdown: body.trim()
-		});
-	}
-
-	if (drawer === 'posts') {
-		entries.push(...INTERACTIVE_ENTRIES);
-	}
-
-	return entries.sort((a, b) => b.date.localeCompare(a.date));
-}
-
-let cachedAll: ContentEntry[] | null = null;
-
-function getAllCached(): ContentEntry[] {
-	if (!cachedAll) {
-		cachedAll = DRAWERS.flatMap(loadDrawerRaw).sort((a, b) => b.date.localeCompare(a.date));
-	}
-	return cachedAll;
+	return [...posts, ...notes, ...books, ...recipes].sort((a, b) => b.date.localeCompare(a.date));
 }
 
 export function getAllEntries({
 	drawer,
 	includeDrafts = false
 }: { drawer?: Drawer; includeDrafts?: boolean } = {}): ContentEntry[] {
-	return getAllCached().filter((e) => {
-		if (!includeDrafts && e.draft) return false;
-		if (drawer && e.drawer !== drawer) return false;
-		return true;
-	});
+	const all = collectAll(includeDrafts);
+	return drawer ? all.filter((e) => e.drawer === drawer) : all;
 }
 
-export function getDrawerEntries(drawer: Drawer, opts?: { includeDrafts?: boolean }): ContentEntry[] {
+export function getDrawerEntries(
+	drawer: Drawer,
+	opts?: { includeDrafts?: boolean }
+): ContentEntry[] {
 	return getAllEntries({ drawer, includeDrafts: opts?.includeDrafts });
 }
 
@@ -271,18 +201,20 @@ export async function getRenderedEntry(
 	slug: string,
 	opts?: { includeDrafts?: boolean }
 ): Promise<RenderedContent | null> {
-	const entry = getDrawerEntries(drawer, opts).find((e) => e.slug === slug && !e.isInteractiveRoute);
+	const entry = getDrawerEntries(drawer, opts).find(
+		(e) => e.slug === slug && !e.isInteractiveRoute
+	);
 	if (!entry) return null;
-	const { html, headings } = await renderMarkdown(entry.rawMarkdown);
-	return { ...entry, html, headings };
+	const { html, headings, segments } = await renderMarkdown(entry.bodyMarkdown);
+	return { ...entry, html, headings, segments };
 }
 
 export async function getRenderedNotes(): Promise<RenderedContent[]> {
 	const notes = getDrawerEntries('notes');
 	return Promise.all(
 		notes.map(async (entry) => {
-			const { html, headings } = await renderMarkdown(entry.rawMarkdown);
-			return { ...entry, html, headings };
+			const { html, headings, segments } = await renderMarkdown(entry.bodyMarkdown);
+			return { ...entry, html, headings, segments };
 		})
 	);
 }

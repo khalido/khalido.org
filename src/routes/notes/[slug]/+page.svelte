@@ -9,4 +9,9 @@
 	<title>{data.note.title} — khalido.org</title>
 </svelte:head>
 
-<ArticleLayout meta={data.note} headings={data.note.headings} html={data.note.html} />
+<ArticleLayout
+	meta={data.note}
+	headings={data.note.headings}
+	html={data.note.html}
+	segments={data.note.segments}
+/>

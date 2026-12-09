@@ -9,4 +9,9 @@
 	<title>{data.post.title} — khalido.org</title>
 </svelte:head>
 
-<ArticleLayout meta={data.post} headings={data.post.headings} html={data.post.html} />
+<ArticleLayout
+	meta={data.post}
+	headings={data.post.headings}
+	html={data.post.html}
+	segments={data.post.segments}
+/>
