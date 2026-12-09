@@ -1,6 +1,5 @@
 ---
 title: Python setup
-summary: to follow
 date: 2022-01-02
 tags:
   - python

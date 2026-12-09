@@ -3,7 +3,7 @@ title: Revolusi - Indonesia and the birth of the modern world
 draft: true
 date: 2024-12-25
 rating: 4
-book-author: David Van Reybrouck
+author: David Van Reybrouck
 tags:
   - books
   - indonesia

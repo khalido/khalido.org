@@ -1,7 +1,6 @@
 ---
 title: "Quarterly Essay 81: Getting to Zero - Australia’s Energy Transition"
 date: 2021-06-02
-summary: notes
 rating: 3
 tags:
   - books

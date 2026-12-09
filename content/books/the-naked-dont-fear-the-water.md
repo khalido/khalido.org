@@ -2,7 +2,6 @@
 title: The Naked Don't Fear the Water
 date: 2022-04-21
 rating: 5
-author:
 tags:
   - books
   - nonfiction

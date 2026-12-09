@@ -2,7 +2,7 @@
 title: Chai Time at Cinnamon Gardens
 date: 2023-07-29
 rating: 4.5
-bookAuthor: Shankari Chandran
+author: Shankari Chandran
 tags:
   - books
   - australia

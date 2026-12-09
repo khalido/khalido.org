@@ -1,5 +1,5 @@
 ---
-title: "Gooogle Chrome"
+title: "Google Chrome"
 date: 2017-03-09
 updated: 2020-03-09
 summary: "make chrome work better"

@@ -1,7 +1,7 @@
 ---
 title: Astro Blogging
 date: 2023-08-09
-updated: 2024-12-1
+updated: 2024-12-01
 summary: Switched the blog over to Astro
 tags:
   - astro

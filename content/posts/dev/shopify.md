@@ -2,7 +2,7 @@
 title: "Shopify"
 summary: "notes for setting up a shopify site"
 date: 2022-01-12
-draft: True
+draft: true
 tags:
   - web
 ---

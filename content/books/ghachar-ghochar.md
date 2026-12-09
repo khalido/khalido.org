@@ -1,6 +1,5 @@
 ---
 title: Ghachar Ghochar
-summary: to follow
 date: 2022-02-28
 rating: 4
 tags:

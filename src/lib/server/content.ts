@@ -223,7 +223,12 @@ function loadDrawerRaw(drawer: Drawer): ContentEntry[] {
 			viaTitle: typeof data.viaTitle === 'string' ? data.viaTitle : undefined,
 			quoteSource: typeof data.quoteSource === 'string' ? data.quoteSource : undefined,
 			quoteSourceUrl: typeof data.quoteSourceUrl === 'string' ? data.quoteSourceUrl : undefined,
-			bookAuthor: typeof data.bookAuthor === 'string' ? data.bookAuthor : undefined,
+			bookAuthor:
+				typeof data.author === 'string' && data.author.trim()
+					? data.author.trim()
+					: typeof data.bookAuthor === 'string' && data.bookAuthor.trim()
+						? data.bookAuthor.trim()
+						: undefined,
 			rating: typeof data.rating === 'number' ? data.rating : undefined,
 			rawMarkdown: raw,
 			bodyMarkdown: body.trim()

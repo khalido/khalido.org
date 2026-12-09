@@ -1,7 +1,7 @@
 ---
 title: "Setting up Linux on a Chromebook with Crostini"
 date: 2018-08-24
-lastmod: 2020-01-07
+updated: 2020-01-07
 tags:
   - chromebooks
   - linux

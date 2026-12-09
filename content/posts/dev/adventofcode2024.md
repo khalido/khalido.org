@@ -1,6 +1,6 @@
 ---
 title: Advent of Code 2024
-date: 2024-12-1
+date: 2024-12-01
 updated: 2024-12-02
 tags:
   - python
