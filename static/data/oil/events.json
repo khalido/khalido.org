@@ -1,12 +1,107 @@
 [
-  {"date": "1986-03-01", "y": 40, "anchor": "top", "label": "Saudi Arabia floods market, prices crash"},
-  {"date": "1990-08-02", "y": 75, "anchor": "bottom", "label": "Iraq invades Kuwait"},
-  {"date": "1998-12-01", "y": 25, "anchor": "top", "label": "Asian financial crisis, oil hits $10"},
-  {"date": "2003-03-20", "y": 55, "anchor": "bottom", "label": "US invades Iraq"},
-  {"date": "2008-07-01", "y": 190, "anchor": "bottom", "label": "Oil peaks at $147 (nominal)"},
-  {"date": "2008-12-01", "y": 60, "anchor": "top", "label": "Financial crisis, oil crashes to $34"},
-  {"date": "2014-11-27", "y": 100, "anchor": "bottom", "label": "OPEC refuses to cut, US shale glut"},
-  {"date": "2016-01-20", "y": 35, "anchor": "top", "label": "Oil hits $26, lowest since 2003"},
-  {"date": "2020-04-20", "y": 30, "anchor": "top", "label": "COVID crash, WTI goes negative"},
-  {"date": "2022-03-08", "y": 140, "anchor": "bottom", "label": "Russia-Ukraine war, Brent hits $128"}
+  {
+    "id": "gulf-war",
+    "date": "1990-10-01",
+    "tier": "primary",
+    "shortLabel": "Gulf War",
+    "label": "Iraq invades Kuwait",
+    "detail": "Kuwaiti and Iraqi exports halt after the August 1990 invasion; Brent doubles within two months.",
+    "labelOffset": { "x": 0, "y": -28 }
+  },
+  {
+    "id": "asian-crisis",
+    "date": "1998-12-01",
+    "tier": "secondary",
+    "shortLabel": "Asian crisis",
+    "label": "Asian financial crisis",
+    "detail": "Regional demand collapses while OPEC raises quotas; Brent falls near $10 nominal."
+  },
+  {
+    "id": "iraq-2003",
+    "date": "2003-03-01",
+    "tier": "secondary",
+    "shortLabel": "Iraq war",
+    "label": "US-led invasion of Iraq",
+    "detail": "Pre-war risk premium pushes oil higher as Iraqi exports pause."
+  },
+  {
+    "id": "peak-2008",
+    "date": "2008-07-01",
+    "tier": "primary",
+    "shortLabel": "2008 Peak",
+    "label": "Oil peaks at $147 nominal",
+    "detail": "Tight spare capacity and emerging-market demand send Brent to an all-time inflation-adjusted high.",
+    "labelOffset": { "x": 0, "y": -26 }
+  },
+  {
+    "id": "gfc-crash",
+    "date": "2008-12-01",
+    "tier": "secondary",
+    "shortLabel": "GFC crash",
+    "label": "Global financial crisis",
+    "detail": "Credit freeze and recession slash Brent from $147 to under $40 nominal in five months."
+  },
+  {
+    "id": "shale-glut",
+    "date": "2014-11-01",
+    "tier": "secondary",
+    "shortLabel": "Shale glut",
+    "label": "OPEC declines to cut output",
+    "detail": "OPEC defends market share against booming US shale production, kicking off a two-year slide."
+  },
+  {
+    "id": "low-2016",
+    "date": "2016-01-01",
+    "tier": "secondary",
+    "shortLabel": "2016 low",
+    "label": "Brent hits $26 nominal",
+    "detail": "Oversupply and lifting of Iran sanctions push Brent to its lowest level since 2003."
+  },
+  {
+    "id": "covid-crash",
+    "date": "2020-04-01",
+    "tier": "primary",
+    "shortLabel": "COVID",
+    "label": "COVID-19 demand collapse",
+    "detail": "Global lockdowns evaporate transport fuel demand; Brent plunges under $20 and WTI briefly turns negative.",
+    "labelOffset": { "x": -10, "y": 24 }
+  },
+  {
+    "id": "ukraine-war",
+    "date": "2022-03-01",
+    "tier": "primary",
+    "shortLabel": "Ukraine",
+    "label": "Russia invades Ukraine",
+    "detail": "Sanctions and fears of Russian supply loss drive Brent to $128 nominal in March 2022.",
+    "labelOffset": { "x": -22, "y": -26 }
+  },
+  {
+    "id": "iran-war-start",
+    "date": "2026-03-01",
+    "tier": "secondary",
+    "shortLabel": "Iran war starts",
+    "label": "US–Israel strikes on Iran (Feb 28)",
+    "detail": "Initial strikes and Iranian retaliation closing the Strait of Hormuz jolt Brent from ~$71 to over $100.",
+    "href": "/posts/iran_2026",
+    "hrefLabel": "Read my notes on the Iran war"
+  },
+  {
+    "id": "hormuz-april",
+    "date": "2026-04-01",
+    "tier": "secondary",
+    "shortLabel": "Hormuz surge",
+    "label": "Brent hits $126 intraday",
+    "detail": "Sustained Hormuz disruption lifts monthly average to $117, peaking at $126.10 intraday on April 30."
+  },
+  {
+    "id": "iran-war-peak",
+    "date": "2026-10-01",
+    "tier": "primary",
+    "shortLabel": "Iran War",
+    "label": "Iran war wartime peak ($124 avg)",
+    "detail": "Renewed autumn escalation and tighter tanker restrictions push monthly Brent to $123.93 before bypass routes ease prices toward ~$90.",
+    "href": "/posts/iran_2026",
+    "hrefLabel": "Read my notes on the Iran war",
+    "labelOffset": { "x": -34, "y": -26 }
+  }
 ]
