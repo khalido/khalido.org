@@ -36,12 +36,6 @@ export const GET: RequestHandler = () => {
 		lines.push('');
 	}
 
-	lines.push('## Data Stories', '');
-	lines.push(
-		`- [Oil Prices](${SITE}/data/oil): Brent crude oil prices adjusted for inflation + 30-day candlestick (HTML only — interactive charts)`
-	);
-	lines.push('');
-
 	lines.push('## Tools', '');
 	for (const tool of TOOLS.filter((t) => !t.test)) {
 		lines.push(`- [${tool.name}](${SITE}/tools/${tool.slug}): ${tool.desc}`);

@@ -27,7 +27,7 @@ import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
-const DATA_DIR = join(__dirname, "..", "public", "data");
+const DATA_DIR = join(__dirname, "..", "static", "data");
 
 // Load .env file if it exists
 const envPath = join(__dirname, "..", ".env");
@@ -80,30 +80,34 @@ async function fetchSeries(
   }));
 }
 
-async function fetchYahooDaily(symbol: string, days: number) {
-  const { default: YahooFinance } = await import("yahoo-finance2");
-  const yahooFinance = new YahooFinance();
-  const period1 = new Date(Date.now() - days * 86400000);
-  console.log(`[fetch] Yahoo Finance: ${symbol} daily from ${period1.toISOString().split("T")[0]}...`);
-  const result = await yahooFinance.chart(symbol, {
-    period1,
-    interval: "1d" as const,
+async function fetchYahooDaily(symbol: string, range = "1y") {
+  console.log(`[fetch] Yahoo Finance: ${symbol} daily (${range})...`);
+  const url = `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(symbol)}?range=${range}&interval=1d`;
+  const res = await fetch(url, {
+    headers: { "User-Agent": "Mozilla/5.0 (compatible; khalido.org/1.0)" },
   });
-  return result.quotes.map((q: any) => ({
-    date: q.date.toISOString().split("T")[0],
-    open: q.open ? parseFloat(q.open.toFixed(2)) : null,
-    high: q.high ? parseFloat(q.high.toFixed(2)) : null,
-    low: q.low ? parseFloat(q.low.toFixed(2)) : null,
-    close: q.close ? parseFloat(q.close.toFixed(2)) : null,
-    volume: q.volume,
-  }));
+  if (!res.ok) throw new Error(`Yahoo Finance error for ${symbol}: ${res.status} ${res.statusText}`);
+  const data = (await res.json()) as any;
+  const result = data?.chart?.result?.[0];
+  const timestamps: number[] = result?.timestamp ?? [];
+  const q = result?.indicators?.quote?.[0] ?? {};
+  return timestamps
+    .map((ts, i) => ({
+      date: new Date(ts * 1000).toISOString().split("T")[0],
+      open: typeof q.open?.[i] === "number" ? parseFloat(q.open[i].toFixed(2)) : null,
+      high: typeof q.high?.[i] === "number" ? parseFloat(q.high[i].toFixed(2)) : null,
+      low: typeof q.low?.[i] === "number" ? parseFloat(q.low[i].toFixed(2)) : null,
+      close: typeof q.close?.[i] === "number" ? parseFloat(q.close[i].toFixed(2)) : null,
+      volume: typeof q.volume?.[i] === "number" ? q.volume[i] : null,
+    }))
+    .filter((row) => row.close !== null);
 }
 
 async function main() {
   // Fetch all data in parallel
   const [brent, brentDaily, cpi, energySpend, totalPce, gas] = await Promise.all([
     fetchSeries("DCOILBRENTEU", { frequency: "m" }), // Brent daily aggregated to monthly (FRED, from 1987)
-    fetchYahooDaily("BZ=F", 365),                // Brent daily OHLC, last year (Yahoo)
+    fetchYahooDaily("BZ=F", "1y"),               // Brent daily OHLC, last year (Yahoo)
     fetchSeries("CPIAUCSL"),                     // CPI monthly, all history
     fetchSeries("DNRGRC1M027SBEA"),              // Energy spending, monthly
     fetchSeries("PCE"),                          // Total consumer spending, monthly

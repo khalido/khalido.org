@@ -1,18 +1,25 @@
 <script lang="ts">
+	import ArticleLayout from '#lib/components/ArticleLayout.svelte';
 	import OilPriceChart from '#lib/components/OilPriceChart.svelte';
+
+	const meta = {
+		slug: 'oil-prices',
+		drawer: 'posts' as const,
+		title: 'Oil Prices',
+		hasExplicitTitle: true,
+		date: '2026-12-09',
+		tags: ['oil', 'energy', 'data'],
+		mdUrl: null
+	};
 </script>
 
 <svelte:head>
 	<title>Oil Prices — khalido.org</title>
 </svelte:head>
 
-<article class="max-w-3xl">
-	<header class="mb-4">
-		<h1 class="text-3xl font-bold tracking-tight text-stone-900">Oil Prices</h1>
-		<p class="mt-1 text-sm text-stone-500">
-			Brent crude oil prices adjusted for inflation, plus latest 30 trading days snapshot.
-		</p>
-	</header>
-
+<ArticleLayout {meta}>
+	<p class="text-sm text-stone-500">
+		Brent crude oil prices adjusted for inflation since 1987, plus live-refreshable recent daily prices.
+	</p>
 	<OilPriceChart />
-</article>
+</ArticleLayout>

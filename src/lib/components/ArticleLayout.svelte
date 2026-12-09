@@ -31,7 +31,7 @@
 		children?: Snippet;
 	} = $props();
 
-	const hasToc = $derived(headings.filter((h) => h.depth >= 2 && h.depth <= 4).length >= 3);
+	const hasToc = $derived(headings.filter((h) => h.depth === 2 || h.depth === 3).length >= 2);
 
 	function formatDate(iso: string): string {
 		if (!iso) return '';
@@ -50,11 +50,16 @@
 	);
 </script>
 
-<div class={hasToc ? 'lg:grid lg:grid-cols-[minmax(0,1fr)_13.5rem] lg:items-start lg:gap-10' : ''}>
+<!-- Note: no items-start on the grid so the right <aside> stretches to full article height and sticky top-6 works -->
+<div class={hasToc ? 'lg:grid lg:grid-cols-[minmax(0,1fr)_13rem] lg:gap-10' : ''}>
 	<article class="min-w-0 max-w-3xl">
-		<header class="mb-6">
+		{#if hasToc}
+			<TOC {headings} mode="mobile" />
+		{/if}
+
+		<header class="mb-5">
 			{#if meta.title}
-				<h1 class="text-2xl font-bold tracking-tight text-stone-900 sm:text-3xl">
+				<h1 class="text-2xl font-bold tracking-tight text-stone-900">
 					{#if meta.link}
 						<!-- eslint-disable svelte/no-navigation-without-resolve -->
 						<a
@@ -72,7 +77,7 @@
 				</h1>
 			{/if}
 
-			<div class="mt-2.5 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs text-stone-500">
+			<div class="mt-1.5 flex flex-wrap items-baseline gap-x-2.5 gap-y-1 text-xs text-stone-500">
 				{#if meta.date}
 					<span>
 						posted <time datetime={meta.date} class="text-stone-700">{formatDate(meta.date)}</time>
@@ -100,34 +105,20 @@
 					<!-- eslint-enable -->
 				{/if}
 				{#if meta.tags.length}
-					<div class="flex flex-wrap gap-1.5">
+					<span class="text-stone-300">·</span>
+					<div class="inline-flex flex-wrap gap-1.5">
 						{#each meta.tags as tag (tag)}
 							<a
 								href={resolve('/tags/[tag]', { tag })}
-								class="rounded bg-stone-100 px-1.5 py-0.5 font-medium text-pink-600 transition-colors hover:bg-pink-600 hover:text-white"
+								class="font-medium text-pink-600 hover:underline"
 							>
 								#{tag}
 							</a>
 						{/each}
 					</div>
 				{/if}
-				{#if meta.mdUrl}
-					<!-- eslint-disable svelte/no-navigation-without-resolve -->
-					<a
-						href={meta.mdUrl}
-						class="ml-auto font-mono text-stone-400 transition-colors hover:text-stone-700"
-						title="View raw markdown twin"
-					>
-						.md
-					</a>
-					<!-- eslint-enable -->
-				{/if}
 			</div>
 		</header>
-
-		{#if hasToc}
-			<TOC {headings} mode="mobile" />
-		{/if}
 
 		<div class="prose max-w-none">
 			{#if html}
@@ -148,7 +139,7 @@
 			<div class="flex items-center gap-3">
 				{#if meta.mdUrl}
 					<!-- eslint-disable svelte/no-navigation-without-resolve -->
-					<a href={meta.mdUrl} class="font-mono hover:text-stone-800">markdown twin</a>
+					<a href={meta.mdUrl} class="font-mono text-stone-400 hover:text-stone-700">.md</a>
 					<!-- eslint-enable -->
 				{/if}
 				<a href={resolve('/' + meta.drawer as '/posts')} class="hover:text-stone-800">

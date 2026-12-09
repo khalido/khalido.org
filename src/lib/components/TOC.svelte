@@ -13,12 +13,15 @@
 		mode?: 'mobile' | 'desktop';
 	} = $props();
 
-	const filtered = $derived(headings.filter((h) => h.depth >= 2 && h.depth <= 4));
+	// Keep TOC clean and two levels deep (h2 + h3)
+	const filtered = $derived(headings.filter((h) => h.depth === 2 || h.depth === 3));
 	const minDepth = $derived(filtered.length ? Math.min(...filtered.map((h) => h.depth)) : 2);
 	let activeSlug = $state<string>('');
+	let mobileOpen = $state(false);
+
+	const activeHeading = $derived(filtered.find((h) => h.slug === activeSlug) ?? filtered[0]);
 
 	$effect(() => {
-		if (mode !== 'desktop') return;
 		const list = filtered;
 		if (!list.length || typeof IntersectionObserver === 'undefined') return;
 
@@ -39,7 +42,7 @@
 				}
 			},
 			{
-				rootMargin: '-64px 0px -65% 0px',
+				rootMargin: '-56px 0px -65% 0px',
 				threshold: [0, 1]
 			}
 		);
@@ -60,33 +63,59 @@
 	});
 </script>
 
-{#if filtered.length >= 3}
+{#if filtered.length >= 2}
 	{#if mode === 'mobile'}
-		<details class="mb-6 rounded-lg border border-stone-200 bg-stone-50/70 px-4 py-2.5 text-sm lg:hidden">
-			<summary class="cursor-pointer font-medium text-stone-700 select-none">On this page</summary>
-			<ul class="mt-2.5 space-y-1 border-l border-stone-200 pl-3 text-xs">
-				{#each filtered as h (h.slug)}
-					<li style:padding-left={`${(h.depth - minDepth) * 0.75}rem`}>
-						<a href={`#${h.slug}`} class="block py-0.5 text-stone-600 hover:text-stone-900">
-							{h.text}
-						</a>
-					</li>
-				{/each}
-			</ul>
-		</details>
+		<!-- Slim sticky top bar on mobile/tablet showing current section -->
+		<div class="sticky top-0 z-20 -mx-4 mb-5 border-b border-stone-200 bg-white/95 px-4 py-2 backdrop-blur-xs sm:-mx-6 sm:px-6 lg:hidden">
+			<button
+				type="button"
+				onclick={() => (mobileOpen = !mobileOpen)}
+				aria-expanded={mobileOpen}
+				class="flex w-full items-center justify-between gap-2 text-left text-xs"
+			>
+				<span class="truncate text-stone-700">
+					<span class="font-semibold uppercase tracking-wide text-stone-400">Contents</span>
+					{#if activeHeading}
+						<span class="mx-1.5 text-stone-300">·</span>
+						<span>{activeHeading.text}</span>
+					{/if}
+				</span>
+				<span class="shrink-0 font-mono text-stone-400">{mobileOpen ? '▲' : '▼'}</span>
+			</button>
+
+			{#if mobileOpen}
+				<ul class="mt-2 max-h-[55vh] space-y-1 overflow-y-auto border-l border-stone-200 pl-3 pb-1 text-xs">
+					{#each filtered as h (h.slug)}
+						{@const isActive = activeSlug === h.slug}
+						<li style:padding-left={`${(h.depth - minDepth) * 0.75}rem`}>
+							<a
+								href={`#${h.slug}`}
+								onclick={() => (mobileOpen = false)}
+								class="block py-1 {isActive
+									? 'font-medium text-pink-600'
+									: 'text-stone-600 hover:text-stone-900'}"
+							>
+								{h.text}
+							</a>
+						</li>
+					{/each}
+				</ul>
+			{/if}
+		</div>
 	{:else}
+		<!-- Sticky right-side TOC on desktop (aside stretches full grid row height so sticky stays pinned) -->
 		<aside aria-label="Table of contents" class="hidden lg:block">
-			<div class="sticky top-8 max-h-[calc(100vh-4rem)] overflow-y-auto pr-1">
-				<div class="mb-2.5 text-[11px] font-semibold uppercase tracking-wider text-stone-400">
+			<div class="sticky top-6 max-h-[calc(100vh-3rem)] overflow-y-auto pr-1">
+				<div class="mb-2 text-[11px] font-semibold uppercase tracking-wider text-stone-400">
 					On this page
 				</div>
-				<ul class="space-y-1 border-l border-stone-200 text-xs">
+				<ul class="space-y-0.5 border-l border-stone-200 text-xs">
 					{#each filtered as h (h.slug)}
 						{@const isActive = activeSlug === h.slug}
 						<li>
 							<a
 								href={`#${h.slug}`}
-								style:padding-left={`${0.75 + (h.depth - minDepth) * 0.65}rem`}
+								style:padding-left={`${0.75 + (h.depth - minDepth) * 0.7}rem`}
 								class="-ml-px block border-l-2 py-1 leading-snug transition-colors {isActive
 									? 'border-pink-500 font-medium text-stone-900'
 									: 'border-transparent text-stone-500 hover:border-stone-300 hover:text-stone-800'}"

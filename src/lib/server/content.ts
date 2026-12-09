@@ -148,6 +148,24 @@ const INTERACTIVE_ENTRIES: ContentEntry[] = [
 		rawMarkdown: '',
 		bodyMarkdown: '',
 		isInteractiveRoute: true
+	},
+	{
+		slug: 'oil-prices',
+		drawer: 'posts',
+		kind: 'post',
+		url: '/data/oil',
+		mdUrl: null,
+		sourcePath: 'src/routes/data/oil/+page.svelte',
+		title: 'Oil Prices',
+		hasExplicitTitle: true,
+		date: '2026-12-09',
+		summary: 'Brent crude oil prices adjusted for inflation since 1987, plus live-refreshable daily prices.',
+		excerpt: 'Brent crude oil prices adjusted for inflation since 1987, plus live-refreshable daily prices.',
+		tags: ['oil', 'energy', 'data'],
+		draft: false,
+		rawMarkdown: '',
+		bodyMarkdown: '',
+		isInteractiveRoute: true
 	}
 ];
 

@@ -16,7 +16,6 @@ export const GET: RequestHandler = () => {
 		'/tools',
 		'/tags',
 		'/about',
-		'/data/oil',
 		...getAllEntries().map((e) => e.url),
 		...TOOLS.filter((t) => !t.test).map((t) => `/tools/${t.slug}`)
 	];
