@@ -115,6 +115,13 @@
 							<span class="rounded bg-amber-50 px-1.5 py-0.5 font-medium text-amber-700">
 								{item.kind}
 							</span>
+							{#if item.hasExplicitTitle}
+								<!-- eslint-disable svelte/no-navigation-without-resolve -->
+								<a href={item.url} class="text-sm font-semibold text-stone-900 hover:underline">
+									{item.title}
+								</a>
+								<!-- eslint-enable -->
+							{/if}
 							{#if item.tags.length}
 								<span class="inline-flex flex-wrap gap-1.5">
 									{#each item.tags as tag (tag)}

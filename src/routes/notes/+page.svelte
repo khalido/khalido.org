@@ -22,6 +22,14 @@
 			<article class="py-5 first:pt-1">
 				<div class="flex flex-wrap items-baseline gap-x-2.5 text-xs text-stone-400">
 					<span class="rounded bg-amber-50 px-1.5 py-0.5 font-medium text-amber-700">{note.kind}</span>
+					{#if note.hasExplicitTitle}
+						<a
+							href={resolve('/notes/[slug]', { slug: note.slug })}
+							class="text-sm font-semibold text-stone-900 hover:underline"
+						>
+							{note.title}
+						</a>
+					{/if}
 					{#if note.date}<time datetime={note.date} class="font-mono">{note.date}</time>{/if}
 					{#if note.via}
 						<!-- eslint-disable svelte/no-navigation-without-resolve -->

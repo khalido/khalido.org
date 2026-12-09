@@ -1,8 +1,5 @@
 ---
 title: "Data Science blogs"
-summary: useful data science related blogs
-category: [data-science]
-toc: false
 date: 2019-03-04
 tags:
   - data

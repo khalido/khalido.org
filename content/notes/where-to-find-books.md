@@ -1,7 +1,7 @@
 ---
 title: Where to find books
 date: 2023-08-29
-summary: "Where to go to find book recommendations"
+link: https://www.worldswithoutend.com/
 tags:
   - books
 ---

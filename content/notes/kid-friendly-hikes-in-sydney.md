@@ -1,6 +1,7 @@
 ---
 title: Short hikes in Sydney
 date: 2021-08-06
+link: https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/hermitage-foreshore-track
 tags:
   - hikes
   - sydney

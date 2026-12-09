@@ -1,6 +1,5 @@
 ---
 title: "MITx 6.00.2X: Intro to Computational Thinking and Data Science"
-summary: "a great intro course to python"
 date: 2018-09-20
 tags:
   - courses
