@@ -1,9 +1,26 @@
 <script lang="ts">
 	import { browser } from '$app/env';
+	import ArticleLayout from '#lib/components/ArticleLayout.svelte';
 	import CodeRunner from '#lib/components/CodeRunner.svelte';
 	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();
+
+	const meta = {
+		slug: 'coderunner',
+		drawer: 'posts' as const,
+		title: 'Live code blocks with CodeRunner',
+		hasExplicitTitle: true,
+		date: '2026-03-09',
+		tags: ['javascript', 'dataviz', 'blogging'],
+		mdUrl: null
+	};
+
+	const headings = [
+		{ depth: 2, slug: 'fibonacci-sequence', text: 'Fibonacci sequence' },
+		{ depth: 2, slug: 'interactive-chart-with-inputs', text: 'Interactive chart with Inputs' },
+		{ depth: 2, slug: 'csv-data', text: 'CSV data' }
+	];
 
 	const fibCode = `function fib(n) {
   const seq = [0, 1];
@@ -31,36 +48,45 @@ return Plot.plot({
     showDots.value ? Plot.dot(data, { x: "x", y: "y", fill: color.value, r: 2 }) : null,
   ].filter(Boolean),
 });`;
+
+	const csvCode = `const res = await fetch("https://raw.githubusercontent.com/datasets/oil-prices/refs/heads/main/data/brent-daily.csv");
+const oil = csvParse(await res.text(), autoType);
+
+return Plot.plot({
+  width: 600, height: 250,
+  style: { background: "transparent" },
+  x: { label: null },
+  y: { grid: true, label: "$/barrel" },
+  marks: [
+    Plot.areaY(oil, { x: "Date", y: "Price", fill: "#6366f1", fillOpacity: 0.05 }),
+    Plot.lineY(oil, { x: "Date", y: "Price", stroke: "#018CD4", strokeWidth: 1, tip: true }),
+    Plot.ruleY([0]),
+  ],
+});`;
 </script>
 
 <svelte:head>
 	<title>Live code blocks with CodeRunner — khalido.org</title>
 </svelte:head>
 
-<article class="max-w-3xl">
-	<header class="mb-6">
-		<h1 class="text-3xl font-bold tracking-tight text-stone-900">Live code blocks with CodeRunner</h1>
-		<div class="mt-2 flex items-center gap-3 text-xs text-stone-500">
-			<time datetime="2026-03-09">2026-03-09</time>
-			<span class="rounded bg-stone-100 px-1.5 py-0.5 text-stone-600">#javascript</span>
-			<span class="rounded bg-stone-100 px-1.5 py-0.5 text-stone-600">#dataviz</span>
-		</div>
-	</header>
+<ArticleLayout {meta} {headings}>
+	<!-- eslint-disable-next-line svelte/no-at-html-tags -->
+	{@html data.introHtml}
 
-	<div class="prose max-w-none">
-		<!-- eslint-disable-next-line svelte/no-at-html-tags -->
-		{@html data.introHtml}
+	<h2 id="fibonacci-sequence">Fibonacci sequence</h2>
+	{#if browser}
+		<CodeRunner collapsed={false} code={fibCode} />
+	{/if}
 
-		<h2>Fibonacci sequence</h2>
-		{#if browser}
-			<CodeRunner collapsed={false} code={fibCode} />
-		{/if}
+	<h2 id="interactive-chart-with-inputs">Interactive chart with Inputs</h2>
+	<!-- eslint-disable-next-line svelte/no-at-html-tags -->
+	{@html data.inputsAiHtml}
+	{#if browser}
+		<CodeRunner collapsed={false} code={plotCode} />
+	{/if}
 
-		<h2>Interactive chart with Inputs</h2>
-		<!-- eslint-disable-next-line svelte/no-at-html-tags -->
-		{@html data.inputsAiHtml}
-		{#if browser}
-			<CodeRunner collapsed={false} code={plotCode} />
-		{/if}
-	</div>
-</article>
+	<h2 id="csv-data">CSV data</h2>
+	{#if browser}
+		<CodeRunner collapsed={false} code={csvCode} />
+	{/if}
+</ArticleLayout>

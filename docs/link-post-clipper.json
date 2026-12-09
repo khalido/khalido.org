@@ -6,5 +6,5 @@
 	"properties": [],
 	"triggers": [],
 	"noteNameFormat": "{{title | lower | replace:\" \":\"-\" | replace:\"/\":\"-\" | replace:\"&\":\"and\" | replace:\"--\":\"-\" |   replace:\"?\":\"\" | replace:\"!\":\"\" | replace:\":\":\"\" | replace:\"\\\"\":\"\" | replace:\"'\":\"\" |   replace:\"#\":\"\" | replace:\".\":\"\"}}",
-	"path": "links"
+	"path": "notes"
 }

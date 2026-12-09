@@ -1,25 +1,98 @@
 @import 'tailwindcss';
 @plugin '@tailwindcss/typography';
+@source '../../node_modules/svelte-streamdown/dist/**/*';
+
+@custom-variant dark (&:is(.dark *));
 
 :root {
+	--radius: 0.625rem;
 	--background: oklch(1 0 0);
 	--foreground: oklch(0.145 0.015 264);
+	--card: oklch(1 0 0);
+	--card-foreground: oklch(0.145 0.015 264);
+	--popover: oklch(1 0 0);
+	--popover-foreground: oklch(0.145 0.015 264);
+	--primary: oklch(0.208 0.042 265.755);
+	--primary-foreground: oklch(0.984 0.003 247.858);
+	--secondary: oklch(0.968 0.007 247.896);
+	--secondary-foreground: oklch(0.208 0.042 265.755);
+	--muted: oklch(0.968 0.007 247.896);
+	--muted-foreground: oklch(0.554 0.046 257.417);
+	--accent: oklch(0.968 0.007 247.896);
+	--accent-foreground: oklch(0.208 0.042 265.755);
+	--destructive: oklch(0.577 0.245 27.325);
 	--border: oklch(0.922 0.008 264);
+	--input: oklch(0.922 0.008 264);
+	--ring: oklch(0.704 0.04 256.788);
+	--chart-1: oklch(0.646 0.222 41.116);
+	--chart-2: oklch(0.6 0.118 184.704);
+	--chart-3: oklch(0.398 0.07 227.392);
+	--chart-4: oklch(0.828 0.189 84.429);
+	--chart-5: oklch(0.769 0.188 70.08);
+}
+
+@theme inline {
+	--radius-sm: calc(var(--radius) - 4px);
+	--radius-md: calc(var(--radius) - 2px);
+	--radius-lg: var(--radius);
+	--radius-xl: calc(var(--radius) + 4px);
+	--color-background: var(--background);
+	--color-foreground: var(--foreground);
+	--color-card: var(--card);
+	--color-card-foreground: var(--card-foreground);
+	--color-popover: var(--popover);
+	--color-popover-foreground: var(--popover-foreground);
+	--color-primary: var(--primary);
+	--color-primary-foreground: var(--primary-foreground);
+	--color-secondary: var(--secondary);
+	--color-secondary-foreground: var(--secondary-foreground);
+	--color-muted: var(--muted);
+	--color-muted-foreground: var(--muted-foreground);
+	--color-accent: var(--accent);
+	--color-accent-foreground: var(--accent-foreground);
+	--color-destructive: var(--destructive);
+	--color-border: var(--border);
+	--color-input: var(--input);
+	--color-ring: var(--ring);
+	--color-chart-1: var(--chart-1);
+	--color-chart-2: var(--chart-2);
+	--color-chart-3: var(--chart-3);
+	--color-chart-4: var(--chart-4);
+	--color-chart-5: var(--chart-5);
 }
 
 @layer base {
+	html {
+		scroll-behavior: smooth;
+	}
+	* {
+		border-color: var(--border);
+	}
 	body {
 		background-color: var(--background);
 		color: var(--foreground);
 		font-family:
 			-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+		-webkit-font-smoothing: antialiased;
 	}
 }
 
-/* Tighter prose typography matching khalido.org */
+/* Clean, tighter prose typography */
 .prose {
 	--tw-prose-body: #374151;
-	line-height: 1.6;
+	--tw-prose-headings: #1c1917;
+	--tw-prose-links: #1c1917;
+	line-height: 1.65;
+}
+
+.prose a {
+	text-decoration-color: #d6d3d1;
+	text-underline-offset: 3px;
+	transition: text-decoration-color 120ms ease;
+}
+
+.prose a:hover {
+	text-decoration-color: #db2777;
 }
 
 .prose p {
@@ -42,12 +115,18 @@
 .prose blockquote p {
 	font-style: normal;
 	font-weight: normal;
+	border-left-color: #e7e5e4;
+	color: #57534e;
+}
+
+.prose :is(h1, h2, h3, h4) {
+	scroll-margin-top: 2rem;
 }
 
 /* Heading anchors */
 .prose .heading-anchor {
 	margin-left: 0.4rem;
-	color: #d1d5db;
+	color: #d6d3d1;
 	text-decoration: none;
 	font-weight: 400;
 	opacity: 0;
@@ -57,26 +136,26 @@
 .prose :is(h1, h2, h3, h4):hover .heading-anchor,
 .prose .heading-anchor:focus-visible {
 	opacity: 1;
-	color: #6b7280;
+	color: #78716c;
 }
 
 /* Footnotes */
 .prose section[data-footnotes] {
 	margin-top: 3rem;
 	padding-top: 1.5rem;
-	border-top: 1px solid #e5e7eb;
+	border-top: 1px solid #e7e5e4;
 }
 
 .prose section[data-footnotes] h2 {
-	font-size: 1rem;
+	font-size: 0.95rem;
 	font-weight: 600;
-	color: #4b5563;
+	color: #57534e;
 	margin-bottom: 0.75rem;
 }
 
 .prose section[data-footnotes] ol {
 	font-size: 0.875rem;
-	color: #4b5563;
+	color: #57534e;
 }
 
 .prose a[data-footnote-ref],
@@ -85,9 +164,14 @@
 	text-decoration: none;
 }
 
+.prose a[data-footnote-ref]:hover,
+.prose a[data-footnote-backref]:hover {
+	text-decoration: underline;
+}
+
 /* AI-generated content blocks with full markdown (:::ai) */
 .prose .ai-block {
-	background: rgba(250, 250, 249, 0.7);
+	background: rgba(250, 250, 249, 0.75);
 	color: #57534e;
 	border: 1px solid #f0eeec;
 	border-left: 3px solid #d6d3d1;
@@ -117,7 +201,7 @@
 
 /* Legacy ```ai fenced blocks via Shiki data-language transformer */
 .prose pre.shiki[data-language='ai'] {
-	background: rgba(250, 250, 249, 0.7) !important;
+	background: rgba(250, 250, 249, 0.75) !important;
 	color: #57534e !important;
 	border: 1px solid #f0eeec;
 	border-left: 3px solid #d6d3d1;
@@ -136,7 +220,7 @@
 
 /* Shiki code blocks */
 .prose pre.shiki {
-	border: 1px solid #e5e7eb;
+	border: 1px solid #e7e5e4;
 	border-radius: 6px;
 	padding: 0.85rem 1rem;
 	overflow-x: auto;
