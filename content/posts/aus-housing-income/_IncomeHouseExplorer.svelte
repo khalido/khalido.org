@@ -9,6 +9,7 @@
 	let housePrice = $state(1403117); // Sydney median house (Nov 2026)
 	let incomeBasis = $state<'gross' | 'disposable'>('gross');
 	let regionScale = $state<'aus' | 'sydney'>('aus');
+	let showData = $state(false);
 
 	// Interpolate smoothly between reported Grattan 2026 income percentiles
 	const incomeInfo = $derived.by(() => {
@@ -313,4 +314,79 @@
 			{/snippet}
 		</BarChart>
 	</div>
+
+	<!-- Inspect source tables drawer -->
+	<div class="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-stone-100 pt-2.5 text-[11px] text-stone-500">
+		<span>Sources: Grattan 2026 (HILDA), Cotality HVI Nov 2026, Demographia 2026.</span>
+		<button
+			type="button"
+			onclick={() => (showData = !showData)}
+			aria-expanded={showData}
+			class="rounded border border-stone-200 px-2 py-0.5 font-medium text-stone-700 hover:bg-stone-50"
+		>
+			{showData ? 'Hide data' : 'Inspect data'}
+		</button>
+	</div>
+
+	{#if showData}
+		<div class="mt-3 grid gap-3 sm:grid-cols-2">
+			<div class="overflow-hidden rounded-lg border border-stone-200">
+				<div class="border-b border-stone-200 bg-stone-50 px-2.5 py-1.5 text-[11px] font-semibold text-stone-700">
+					Australian household income (2026 AUD)
+				</div>
+				<table class="w-full border-collapse text-left font-mono text-[11px]">
+					<thead class="bg-stone-50/70 text-stone-500">
+						<tr>
+							<th class="px-2.5 py-1">Pct</th>
+							<th class="px-2.5 py-1 text-right">Gross</th>
+							<th class="px-2.5 py-1 text-right">Disp.</th>
+							<th class="px-2.5 py-1 text-right">Source</th>
+						</tr>
+					</thead>
+					<tbody class="divide-y divide-stone-100 text-stone-700">
+						{#each incomePercentiles as row (row.p)}
+							<tr>
+								<td class="px-2.5 py-1">P{row.p}</td>
+								<td class="px-2.5 py-1 text-right">{fmtAud(row.gross)}</td>
+								<td class="px-2.5 py-1 text-right">{fmtAud(row.disposable)}</td>
+								<td class="px-2.5 py-1 text-right font-sans text-[10px]">
+									<span class={row.reported ? 'text-emerald-700' : 'text-amber-700'}>
+										{row.reported ? 'Grattan' : 'Interp.'}
+									</span>
+								</td>
+							</tr>
+						{/each}
+					</tbody>
+				</table>
+			</div>
+
+			<div class="overflow-hidden rounded-lg border border-stone-200">
+				<div class="border-b border-stone-200 bg-stone-50 px-2.5 py-1.5 text-[11px] font-semibold text-stone-700">
+					Dwelling price benchmarks (AUD)
+				</div>
+				<table class="w-full border-collapse text-left text-[11px]">
+					<thead class="bg-stone-50/70 text-stone-500">
+						<tr>
+							<th class="px-2.5 py-1">Benchmark</th>
+							<th class="px-2.5 py-1 text-right font-mono">Price</th>
+							<th class="px-2.5 py-1 text-right">Type</th>
+						</tr>
+					</thead>
+					<tbody class="divide-y divide-stone-100 text-stone-700">
+						{#each houseBenchmarks as b (b.id)}
+							<tr>
+								<td class="px-2.5 py-1">{b.label}</td>
+								<td class="px-2.5 py-1 text-right font-mono">{fmtAud(b.price)}</td>
+								<td class="px-2.5 py-1 text-right text-[10px]">
+									<span class={b.tier === 'verified' ? 'text-emerald-700' : 'text-amber-700'}>
+										{b.tier}
+									</span>
+								</td>
+							</tr>
+						{/each}
+					</tbody>
+				</table>
+			</div>
+		</div>
+	{/if}
 </div>

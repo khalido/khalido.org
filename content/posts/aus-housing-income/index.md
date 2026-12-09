@@ -41,3 +41,18 @@ TODO: write this — where did the peak sit, where does late 2026 correspond to 
 ## Data pipeline notes
 
 TODO: write this — brief note on how the offline dataset is built (`_scripts/build_data.ts` pulls live OECD SDMX CSV and writes the ~145 KB `data.json` checked into this post folder).
+
+## References & data sources
+
+:::ai
+Every series and benchmark used in the charts above (verified December 2026):
+
+| Dataset / Source | What it provides | Vintage / Scope | Raw vs derived |
+| :--- | :--- | :--- | :--- |
+| [OECD Analytical House Prices (`HPI_YDH`)](https://sdmx.oecd.org/public/rest/data/OECD.ECO.MPD,DSD_AN_HOUSE_PRICES@DF_HOUSE_PRICES,1.0/) | Quarterly price-to-income index (`2015 = 100`) for Australia, US, UK, Canada, NZ, Japan, Germany | 1980-Q1 to 2026-Q3 | Raw SDMX CSV pulled offline by `_scripts/build_data.ts`; also scaled to Demographia Q3 2025 for the `×` view |
+| [Demographia International Housing Affordability (2026 Ed.)](https://www.fcpp.org/wp-content/uploads/Demographia2026.pdf) | Median Multiple (median house price ÷ median gross household income) across 95 major markets | Q3 2025 | Directly reported (Australia 9.9×, Sydney 14.0×, US 4.5×, UK 5.2×, Canada 5.4×, NZ 7.7×) |
+| [Grattan Institute 2026 Budget Cheat Sheet](https://grattan.edu.au/news/what-do-australians-earn-and-own-grattan-institutes-2026-budget-cheat-sheet-has-the-answers/) | Australian gross & disposable household income percentiles (P10, P20, P50, P80, P90, P95; based on HILDA) | May 2026 (2026 AUD) | Directly reported for 6 percentiles; P25 & P75 interpolated; Sydney toggle scales by 1.19× (ABS 2021 Census) |
+| [Cotality Home Value Index](https://www.cotality.com/) | Monthly median dwelling & house values for Australia, Sydney, Melbourne (peak vs pullback) | Nov 2026 (peaks Feb–Apr 2026) | Directly reported medians; upper-quartile (~75th) & prestige (~90th) presets flagged as illustrative |
+| [ABS Total Value of Dwellings](https://www.abs.gov.au/statistics/economy/price-indexes-and-inflation/total-value-dwellings/latest-release) | Official national & state mean dwelling values (11.57M dwellings) | Sep Qtr 2026 (rel. 1 Dec 2026) | Directly reported cross-check |
+| [PEXA Cash Purchases](https://www.pexa.com.au/), [RBA Bulletin (May 2026)](https://www.rba.gov.au/), [PropTrack](https://www.rea-group.com/), [Productivity Commission](https://www.pc.gov.au/) | Buyer composition: cash buyers (~27%), investor income distribution, affordability share (~10–11% NSW), intergenerational transfers (~$120B/yr) | 2024–2026 | Directly reported context |
+:::
