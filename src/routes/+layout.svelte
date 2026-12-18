@@ -2,10 +2,12 @@
 	import './layout.css';
 	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
+	import SearchModal from '#lib/components/SearchModal.svelte';
 	import { TOOLS } from '#lib/tools.ts';
 	import type { LayoutProps } from './$types';
 
 	let { children }: LayoutProps = $props();
+	let searchOpen = $state(false);
 
 	const fullWidth = $derived.by(() => {
 		const p = page.url.pathname;
@@ -13,6 +15,8 @@
 		const slug = p.slice('/tools/'.length).replace(/\/.*$/, '');
 		return Boolean(TOOLS.find((t) => t.slug === slug)?.fullWidth);
 	});
+
+	const canonicalUrl = $derived('https://khalido.org' + page.url.pathname);
 
 	const navItems = [
 		{ href: resolve('/about'), label: 'about', prefix: '/about' },
@@ -24,20 +28,30 @@
 <svelte:head>
 	<title>khalido.org</title>
 	<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+	<link
+		rel="preload"
+		href="/fonts/PaperMono-Variable.woff2"
+		as="font"
+		type="font/woff2"
+		crossorigin="anonymous"
+	/>
+	<link rel="canonical" href={canonicalUrl} />
 	<link rel="alternate" type="application/rss+xml" title="khalido.org" href="/rss.xml" />
+	<meta property="og:site_name" content="khalido.org" />
+	<meta name="twitter:card" content="summary" />
 </svelte:head>
 
 <div class="flex min-h-screen flex-col">
 	<div class="bg-yellow-100">
 		<div class={fullWidth ? 'px-4 sm:px-6' : 'mx-auto max-w-5xl px-4 sm:px-6 lg:px-8'}>
-			<header class="flex items-baseline justify-between py-3">
+			<header class="flex items-center justify-between py-3">
 				<a
 					href={resolve('/')}
 					class="font-mono text-xl font-extrabold tracking-wider text-gray-800 hover:text-gray-600"
 				>
 					khalido.org
 				</a>
-				<nav class="flex gap-4 text-sm text-gray-500">
+				<nav class="flex items-center gap-4 text-sm text-gray-500">
 					{#each navItems as item (item.prefix)}
 						{@const active = page.url.pathname === item.prefix || page.url.pathname.startsWith(item.prefix + '/')}
 						<a
@@ -47,6 +61,15 @@
 							{item.label}
 						</a>
 					{/each}
+					<button
+						type="button"
+						onclick={() => (searchOpen = true)}
+						aria-label="Search site"
+						class="inline-flex items-center gap-1 rounded border border-yellow-300/90 bg-yellow-50/75 px-1.5 py-0.5 font-mono text-[11px] text-gray-600 transition-colors hover:border-gray-400 hover:bg-white hover:text-gray-900"
+					>
+						<span class="hidden sm:inline">search</span>
+						<kbd class="text-[10px] text-gray-400">⌘K</kbd>
+					</button>
 				</nav>
 			</header>
 		</div>
@@ -58,7 +81,7 @@
 		</main>
 	{:else}
 		<div class="mx-auto flex w-full max-w-5xl flex-1 flex-col px-4 sm:px-6 lg:px-8">
-			<main class="flex-1 py-6">
+			<main class="min-w-0 flex-1 py-6">
 				{@render children()}
 			</main>
 
@@ -75,3 +98,5 @@
 		</div>
 	{/if}
 </div>
+
+<SearchModal bind:open={searchOpen} />

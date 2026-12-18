@@ -37,7 +37,7 @@ export interface ContentEntry {
 	isInteractiveRoute?: boolean;
 }
 
-export interface RenderedContent extends ContentEntry {
+export interface RenderedContent extends Omit<ContentEntry, 'rawMarkdown' | 'bodyMarkdown'> {
 	html: string;
 	headings: Heading[];
 	segments: MarkdownSegment[];
@@ -196,6 +196,11 @@ export function getDrawerEntries(
 	return getAllEntries({ drawer, includeDrafts: opts?.includeDrafts });
 }
 
+function stripRawMarkdown(entry: ContentEntry): Omit<ContentEntry, 'rawMarkdown' | 'bodyMarkdown'> {
+	const { rawMarkdown: _raw, bodyMarkdown: _body, ...rest } = entry;
+	return rest;
+}
+
 export async function getRenderedEntry(
 	drawer: Drawer,
 	slug: string,
@@ -206,15 +211,21 @@ export async function getRenderedEntry(
 	);
 	if (!entry) return null;
 	const { html, headings, segments } = await renderMarkdown(entry.bodyMarkdown);
-	return { ...entry, html, headings, segments };
+	const hasEmbeds = segments.some((s) => s.type === 'embed');
+	return {
+		...stripRawMarkdown(entry),
+		html: hasEmbeds ? '' : html,
+		headings,
+		segments: hasEmbeds ? segments : []
+	};
 }
 
 export async function getRenderedNotes(): Promise<RenderedContent[]> {
 	const notes = getDrawerEntries('notes');
 	return Promise.all(
 		notes.map(async (entry) => {
-			const { html, headings, segments } = await renderMarkdown(entry.bodyMarkdown);
-			return { ...entry, html, headings, segments };
+			const { html, headings } = await renderMarkdown(entry.bodyMarkdown);
+			return { ...stripRawMarkdown(entry), html, headings, segments: [] };
 		})
 	);
 }

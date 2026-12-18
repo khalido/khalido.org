@@ -1,9 +1,12 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
+	import type { Attachment } from 'svelte/attachments';
 	import { resolve } from '$app/paths';
+	import { page } from '$app/state';
 	import MarkdownBody from '#lib/content-kit/MarkdownBody.svelte';
 	import type { MarkdownSegment } from '#lib/content-kit/types.ts';
 	import { resolveEmbed } from './embeds.ts';
+	import Sidenotes from './Sidenotes.svelte';
 	import TOC, { type TocHeading } from './TOC.svelte';
 
 	interface ArticleMeta {
@@ -14,6 +17,8 @@
 		hasExplicitTitle: boolean;
 		date: string;
 		updated?: string;
+		summary?: string;
+		excerpt?: string;
 		tags: string[];
 		mdUrl: string | null;
 		link?: string;
@@ -37,7 +42,25 @@
 		children?: Snippet;
 	} = $props();
 
+	let articleEl = $state<HTMLElement | null>(null);
 	const hasToc = $derived(headings.filter((h) => h.depth === 2 || h.depth === 3).length >= 2);
+	const hasFootnotes = $derived(
+		html.includes('data-footnotes') ||
+			segments.some((s) => s.type === 'html' && s.html.includes('data-footnotes'))
+	);
+
+	const gridClass = $derived.by(() => {
+		if (hasFootnotes && hasToc) {
+			return 'lg:grid lg:grid-cols-[minmax(0,1fr)_14rem] lg:gap-8 xl:w-[calc(100%+12rem)] xl:-ml-24 xl:grid-cols-[10.5rem_minmax(0,1fr)_14.5rem] xl:gap-8';
+		}
+		if (hasFootnotes) {
+			return 'lg:grid lg:grid-cols-[minmax(0,1fr)_14.5rem] lg:gap-9';
+		}
+		if (hasToc) {
+			return 'lg:grid lg:grid-cols-[minmax(0,1fr)_13rem] lg:gap-10';
+		}
+		return '';
+	});
 
 	function formatDate(iso: string): string {
 		if (!iso) return '';
@@ -54,13 +77,83 @@
 	const replyHref = $derived(
 		`mailto:ko@khalido.dev?subject=${encodeURIComponent(`Re: ${meta.title}`)}`
 	);
+
+	const description = $derived(meta.summary || meta.excerpt || '');
+	const canonicalUrl = $derived('https://khalido.org' + page.url.pathname);
+
+	const attachCodeCopy: Attachment<HTMLElement> = (root) => {
+		// Track content changes so buttons attach after client navigations too
+		void html;
+		void segments;
+
+		const timers: number[] = [];
+		const added: HTMLButtonElement[] = [];
+
+		for (const pre of root.querySelectorAll<HTMLPreElement>('pre.shiki:not([data-language="ai"])')) {
+			if (pre.querySelector('.code-copy-btn')) continue;
+			const btn = document.createElement('button');
+			btn.type = 'button';
+			btn.className = 'code-copy-btn';
+			btn.textContent = 'Copy';
+			btn.setAttribute('aria-label', 'Copy code');
+			btn.addEventListener('click', async () => {
+				const codeText = pre.querySelector('code')?.textContent ?? '';
+				if (!codeText) return;
+				try {
+					await navigator.clipboard.writeText(codeText);
+					btn.textContent = 'Copied';
+					btn.dataset.copied = 'true';
+					const id = window.setTimeout(() => {
+						btn.textContent = 'Copy';
+						delete btn.dataset.copied;
+					}, 1500);
+					timers.push(id);
+				} catch {
+					btn.textContent = 'Failed';
+					const id = window.setTimeout(() => {
+						btn.textContent = 'Copy';
+					}, 1500);
+					timers.push(id);
+				}
+			});
+			pre.appendChild(btn);
+			added.push(btn);
+		}
+
+		return () => {
+			for (const id of timers) window.clearTimeout(id);
+			for (const btn of added) btn.remove();
+		};
+	};
 </script>
 
-<!-- Note: no items-start on the grid so the right <aside> stretches to full article height and sticky top-6 works -->
-<div class={hasToc ? 'lg:grid lg:grid-cols-[minmax(0,1fr)_13rem] lg:gap-10' : ''}>
-	<article class="min-w-0 max-w-3xl">
+<svelte:head>
+	{#if description}
+		<meta name="description" content={description} />
+		<meta property="og:description" content={description} />
+		<meta name="twitter:description" content={description} />
+	{/if}
+	<meta property="og:type" content="article" />
+	<meta property="og:title" content={meta.title} />
+	<meta property="og:url" content={canonicalUrl} />
+	<meta name="twitter:title" content={meta.title} />
+	{#if meta.date}
+		<meta property="article:published_time" content={meta.date} />
+	{/if}
+	{#if meta.updated}
+		<meta property="article:modified_time" content={meta.updated} />
+	{/if}
+</svelte:head>
+
+<!-- Note: no items-start on the grid so side rails stretch to full article height and sticky top-6 works -->
+<div class={gridClass}>
+	{#if hasFootnotes && hasToc}
+		<TOC {headings} mode="desktop" breakpoint="xl" />
+	{/if}
+
+	<article bind:this={articleEl} class="min-w-0 max-w-3xl {hasFootnotes ? 'has-sidenotes' : ''}">
 		{#if hasToc}
-			<TOC {headings} mode="mobile" />
+			<TOC {headings} mode="mobile" breakpoint={hasFootnotes ? 'xl' : 'lg'} />
 		{/if}
 
 		<header class="mb-5">
@@ -126,7 +219,7 @@
 			</div>
 		</header>
 
-		<div class="prose max-w-none">
+		<div class="prose max-w-none" {@attach attachCodeCopy}>
 			{#if segments.length > 0 || html}
 				<MarkdownBody {segments} {html} {resolveEmbed} sourcePath={meta.sourcePath ?? ''} />
 			{/if}
@@ -154,7 +247,9 @@
 		</footer>
 	</article>
 
-	{#if hasToc}
+	{#if hasFootnotes}
+		<Sidenotes {articleEl} />
+	{:else if hasToc}
 		<TOC {headings} mode="desktop" />
 	{/if}
 </div>

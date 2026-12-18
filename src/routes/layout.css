@@ -5,6 +5,14 @@
 @source '../../node_modules/layerchart/dist/**/*';
 @source '../../content/**/*.svelte';
 
+@font-face {
+	font-family: 'Paper Mono';
+	src: url('/fonts/PaperMono-Variable.woff2') format('woff2');
+	font-weight: 100 800;
+	font-style: normal;
+	font-display: swap;
+}
+
 @custom-variant dark (&:is(.dark *));
 
 :root {
@@ -35,6 +43,7 @@
 }
 
 @theme inline {
+	--font-mono: 'Paper Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 	--radius-sm: calc(var(--radius) - 4px);
 	--radius-md: calc(var(--radius) - 2px);
 	--radius-lg: var(--radius);
@@ -86,12 +95,18 @@
 	--tw-prose-headings: #1c1917;
 	--tw-prose-links: #1c1917;
 	line-height: 1.65;
+	overflow-wrap: break-word;
 }
 
 .prose a {
 	text-decoration-color: #d6d3d1;
 	text-underline-offset: 3px;
+	overflow-wrap: anywhere;
 	transition: text-decoration-color 120ms ease;
+}
+
+.prose :not(pre) > code {
+	overflow-wrap: anywhere;
 }
 
 .prose a:hover {
@@ -112,6 +127,12 @@
 .prose ol {
 	margin-top: 0.5em;
 	margin-bottom: 0.75em;
+}
+
+.prose table {
+	display: block;
+	overflow-x: auto;
+	max-width: 100%;
 }
 
 .prose blockquote,
@@ -159,6 +180,13 @@
 .prose section[data-footnotes] ol {
 	font-size: 0.875rem;
 	color: #57534e;
+}
+
+/* Hide duplicate bottom footnotes on desktop when margin sidenotes are active */
+@media (min-width: 1024px) {
+	.has-sidenotes .prose section[data-footnotes] {
+		display: none;
+	}
 }
 
 .prose a[data-footnote-ref],
@@ -221,12 +249,67 @@
 	color: inherit !important;
 }
 
-/* Shiki code blocks */
+/* Shiki code blocks & Paper Mono polish */
+.prose code,
+.prose pre.shiki,
+figure .font-mono {
+	font-family: var(--font-mono);
+	font-feature-settings: 'zero' 1;
+}
+
+figure svg text {
+	font-family: var(--font-mono);
+}
+
 .prose pre.shiki {
+	position: relative;
+	max-width: 100%;
 	border: 1px solid #e7e5e4;
 	border-radius: 6px;
 	padding: 0.85rem 1rem;
 	overflow-x: auto;
-	font-size: 0.875rem;
-	line-height: 1.55;
+	font-size: 0.84rem;
+	line-height: 1.58;
+	font-feature-settings: 'ss01' 1, 'zero' 1;
+}
+
+.prose pre.shiki .code-copy-btn {
+	position: absolute;
+	top: 0.45rem;
+	right: 0.45rem;
+	padding: 0.15rem 0.5rem;
+	border: 1px solid #d6d3d1;
+	border-radius: 4px;
+	background: rgba(255, 255, 255, 0.9);
+	color: #57534e;
+	font-family: var(--font-mono);
+	font-size: 11px;
+	line-height: 1.4;
+	cursor: pointer;
+	opacity: 0;
+	transition: opacity 120ms ease, color 120ms ease, border-color 120ms ease, background 120ms ease;
+}
+
+.prose pre.shiki:hover .code-copy-btn,
+.prose pre.shiki .code-copy-btn:focus-visible,
+.prose pre.shiki .code-copy-btn[data-copied='true'] {
+	opacity: 1;
+}
+
+.prose pre.shiki .code-copy-btn:hover {
+	color: #1c1917;
+	border-color: #a8a29e;
+	background: #ffffff;
+}
+
+.prose pre.shiki .code-copy-btn[data-copied='true'] {
+	color: #15803d;
+	border-color: #86efac;
+	background: #f0fdf4;
+}
+
+@media (hover: none) {
+	.prose pre.shiki .code-copy-btn {
+		opacity: 0.75;
+	}
 }

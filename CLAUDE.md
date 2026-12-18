@@ -1,6 +1,6 @@
 # khalido.org
 
-Personal website — blog posts, links, TILs, data stories, and interactive tools. Built with Astro 7, Svelte 5, Tailwind CSS v4, MDX. Hosted on GitHub Pages.
+Personal website — blog posts, notes/links, books, recipes, data stories, and interactive browser tools. Built with SvelteKit 3, Svelte 5, Tailwind CSS v4, LayerChart 2, and Cloudflare Workers (`@sveltejs/adapter-cloudflare` v10).
 
 ## Writing Policy
 
@@ -19,62 +19,70 @@ The AI-written explanation, in normal markdown.
 - Verify concrete claims (papers, numbers, acquisitions) against sources before they land, and link them
 - Date-stamp time-sensitive claims ("announced March 2026") so blocks age visibly; append *(Claims verified <month year>.)* on an update pass
 - AI blocks are updatable by AI — refreshing stale claims in an existing block is encouraged; keep blocks tight
-- Syntax: `:::ai` and closing `:::` each on their own line, blank line before the block. **In `.mdx`, bare `{...}` is a JSX expression and breaks the build** — backtick-wrap code snippets like `Inputs.checkbox({value})`
-- Exception: to show literal model output as an exhibit (raw syntax visible, transcript-style), use a code fence — ` ```text `, or the legacy ` ```ai ` which still renders with AI styling but treats content as plain text
+- Syntax: `:::ai` and closing `:::` each on their own line, blank line before the block
+- Exception: to show literal model output as an exhibit (raw syntax visible, transcript-style), use a code fence — ```` ```text ````, or the legacy ```` ```ai ```` which still renders with AI styling but treats content as plain text
 
-Markdown renders single newlines as `<br>` (Obsidian/GitHub style, via a Sätteri mdast plugin in astro.config.mjs) — no need for trailing double-spaces.
+Markdown renders single newlines as `<br>` (Obsidian/GitHub style, via `remark-breaks` in `src/lib/content-kit/markdown.ts`) — no need for trailing double-spaces.
 
-## How to Help with Content
+## Content Layout (`content/`)
 
-### Writing a blog post or TIL
-- Use `.mdx` for posts that need components (CodeRunner, charts), `.md` otherwise
-- Blog posts go in `src/content/blog/`, TILs in `src/content/blog/til/`
-- Set `draft: true` until the human is ready to publish
-- Research the topic, suggest an outline, provide code examples — don't write the prose
+Content is loaded at build/dev time by our internal `src/lib/content-kit/` library (`import.meta.glob` + Zod v4 schemas in `src/lib/content.config.ts`) across four drawers:
 
-### Adding a live code block
-Use CodeRunner in any `.mdx` file:
-```mdx
-import CodeRunner from '@components/CodeRunner.svelte';
-
-<CodeRunner client:load code={`const data = [1, 2, 3];
-console.log(data.reduce((a, b) => a + b));
-`} />
 ```
+content/
+├── posts/        # Long-form posts, essays, dev writeups, data stories (/posts/<slug>)
+├── notes/        # Short asides, TILs, links, quotes (/notes/<slug>)
+├── books/        # Book reviews with author & rating (/books/<slug>)
+└── recipes/      # Recipes (/recipes/<slug>)
+```
+
+- **Flat files or folder-per-post**: Both `content/posts/my-post.md` and `content/posts/my-post/index.md` work identically. Use a folder when a post has colocated interactive charts or scripts.
+- **Drafts**: Set `draft: true` in frontmatter until the human is ready to publish. Drafts are visible in `npm run dev` and excluded from production builds, RSS, `/llms.txt`, and `/search-index.json`.
+- **Frontmatter**: Validated with Zod v4 (`src/lib/content.config.ts`). Common fields: `title`, `date`, `updated`, `summary`, `tags`, `draft`. Notes also support `kind` (`note` | `link` | `quote`), `link`, `via`, `viaTitle`, `quoteSource`, `quoteSourceUrl`. Books support `author`, `rating`.
+- **Footnotes → Margin Sidenotes**: Standard GFM footnotes (`[^id]` + `[^id]: ...`) automatically render as Paper Mono right-margin sidenotes on desktop (`Sidenotes.svelte`) and tap-to-expand inline cards on mobile, paired with a compact left-rail auto-shrinking `TOC.svelte`.
+
+### Embedding interactive components in Markdown
+
+Our `content-kit` pipeline supports two ways to embed Svelte components inside plain `.md` files (no `.mdx` extension needed):
+
+1. **Global registered embeds** (`src/lib/components/embeds.ts`) — use PascalCase self-closing tags directly in markdown:
+   ```markdown
+   <CodeRunner code={`const data = [1, 2, 3]; console.log(data.reduce((a, b) => a + b));`} />
+   ```
+   Or fenced runnable blocks: ```` ```js run title="Demo" ```` — renders as an interactive `CodeRunner` while remaining valid markdown in Obsidian.
+2. **Colocated post components** — put `_ChartName.svelte` (and optional `data.json`, `_scripts/build_data.ts`) in the post's own folder:
+   ```
+   content/posts/<slug>/
+   ├── index.md
+   ├── data.json
+   ├── _scripts/build_data.ts
+   └── _ChartName.svelte
+   ```
+   Embed `<ChartName />` directly in `index.md` (`content/posts/**/_*.svelte` is auto-discovered by `src/lib/components/embeds.ts`).
+
+### Adding a live code block (`CodeRunner`)
 - Built-in globals (no imports needed): `Plot`, `csvParse`, `tsvParse`, `autoType`, `Inputs`
 - Return a DOM element for charts: `return Plot.plot({...})`
 - `console.log()` output appears in a dark panel below
-- `Inputs.slider(min, max, {value, label, step})`, `Inputs.select(options, {label})`, `Inputs.checkbox({label, value})`, `Inputs.text({label, placeholder})` — interactive controls that re-run the code block on change; values persist across re-renders
+- `Inputs.slider(min, max, {value, label, step})`, `Inputs.select(options, {label})`, `Inputs.checkbox({label, value})`, `Inputs.text({label, placeholder})` — interactive controls that re-run the code block on change
 - Props: `collapsed` (hide code, show output), `title`, `caption`
-- Code auto-runs on page load, is editable, has Run/Reset/Copy buttons
 
-### Adding a chart in a data story
-Data stories use colocated Svelte components:
-```
-src/content/data/<topic>/
-├── index.mdx           # narrative + imports
-└── _ChartName.svelte   # chart component (prefix with _)
-```
-- Charts use `client:only="svelte"` and dynamically import Plot in `onMount`
-- Data JSON goes in `public/data/<topic>/` — must be in public/ for client-side fetch
-- Fetch scripts go in `scripts/`
-
-### Adding a link post
+### Adding a link or aside note
 ```yaml
 ---
-date: 2026-03-10
+date: 2026-12-10
+kind: link
 link: https://example.com
 tags: [topic]
-type: link
 draft: true
 ---
 Commentary goes here.
 ```
-Files go in `src/content/blog/links/`. Title is optional. See `docs/obsidian-link-clipper.md` for the capture workflow.
+Files go in `content/notes/`. Title is optional (falls back to first sentence). See `docs/obsidian-link-clipper.md` for the capture workflow.
 
 ### Reviewing a blog post
 
-Use `/review-post path/to/post.mdx` when the human has finished a draft and wants feedback. The skill spawns parallel sonnet subagents for speed:
+Use `/review-post path/to/post.md` when the human has finished a draft and wants feedback. The skill spawns parallel subagents for speed:
 
 1. **Proofread** — typos, grammar, repeated phrases, broken links/markdown
 2. **Research check** — verify claims against expert consensus, find contradicting evidence, flag unsourced assertions
@@ -95,188 +103,97 @@ Unreleased into a dated section, tags, and publishes a GitHub release with appro
 
 | Command | Action |
 | :--- | :--- |
-| `npm run dev` | Dev server at `localhost:4321` |
-| `npm run build` | Build to `./dist/` |
-| `FRED_API_KEY=xxx npx tsx scripts/fetch-fred.ts` | Fetch oil/gas/CPI data |
+| `npm run dev` | Dev server (Vite + Cloudflare Vite plugin) |
+| `npm run check` | `svelte-kit sync` + `svelte-check` TypeScript/Svelte typecheck |
+| `npm run build` | Production build to `.cloudflare/output/v1` |
+| `npm run preview` | Preview built Worker locally on port `4173` |
+| `cf deploy` | Deploy `.cloudflare/output/v1` to Cloudflare Workers |
+| `FRED_API_KEY=xxx npx tsx scripts/fetch-fred.ts` | Fetch oil/gas/CPI data to `static/data/` |
 
 ## Quick Queries
 
-Use these grep patterns to answer common questions about content:
-
 ```bash
 # List all draft posts
-grep -rl 'draft: true' src/content/
+grep -rl 'draft: true' content/
 
-# List all published posts (non-draft)
-grep -rL 'draft: true' src/content/ --include='*.md' --include='*.mdx'
+# List all published entries (non-draft)
+grep -rL 'draft: true' content/ --include='*.md'
 
-# Count posts by type
-grep -rl 'type: link' src/content/blog/ | wc -l    # link posts
-find src/content/blog/til -name '*.md' -o -name '*.mdx' | wc -l  # TILs
+# Count entries per drawer
+for d in posts notes books recipes; do echo "$d: $(find content/$d -name '*.md' | wc -l)"; done
 
-# Find posts by tag
-grep -rl 'tags:' src/content/ -A5 | grep '  - python'
+# Find entries by tag
+grep -rl 'tags:' content/ -A5 | grep 'python'
 
-# List all tags used across the site
-grep -rh '  - ' src/content/ --include='*.md' --include='*.mdx' | sort | uniq -c | sort -rn
-
-# Find posts mentioning a topic (in body text)
-grep -rl 'keema\|kebab' src/content/blog/
-
-# List data stories
-ls src/content/data/*/index.mdx
+# Find entries mentioning a topic
+grep -rl 'keema\|kebab' content/
 ```
 
-## Agent-facing site (llms.txt + markdown twins)
+## Search (`Fuse.js` 7.6 + `#tag` filtering)
 
-- `/llms.txt` — llmstxt.org-format index of all posts (title, date, summary, tags), built by `src/pages/llms.txt.ts`. Excludes drafts.
-- Every post has a markdown twin: append `.md` to its URL (`/blog/recipes/keema.md`), served by `src/pages/blog/[...id].md.ts`. Point an agent at the .md URL for clean text ("walk me through this recipe").
-- URLs are slashless (`trailingSlash: "never"`, `build.format: "file"`) so `/blog/foo` pairs with `/blog/foo.md`.
+- `/search-index.json` (`src/routes/search-index.json/+server.ts`, prerendered) emits `{ docs, tags }` with markdown-stripped full body text across published posts, notes, books, recipes, and non-test tools.
+- `src/lib/search.ts` runs lazy-loaded `Fuse` (`useTokenSearch: true`, `tokenMatch: 'all'`, Myers bit-vector fuzzy matching, `includeMatches: true`) with inline `#tag` filters, partial `#prefix` autocomplete, and XSS-safe highlighted snippets.
+- Used both on the homepage (`src/routes/+page.svelte` with `?q=` URL sync) and globally via `⌘K` / `Ctrl+K` (`src/lib/components/SearchModal.svelte`, mounted in `src/routes/+layout.svelte`).
+
+## Agent-facing site (`llms.txt` + markdown twins)
+
+- `/llms.txt` — llmstxt.org-format index of all published entries (title, date, summary, tags), built by `src/routes/llms.txt/+server.ts`. Excludes drafts.
+- Every markdown entry has a clean `.md` twin (`/posts/<slug>.md`, `/notes/<slug>.md`, `/books/<slug>.md`, `/recipes/<slug>.md`). Point an agent at the `.md` URL for clean text.
 - **URL stability is a non-goal**: this blog is written for the author's own thinking; broken inbound links are acceptable. Don't add redirects when posts move.
 
 ## Guidelines
 
 - **Don't install packages** without asking
-- **Don't upgrade packages** without asking — we're on Astro 7, upgrades can break things
+- **Don't upgrade packages** without asking
 - **Don't write prose** for the human (see Writing Policy above)
-- Use context7 MCP to fetch current docs when needed
 - Prefer editing existing files over creating new ones
-- Svelte components in `src/pages/` must be prefixed with `_`
-- `client:only="svelte"` components can't receive server-side props — use client-side fetch
-- For architecture details, see `docs/architecture.md`
+- Follow Svelte 5 runes (`$state`, `$derived`, `$effect`, `$props`) and SvelteKit 3 conventions (`#lib/...` subpath imports, `resolve()` from `$app/paths`, `page` from `$app/state`, `cloudflare.config.ts`)
+- Run `svelte-autofixer` on edited Svelte components and `npm run check && npm run build` before committing
+- Keep `khalido.org` DNS / `main` cutover gated on explicit human approval
+- For migration and architecture notes, see `docs/sveltekit-cloudflare-migration.md` and `docs/architecture.md`
 
 ## Key Learnings
 
-### When to use CodeRunner vs a dedicated Svelte component
+### When to use CodeRunner vs a colocated Svelte component
 
 | Use case | Approach |
 | :--- | :--- |
-| Quick chart in a blog post or TIL | **CodeRunner** (`collapsed`) — write Plot code inline in MDX, no component needed |
-| Teaching code / data exploration | **CodeRunner** (visible) — readers can edit the code and re-run |
-| Polished chart with annotations, multiple panels, resize handling | **Dedicated `_Chart.svelte`** with `client:only="svelte"` |
-| Chart needing complex state, event handlers, or multiple data sources | **Dedicated component** — full Svelte reactivity |
-| One-off chart you might not maintain | **CodeRunner** — self-contained, no component to update |
-| Core chart for a data story page | **Dedicated component** — better control, ResizeObserver, loading states |
-
-Both render client-side — Observable Plot needs browser DOM APIs, so Astro cannot pre-render either approach. The difference is developer ergonomics: CodeRunner is faster to write (just JS in MDX), dedicated components give more control (Svelte reactivity, lifecycle, resize, error handling).
+| Quick chart in a post or note | **CodeRunner** (`js run` fence or `<CodeRunner collapsed />`) |
+| Teaching code / data exploration | **CodeRunner** (visible, editable) |
+| Polished Economist-style chart, multi-tab explorer, resize handling | **Colocated `_Chart.svelte`** using LayerChart 2 inside `content/posts/<slug>/` |
+| Standalone interactive utility | **Tool route** under `src/routes/tools/<slug>/` |
 
 ### Where data goes
 
-- **JSON for charts**: Always `public/data/<topic>/` — served as static files, fetchable via `fetch("/data/...")`
-- **Colocated JSON in post folders does NOT work** — content collection files aren't served as static assets
-- **External URLs work fine** — CodeRunner can fetch from any URL (GitHub raw, APIs, etc.)
-- **Fetch scripts** go in `scripts/` and write to `public/data/`. Run manually, not on every build.
+- **Shared static JSON for tools/routes**: `static/data/<topic>/` — served at `/data/<topic>/...`
+- **Post-specific JSON for colocated components**: `content/posts/<slug>/data.json` — imported directly as a Vite JSON module inside `_Chart.svelte` (zero runtime fetch, bundled cleanly)
+- **Fetch scripts**: `scripts/` for shared site data, or `content/posts/<slug>/_scripts/` for post-specific data pipelines. Run manually, not on every build.
 
-### Content file types
+### Typography, Shiki & LayerChart 2
 
-- `.md` — plain markdown, no components. Use for regular blog posts, links, quotes.
-- `.mdx` — markdown + JSX. Required when importing Svelte components (CodeRunner, charts). Use for TILs with code blocks, data stories.
-- Files prefixed with `_` are ignored by Astro's glob loader — use for colocated components and examples.
+- **Paper Mono**: Self-hosted `static/fonts/PaperMono-Variable.woff2` (preloaded in `+layout.svelte`), wired to `--font-mono` in `src/routes/layout.css` for code blocks, sidenotes, and SVG chart labels.
+- **Shiki code blocks**: Highlighted at build time in `src/lib/content-kit/markdown.ts`, styled via `pre.shiki`, with quiet hover `Copy` buttons attached in `ArticleLayout.svelte`.
+- **LayerChart 2.x `BarChart` per-bar colors**: `c={(d) => '#hex'}` does NOT override default black bars because `BarChart` passes `cRange` and `strokeWidth={1}`. Always pass `c="groupKey"`, explicit `cDomain`, explicit `cRange`, and `props={{ bars: { strokeWidth: 0, radius: 2 } }}`.
 
-### Observable Plot + Astro
+## Tools (`src/routes/tools/`)
 
-- `Plot.plot()` returns a DOM element — cannot SSR, always runs client-side
-- Chart components must use `client:only="svelte"` (skip SSR) or `client:load` (SSR the wrapper, hydrate the chart)
-- Dynamic `import("@observablehq/plot")` in `onMount` keeps Plot out of the server bundle
-- CodeRunner loads Plot from the npm bundle (already installed); dedicated components do the same via dynamic import
-
-### Shiki / syntax highlighting
-
-- Astro uses Shiki by default — all ` ```lang ` blocks get syntax highlighting
-- Custom languages via `langAlias` in `astro.config.mjs` (e.g. `ai → plaintext`)
-- Shiki uses inline styles, not CSS classes — target with `pre.astro-code[data-language="..."]`
-- Both `py` and `python` work for Python
-
-## Tools (`src/pages/tools/`)
-
-Tools are standalone interactive pages, not content collections. Each tool lives in its own folder under `src/pages/tools/` with an `index.astro` wrapper and `_Component.svelte` for the interactive parts.
+Tools are standalone interactive SvelteKit routes registered in `src/lib/tools.ts`.
 
 ### Adding a new tool
 
-1. Create `src/pages/tools/<name>/index.astro` (Astro wrapper with BaseLayout)
-2. Create `src/pages/tools/<name>/_ToolName.svelte` (prefixed with `_`, uses `client:only="svelte"`)
-3. Add entry to `src/pages/tools/_ToolsList.svelte` — set `test: true` for experiments
-4. If the tool needs an API key, use `getKey("provider")` from `@scripts/keystore`
+1. Create `src/routes/tools/<slug>/+page.svelte` (set `export const prerender = true` in `+page.ts` if purely client/static)
+2. Register metadata (`slug`, `name`, `description`, `tags`, optional `test: true`, optional `fullWidth: true`) in `src/lib/tools.ts`
+3. If the tool needs an API key, use `getKey("provider")` from `#lib/keystore.ts`
 
-### Available UI libraries
+### Available UI & AI libraries
 
-- **[Bits UI](https://bits-ui.com)** (`bits-ui`) — headless accessible Svelte 5 components. Already installed and used across tools. Key components in use:
-  - `Command` — searchable command palette (model picker)
-  - `Toggle` — on/off button (free filter, test filter)
-  - `ToggleGroup` — segmented control for single/multi select (page/terminal mode)
-  - `Combobox` — searchable single-select dropdown
-  - Other available: Accordion, Dialog, Popover, Select, Slider, Tabs, Tooltip, etc.
-  - **Important**: Bits UI components can't SSR — always use `client:only="svelte"`, not `client:load`
-- **[svelte-streamdown](https://github.com/nicholascostadev/svelte-streamdown)** — markdown rendering for streamed LLM output. Props: `content`, `controls` (`{ table: false, code: false }` to hide buttons), `theme` for custom styling.
-- **[LayerChart](https://next.layerchart.com)** (`layerchart` 2.0) — Svelte 5 native charts (runes/snippets), ships its own default styles, Tailwind optional. Simplified components: `<AreaChart {data} x="date" y="value" />`, also LineChart/BarChart/PieChart + composable primitives. Needs a sized container (`style="height: 320px"`). Test page: `/tools/layerchart-test`. Preferred for new dedicated chart components; Observable Plot stays for CodeRunner blocks.
+- **[Bits UI](https://bits-ui.com)** (`bits-ui`) — headless accessible Svelte 5 components (`Command`, `Toggle`, `ToggleGroup`, `Combobox`, `Dialog`, `Popover`, `Tabs`, etc.)
+- **[svelte-streamdown](https://github.com/nicholascostadev/svelte-streamdown)** — streaming markdown renderer for LLM output
+- **[LayerChart 2](https://next.layerchart.com)** (`layerchart`) — Svelte 5 native charts (`AreaChart`, `LineChart`, `BarChart`, `PieChart`, composable primitives). Needs a sized container (`style="height: 320px"`). Preferred for dedicated charts; Observable Plot stays for `CodeRunner`.
+- **pi-ai / pi-agent-core** (`@earendil-works/pi-ai`, `@earendil-works/pi-agent-core`) — browser-side agent runtime used in agent tools (`src/lib/agent/openrouter-models.ts`, `src/lib/agent/tools/*`, `src/lib/components/AgentChat.svelte`).
 
-### Agent tools pattern (example: Oil Price Agent)
+### Cloudflare Workers deployment
 
-Browser-side agent chat using pi-agent + pi-ai + OpenRouter:
-
-```
-src/pages/tools/agent-test/
-├── index.astro                    # page shell
-└── _AgentTest.svelte              # wires agent + tools + UI
-
-src/components/
-├── AgentChat.svelte               # reusable chat UI (page + terminal modes, Stop button, live status)
-├── ModelPicker.svelte             # presentational model search (Command palette), takes ModelInfo[]
-└── ORModelPicker.svelte           # self-contained: fetches live OpenRouter models, emits pi Model
-
-src/lib/agent/
-└── openrouter-models.ts           # getOpenRouterModels()/getOpenRouterModel(id) — live list,
-                                   # 1h localStorage cache, builtin-registry fallback. Use this,
-                                   # NOT getBuiltinModels() (static, frozen at pi-ai release)
-
-src/lib/agent/tools/               # SHARED tool definitions (reusable across agent pages;
-├── oil-prices.ts                  # page-specific one-offs can colocate in the page folder
-├── oil-events.ts                  # with a _ prefix instead)
-├── oil-news.ts
-├── market-quotes.ts               # live quotes + headlines from /data/market/market.json
-├── papers.ts                      # OpenAlex search/get/citations (CORS, no key)
-├── hackernews.ts                  # HN Algolia search + comment threads (CORS, no key)
-├── hf-papers.ts                   # HF Daily Papers trending (CORS, no key)
-└── fetch-page.ts                  # URL → markdown via r.jina.ai (CORS, keyless/rate-limited)
-
-public/data/oil/                   # static data fetched by tools
-public/data/market/                # market.json — quotes + headlines snapshot
-scripts/fetch-oil-news.ts          # data refresh script (manual)
-scripts/fetch-market.ts            # yahoo-finance2 quotes+news — run manually before
-                                   # deploying (browsers can't call Yahoo: no CORS)
-```
-
-- **pi-ai** (`@mariozechner/pi-ai`): LLM provider abstraction. `getModels("openrouter")` returns 237+ tool-calling models from an in-memory registry (no API call, no caching needed). `getModel(provider, id)` returns a model instance for the agent.
-- **pi-agent-core** (`@mariozechner/pi-agent-core`): Agent runtime with conversation loop, tool execution, event system. `agent.subscribe()` for streaming events, `agent.prompt()` to send messages.
-- **AgentChat.svelte**: Two modes — `"page"` (grows with content) and `"terminal"` (fixed dark box). Uses svelte-streamdown for markdown. Activity accordion groups thinking + tool calls between messages.
-- **ModelPicker.svelte**: Bits UI Command palette with search. Shows model name, reasoning badge, cost. Free filter toggle built in.
-- Tools fetch from `public/data/` (static JSON baked at deploy time, not live APIs).
-
-## Future Work
-
-- Fuzzy search (MiniSearch or Fuse.js) for title/tag/summary matching — or Pagefind for full-content search
-- astro-embed integration for YouTube/Twitter embeds from URLs in MDX
-- PyRunner component (Pyodide WASM for Python code blocks)
-- Callout/admonition components (reference: Astro Starlight)
-
-### Cloudflare Workers migration
-
-Migrate from GitHub Pages to Cloudflare Workers to enable server-side features:
-- **Why**: Server-side API keys (no client exposure), cron jobs for agents, Better Auth for users, spending limits
-- **Architecture**: Astro on Cloudflare Workers with `/api/*` routes for auth/proxies
-- **Auth**: Better Auth with per-user API key storage + global project key for shared tools
-- **LLM tools**: Use OpenRouter or Gemini for cheap models, opinionated agentic tools (not generic chat)
-- **Budget gating**: Allow ~$1/day per user on shared tools, then gate
-- **Libraries**: [pi-ai](https://github.com/badlogic/pi-mono/tree/main/packages/ai) (lightweight multi-provider AI, works in browser + server, tool calling, streaming) + [pi-agent](https://github.com/badlogic/pi-mono/tree/main/packages/agent) (agent framework with conversation management, persistent storage)
-- **Cron agents**: Auto-fetch RSS feeds and draft link posts, refresh data stories
-- **Reference**: `~/code/pakairquality` for Cloudflare Workers setup, `docs/cloudflare.md` for full migration plan
-
-### Context-aware page agents
-
-Add a conversational agent layer to blog content using pi-agent + Cloudflare Workers:
-- **Recipe pages**: "Cook mode" — agent knows the recipe, answers substitution/scaling/timing questions hands-free
-- **TIL pages**: Agent has the current TIL as context + tools to search other TILs by tag/keyword + web search (Exa) for related content. "Didn't I write something about functools?" → finds and links your post
-- **Data stories**: Ask questions about the charts — "what caused that spike in 2023?"
-- **Code posts**: "Explain line 5" or "how would I modify this for CSV input?"
-- **Pattern**: Page content = system prompt, agent tools = search your posts + search web. Blog becomes a personal knowledge graph with conversational interface.
-- **Start with**: One recipe page + Cloudflare Worker + pi-agent as prototype
+- Configured via `cloudflare.config.ts` (`@cloudflare/config/public`) + `@sveltejs/adapter-cloudflare` v10 (`@cloudflare/vite-plugin` v2).
+- Static pages, RSS, `llms.txt`, `.md` twins, and `/search-index.json` are prerendered; dynamic server routes and API proxies run on Cloudflare Workers.
+- Local runtime types are generated into `.cloudflare/types/index.d.ts` by `@cloudflare/vite-plugin` and referenced in `tsconfig.json`.
