@@ -61,9 +61,19 @@
 		return `Roughly what a median Aussie earner paid in ${match.period.slice(0, 4)} (${match.ausMultiple.toFixed(1)}×)`;
 	});
 
-	// Rough deposit & mortgage servicing check (80% LVR, 30yr @ 6.25% p.a.)
+	// Approximate NSW standard transfer (stamp) duty (2025–26 brackets, non-FHB)
+	function nswStampDuty(price: number): number {
+		if (price <= 372000) return Math.round(price * 0.032);
+		if (price <= 1240000) return Math.round(11156 + (price - 372000) * 0.045);
+		if (price <= 3721000) return Math.round(50216 + (price - 1240000) * 0.055);
+		return Math.round(186671 + (price - 3721000) * 0.07);
+	}
+
+	// Deposit, NSW stamp duty, & mortgage servicing check (80% LVR, 30yr @ 6.25% p.a.)
 	const mortgageStats = $derived.by(() => {
 		const deposit = housePrice * 0.2;
+		const stampDuty = nswStampDuty(housePrice);
+		const upfrontCash = deposit + stampDuty;
 		const loan = housePrice * 0.8;
 		const r = 0.0625 / 12;
 		const n = 360;
@@ -72,6 +82,8 @@
 		const sharePct = incomeInfo.amount > 0 ? (annualRepayment / incomeInfo.amount) * 100 : 0;
 		return {
 			deposit,
+			stampDuty,
+			upfrontCash,
 			monthly,
 			sharePct
 		};
@@ -98,12 +110,12 @@
 			.map((b) => ({
 				label: b.label,
 				multiple: b.multiple,
-				isYou: false
+				barGroup: b.label.includes('Australia') || b.label === 'Sydney' ? 'aus' : 'peer'
 			}));
 		peers.push({
 			label: `Your slider (P${incomePct})`,
 			multiple: Number(multiple.toFixed(1)),
-			isYou: true
+			barGroup: 'you'
 		});
 		return peers.sort((a, b) => a.multiple - b.multiple);
 	});
@@ -124,14 +136,17 @@
 	}
 </script>
 
-<div class="not-prose my-6 rounded-xl border border-stone-200 bg-white p-4 sm:p-5">
-	<div class="flex flex-wrap items-baseline justify-between gap-2">
-		<div>
-			<div class="text-base font-semibold text-stone-900">
-				Income percentile vs house price explorer
+<figure class="not-prose my-8 border-t border-stone-300 bg-white pt-0 pb-4">
+	<!-- Economist-style crimson editorial tab -->
+	<div class="mb-3 h-1.5 w-9 bg-[#e3120b]"></div>
+
+	<div class="flex flex-wrap items-start justify-between gap-2">
+		<div class="max-w-xl">
+			<div class="text-[17px] font-bold leading-snug tracking-tight text-stone-950">
+				Even a top-10% household faces a steep multiple in Sydney
 			</div>
 			<p class="mt-0.5 text-xs text-stone-500">
-				Slide household income and dwelling price to compare multiples against Demographia 2026 peers.
+				House price ÷ annual household income (2026 AUD) · Slide income percentile and dwelling price to compare against Demographia 2026 peers
 			</p>
 		</div>
 		<div class="flex items-center gap-1.5 text-xs">
@@ -266,13 +281,13 @@
 			<div class="mt-1 text-xs text-stone-700">
 				<span
 					class="font-mono font-semibold {mortgageStats.sharePct > 30
-						? 'text-rose-700'
+						? 'text-[#e3120b]'
 						: 'text-emerald-700'}"
 				>
 					{mortgageStats.sharePct.toFixed(0)}% of {incomeBasis} income
 				</span>
-				<span class="block text-[11px] text-stone-400">
-					20% deposit: {fmtAud(mortgageStats.deposit)} · ~${Math.round(mortgageStats.monthly).toLocaleString('en-US')}/mo
+				<span class="block text-[11px] text-stone-500">
+					~${Math.round(mortgageStats.monthly).toLocaleString('en-US')}/mo · Upfront cash: <strong class="font-mono text-stone-700">{fmtAud(mortgageStats.upfrontCash)}</strong> ({fmtAud(mortgageStats.deposit)} + {fmtAud(mortgageStats.stampDuty)} NSW duty)
 				</span>
 			</div>
 		</div>
@@ -290,10 +305,13 @@
 			x="multiple"
 			xDomain={[0, maxBarX]}
 			xNice={false}
-			c={(d) => (d.isYou ? '#e11d48' : d.label.includes('Australia') || d.label === 'Sydney' ? '#1e40af' : '#cbd5e1')}
+			c="barGroup"
+			cDomain={['you', 'aus', 'peer']}
+			cRange={['#e3120b', '#076fa1', '#cbd5e1']}
 			seriesLayout="overlap"
 			padding={defaultChartPadding({ left: 138, right: 28, top: 6, bottom: 24 })}
 			props={{
+				bars: { strokeWidth: 0, radius: 2 },
 				grid: { x: true, y: false, class: 'stroke-stone-200/80' },
 				xAxis: { format: (v: number) => `${v}×`, ticks: 5 }
 			}}
@@ -316,77 +334,79 @@
 	</div>
 
 	<!-- Inspect source tables drawer -->
-	<div class="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-stone-100 pt-2.5 text-[11px] text-stone-500">
-		<span>Sources: Grattan 2026 (HILDA), Cotality HVI Nov 2026, Demographia 2026.</span>
-		<button
-			type="button"
-			onclick={() => (showData = !showData)}
-			aria-expanded={showData}
-			class="rounded border border-stone-200 px-2 py-0.5 font-medium text-stone-700 hover:bg-stone-50"
-		>
-			{showData ? 'Hide data' : 'Inspect data'}
-		</button>
-	</div>
-
-	{#if showData}
-		<div class="mt-3 grid gap-3 sm:grid-cols-2">
-			<div class="overflow-hidden rounded-lg border border-stone-200">
-				<div class="border-b border-stone-200 bg-stone-50 px-2.5 py-1.5 text-[11px] font-semibold text-stone-700">
-					Australian household income (2026 AUD)
-				</div>
-				<table class="w-full border-collapse text-left font-mono text-[11px]">
-					<thead class="bg-stone-50/70 text-stone-500">
-						<tr>
-							<th class="px-2.5 py-1">Pct</th>
-							<th class="px-2.5 py-1 text-right">Gross</th>
-							<th class="px-2.5 py-1 text-right">Disp.</th>
-							<th class="px-2.5 py-1 text-right">Source</th>
-						</tr>
-					</thead>
-					<tbody class="divide-y divide-stone-100 text-stone-700">
-						{#each incomePercentiles as row (row.p)}
-							<tr>
-								<td class="px-2.5 py-1">P{row.p}</td>
-								<td class="px-2.5 py-1 text-right">{fmtAud(row.gross)}</td>
-								<td class="px-2.5 py-1 text-right">{fmtAud(row.disposable)}</td>
-								<td class="px-2.5 py-1 text-right font-sans text-[10px]">
-									<span class={row.reported ? 'text-emerald-700' : 'text-amber-700'}>
-										{row.reported ? 'Grattan' : 'Interp.'}
-									</span>
-								</td>
-							</tr>
-						{/each}
-					</tbody>
-				</table>
-			</div>
-
-			<div class="overflow-hidden rounded-lg border border-stone-200">
-				<div class="border-b border-stone-200 bg-stone-50 px-2.5 py-1.5 text-[11px] font-semibold text-stone-700">
-					Dwelling price benchmarks (AUD)
-				</div>
-				<table class="w-full border-collapse text-left text-[11px]">
-					<thead class="bg-stone-50/70 text-stone-500">
-						<tr>
-							<th class="px-2.5 py-1">Benchmark</th>
-							<th class="px-2.5 py-1 text-right font-mono">Price</th>
-							<th class="px-2.5 py-1 text-right">Type</th>
-						</tr>
-					</thead>
-					<tbody class="divide-y divide-stone-100 text-stone-700">
-						{#each houseBenchmarks as b (b.id)}
-							<tr>
-								<td class="px-2.5 py-1">{b.label}</td>
-								<td class="px-2.5 py-1 text-right font-mono">{fmtAud(b.price)}</td>
-								<td class="px-2.5 py-1 text-right text-[10px]">
-									<span class={b.tier === 'verified' ? 'text-emerald-700' : 'text-amber-700'}>
-										{b.tier}
-									</span>
-								</td>
-							</tr>
-						{/each}
-					</tbody>
-				</table>
-			</div>
+	<figcaption class="mt-3 border-t border-stone-200 pt-2 text-[11px] text-stone-500">
+		<div class="flex flex-wrap items-center justify-between gap-2">
+			<span>Sources: Grattan Institute (May 2026, HILDA); Cotality HVI (Nov 2026); Demographia 2026; Revenue NSW duty brackets.</span>
+			<button
+				type="button"
+				onclick={() => (showData = !showData)}
+				aria-expanded={showData}
+				class="rounded border border-stone-200 px-2 py-0.5 font-medium text-stone-700 hover:bg-stone-50"
+			>
+				{showData ? 'Hide data' : 'Inspect data'}
+			</button>
 		</div>
-	{/if}
-</div>
+
+		{#if showData}
+			<div class="mt-3 grid gap-3 sm:grid-cols-2">
+				<div class="overflow-hidden rounded-lg border border-stone-200">
+					<div class="border-b border-stone-200 bg-stone-50 px-2.5 py-1.5 text-[11px] font-semibold text-stone-700">
+						Australian household income (2026 AUD)
+					</div>
+					<table class="w-full border-collapse text-left font-mono text-[11px]">
+						<thead class="bg-stone-50/70 text-stone-500">
+							<tr>
+								<th class="px-2.5 py-1">Pct</th>
+								<th class="px-2.5 py-1 text-right">Gross</th>
+								<th class="px-2.5 py-1 text-right">Disp.</th>
+								<th class="px-2.5 py-1 text-right">Source</th>
+							</tr>
+						</thead>
+						<tbody class="divide-y divide-stone-100 text-stone-700">
+							{#each incomePercentiles as row (row.p)}
+								<tr>
+									<td class="px-2.5 py-1">P{row.p}</td>
+									<td class="px-2.5 py-1 text-right">{fmtAud(row.gross)}</td>
+									<td class="px-2.5 py-1 text-right">{fmtAud(row.disposable)}</td>
+									<td class="px-2.5 py-1 text-right font-sans text-[10px]">
+										<span class={row.reported ? 'text-emerald-700' : 'text-amber-700'}>
+											{row.reported ? 'Grattan' : 'Interp.'}
+										</span>
+									</td>
+								</tr>
+							{/each}
+						</tbody>
+					</table>
+				</div>
+
+				<div class="overflow-hidden rounded-lg border border-stone-200">
+					<div class="border-b border-stone-200 bg-stone-50 px-2.5 py-1.5 text-[11px] font-semibold text-stone-700">
+						Dwelling price benchmarks (AUD)
+					</div>
+					<table class="w-full border-collapse text-left text-[11px]">
+						<thead class="bg-stone-50/70 text-stone-500">
+							<tr>
+								<th class="px-2.5 py-1">Benchmark</th>
+								<th class="px-2.5 py-1 text-right font-mono">Price</th>
+								<th class="px-2.5 py-1 text-right">Type</th>
+							</tr>
+						</thead>
+						<tbody class="divide-y divide-stone-100 text-stone-700">
+							{#each houseBenchmarks as b (b.id)}
+								<tr>
+									<td class="px-2.5 py-1">{b.label}</td>
+									<td class="px-2.5 py-1 text-right font-mono">{fmtAud(b.price)}</td>
+									<td class="px-2.5 py-1 text-right text-[10px]">
+										<span class={b.tier === 'verified' ? 'text-emerald-700' : 'text-amber-700'}>
+											{b.tier}
+										</span>
+									</td>
+								</tr>
+							{/each}
+						</tbody>
+					</table>
+				</div>
+			</div>
+		{/if}
+	</figcaption>
+</figure>

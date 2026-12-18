@@ -6,6 +6,26 @@
       "url": "https://sdmx.oecd.org/public/rest/data/OECD.ECO.MPD,DSD_AN_HOUSE_PRICES@DF_HOUSE_PRICES,1.0/",
       "latestPeriod": "2026-Q3"
     },
+    "rbaD2": {
+      "name": "Reserve Bank of Australia Table D2 (Lending & Credit Aggregates, pub. 30-Nov-2026)",
+      "url": "https://www.rba.gov.au/statistics/tables/csv/d2-data.csv",
+      "latestDate": "2026-10-31"
+    },
+    "harvardEci": {
+      "name": "Harvard Growth Lab Atlas of Economic Complexity (Dataverse DOI 10.7910/DVN/XTAQMC, 1995–2024)",
+      "url": "https://dataverse.harvard.edu/dataset.xhtml?persistentId=doi:10.7910/DVN/XTAQMC",
+      "latestYear": 2024
+    },
+    "bisCredit": {
+      "name": "BIS Total Credit to the Non-Financial Sector (WS_TC, all lenders, 2026-Q2)",
+      "url": "https://data.bis.org/",
+      "latestPeriod": "2026-Q2"
+    },
+    "bisPolicyRates": {
+      "name": "BIS Central Bank Policy Rates (WS_CBPOL, 1990–2026-12)",
+      "url": "https://data.bis.org/",
+      "latestPeriod": "2026-12"
+    },
     "grattan": {
       "name": "Grattan Institute 2026 Budget Cheat Sheet (May 2026, HILDA in 2026 AUD)",
       "url": "https://grattan.edu.au/news/what-do-australians-earn-and-own-grattan-institutes-2026-budget-cheat-sheet-has-the-answers/"
@@ -19,8 +39,8 @@
       "url": "https://www.cotality.com/"
     },
     "abs": {
-      "name": "ABS Total Value of Dwellings (Sep Qtr 2026, rel. 1 Dec 2026)",
-      "url": "https://www.abs.gov.au/statistics/economy/price-indexes-and-inflation/total-value-dwellings/latest-release"
+      "name": "ABS Total Value of Dwellings (Sep Qtr 2026) & Counts of Australian Businesses (FY2025–26)",
+      "url": "https://www.abs.gov.au/statistics/economy/business-indicators/counts-australian-businesses-including-entries-and-exits/latest-release"
     }
   },
   "incomePercentiles": [
@@ -6666,5 +6686,6527 @@
         }
       ]
     }
+  },
+  "rbaCredit": {
+    "publicationDate": "30-Nov-2026",
+    "latestDate": "2026-10-31",
+    "crossover": {
+      "date": "2001-04-30",
+      "year": 2001,
+      "housingPct": 45.4,
+      "ownerOccPct": 31.4,
+      "investorPct": 14,
+      "businessPct": 45,
+      "personalPct": 9.6,
+      "housingBn": 344.6,
+      "businessBn": 341.1,
+      "totalBn": 758.5
+    },
+    "peakHousing": {
+      "date": "2021-10-31",
+      "year": 2021,
+      "housingPct": 64.2,
+      "ownerOccPct": 43,
+      "investorPct": 21.2,
+      "businessPct": 31.3,
+      "personalPct": 4.5,
+      "housingBn": 1999.5,
+      "businessBn": 976.1,
+      "totalBn": 3115.6
+    },
+    "first": {
+      "date": "1990-01-31",
+      "year": 1990,
+      "housingPct": 23.5,
+      "ownerOccPct": 20.3,
+      "investorPct": 3.3,
+      "businessPct": 63.2,
+      "personalPct": 13.3,
+      "housingBn": 75.3,
+      "businessBn": 202.1,
+      "totalBn": 319.9
+    },
+    "latest": {
+      "date": "2026-10-31",
+      "year": 2026,
+      "housingPct": 60.7,
+      "ownerOccPct": 40.7,
+      "investorPct": 20,
+      "businessPct": 35.4,
+      "personalPct": 3.9,
+      "housingBn": 2659.9,
+      "businessBn": 1553.2,
+      "totalBn": 4383.4
+    },
+    "series": [
+      {
+        "date": "1990-01-31",
+        "year": 1990,
+        "housingPct": 23.5,
+        "ownerOccPct": 20.3,
+        "investorPct": 3.3,
+        "businessPct": 63.2,
+        "personalPct": 13.3,
+        "housingBn": 75.3,
+        "businessBn": 202.1,
+        "totalBn": 319.9
+      },
+      {
+        "date": "1990-03-31",
+        "year": 1990,
+        "housingPct": 23.4,
+        "ownerOccPct": 20,
+        "investorPct": 3.4,
+        "businessPct": 64,
+        "personalPct": 12.8,
+        "housingBn": 77,
+        "businessBn": 210.7,
+        "totalBn": 329
+      },
+      {
+        "date": "1990-06-30",
+        "year": 1990,
+        "housingPct": 23.3,
+        "ownerOccPct": 20,
+        "investorPct": 3.4,
+        "businessPct": 63.7,
+        "personalPct": 13.1,
+        "housingBn": 78.5,
+        "businessBn": 214.5,
+        "totalBn": 336.8
+      },
+      {
+        "date": "1990-09-30",
+        "year": 1990,
+        "housingPct": 23.6,
+        "ownerOccPct": 20,
+        "investorPct": 3.6,
+        "businessPct": 63.6,
+        "personalPct": 12.7,
+        "housingBn": 80.8,
+        "businessBn": 217.3,
+        "totalBn": 341.9
+      },
+      {
+        "date": "1990-12-31",
+        "year": 1990,
+        "housingPct": 23.9,
+        "ownerOccPct": 20.1,
+        "investorPct": 3.8,
+        "businessPct": 63.6,
+        "personalPct": 12.4,
+        "housingBn": 82.8,
+        "businessBn": 220.1,
+        "totalBn": 346.3
+      },
+      {
+        "date": "1991-03-31",
+        "year": 1991,
+        "housingPct": 24.5,
+        "ownerOccPct": 20.5,
+        "investorPct": 4,
+        "businessPct": 63.5,
+        "personalPct": 12.1,
+        "housingBn": 85.2,
+        "businessBn": 220.7,
+        "totalBn": 347.4
+      },
+      {
+        "date": "1991-06-30",
+        "year": 1991,
+        "housingPct": 25.3,
+        "ownerOccPct": 21.1,
+        "investorPct": 4.2,
+        "businessPct": 62.7,
+        "personalPct": 12.2,
+        "housingBn": 87.4,
+        "businessBn": 216.7,
+        "totalBn": 345.6
+      },
+      {
+        "date": "1991-09-30",
+        "year": 1991,
+        "housingPct": 25.9,
+        "ownerOccPct": 21.6,
+        "investorPct": 4.3,
+        "businessPct": 61.9,
+        "personalPct": 12.1,
+        "housingBn": 89.4,
+        "businessBn": 213.7,
+        "totalBn": 345.1
+      },
+      {
+        "date": "1991-12-31",
+        "year": 1991,
+        "housingPct": 26.9,
+        "ownerOccPct": 22.4,
+        "investorPct": 4.5,
+        "businessPct": 61.1,
+        "personalPct": 11.9,
+        "housingBn": 92.6,
+        "businessBn": 210.1,
+        "totalBn": 343.9
+      },
+      {
+        "date": "1992-03-31",
+        "year": 1992,
+        "housingPct": 27.7,
+        "ownerOccPct": 23.1,
+        "investorPct": 4.6,
+        "businessPct": 60.6,
+        "personalPct": 11.9,
+        "housingBn": 94.8,
+        "businessBn": 207.4,
+        "totalBn": 342.4
+      },
+      {
+        "date": "1992-06-30",
+        "year": 1992,
+        "housingPct": 28.6,
+        "ownerOccPct": 23.8,
+        "investorPct": 4.8,
+        "businessPct": 59.7,
+        "personalPct": 11.8,
+        "housingBn": 97.7,
+        "businessBn": 203.9,
+        "totalBn": 341.5
+      },
+      {
+        "date": "1992-09-30",
+        "year": 1992,
+        "housingPct": 29.8,
+        "ownerOccPct": 24.6,
+        "investorPct": 5.1,
+        "businessPct": 58.3,
+        "personalPct": 11.9,
+        "housingBn": 101.9,
+        "businessBn": 199.6,
+        "totalBn": 342.3
+      },
+      {
+        "date": "1992-12-31",
+        "year": 1992,
+        "housingPct": 31.1,
+        "ownerOccPct": 25.5,
+        "investorPct": 5.6,
+        "businessPct": 57,
+        "personalPct": 11.9,
+        "housingBn": 105.9,
+        "businessBn": 194.2,
+        "totalBn": 340.9
+      },
+      {
+        "date": "1993-03-31",
+        "year": 1993,
+        "housingPct": 32,
+        "ownerOccPct": 26.3,
+        "investorPct": 5.7,
+        "businessPct": 56.4,
+        "personalPct": 11.7,
+        "housingBn": 110.3,
+        "businessBn": 194.6,
+        "totalBn": 345.1
+      },
+      {
+        "date": "1993-06-30",
+        "year": 1993,
+        "housingPct": 33.1,
+        "ownerOccPct": 27.2,
+        "investorPct": 6,
+        "businessPct": 55.4,
+        "personalPct": 11.6,
+        "housingBn": 115.1,
+        "businessBn": 192.5,
+        "totalBn": 347.5
+      },
+      {
+        "date": "1993-09-30",
+        "year": 1993,
+        "housingPct": 34.2,
+        "ownerOccPct": 27.9,
+        "investorPct": 6.2,
+        "businessPct": 54.4,
+        "personalPct": 11.5,
+        "housingBn": 119.9,
+        "businessBn": 190.8,
+        "totalBn": 351
+      },
+      {
+        "date": "1993-12-31",
+        "year": 1993,
+        "housingPct": 35.2,
+        "ownerOccPct": 28.8,
+        "investorPct": 6.4,
+        "businessPct": 53.4,
+        "personalPct": 11.4,
+        "housingBn": 125.3,
+        "businessBn": 190,
+        "totalBn": 356
+      },
+      {
+        "date": "1994-03-31",
+        "year": 1994,
+        "housingPct": 36.5,
+        "ownerOccPct": 29.8,
+        "investorPct": 6.7,
+        "businessPct": 52.2,
+        "personalPct": 11.3,
+        "housingBn": 132.3,
+        "businessBn": 189,
+        "totalBn": 362.3
+      },
+      {
+        "date": "1994-06-30",
+        "year": 1994,
+        "housingPct": 37.7,
+        "ownerOccPct": 30.6,
+        "investorPct": 7,
+        "businessPct": 51.3,
+        "personalPct": 11.1,
+        "housingBn": 139.7,
+        "businessBn": 190.4,
+        "totalBn": 370.9
+      },
+      {
+        "date": "1994-09-30",
+        "year": 1994,
+        "housingPct": 38.7,
+        "ownerOccPct": 31.3,
+        "investorPct": 7.4,
+        "businessPct": 50.6,
+        "personalPct": 10.8,
+        "housingBn": 146.5,
+        "businessBn": 191.7,
+        "totalBn": 378.7
+      },
+      {
+        "date": "1994-12-31",
+        "year": 1994,
+        "housingPct": 39.3,
+        "ownerOccPct": 31.6,
+        "investorPct": 7.6,
+        "businessPct": 49.8,
+        "personalPct": 10.9,
+        "housingBn": 152.3,
+        "businessBn": 193.4,
+        "totalBn": 388
+      },
+      {
+        "date": "1995-03-31",
+        "year": 1995,
+        "housingPct": 39.8,
+        "ownerOccPct": 32,
+        "investorPct": 7.8,
+        "businessPct": 49.3,
+        "personalPct": 10.9,
+        "housingBn": 157.8,
+        "businessBn": 195.4,
+        "totalBn": 396.2
+      },
+      {
+        "date": "1995-06-30",
+        "year": 1995,
+        "housingPct": 39.8,
+        "ownerOccPct": 31.9,
+        "investorPct": 7.8,
+        "businessPct": 49.4,
+        "personalPct": 11,
+        "housingBn": 161.3,
+        "businessBn": 200.3,
+        "totalBn": 405.7
+      },
+      {
+        "date": "1995-09-30",
+        "year": 1995,
+        "housingPct": 39.6,
+        "ownerOccPct": 31.7,
+        "investorPct": 7.9,
+        "businessPct": 49.5,
+        "personalPct": 11,
+        "housingBn": 165.4,
+        "businessBn": 207.1,
+        "totalBn": 418.2
+      },
+      {
+        "date": "1995-12-31",
+        "year": 1995,
+        "housingPct": 39.7,
+        "ownerOccPct": 31.6,
+        "investorPct": 8.1,
+        "businessPct": 49.8,
+        "personalPct": 10.5,
+        "housingBn": 171.6,
+        "businessBn": 215.3,
+        "totalBn": 432.6
+      },
+      {
+        "date": "1996-03-31",
+        "year": 1996,
+        "housingPct": 39.5,
+        "ownerOccPct": 31.3,
+        "investorPct": 8.2,
+        "businessPct": 50.2,
+        "personalPct": 10.3,
+        "housingBn": 177,
+        "businessBn": 224.7,
+        "totalBn": 447.6
+      },
+      {
+        "date": "1996-06-30",
+        "year": 1996,
+        "housingPct": 39.6,
+        "ownerOccPct": 31.3,
+        "investorPct": 8.3,
+        "businessPct": 50.1,
+        "personalPct": 10.5,
+        "housingBn": 181.3,
+        "businessBn": 229.3,
+        "totalBn": 458
+      },
+      {
+        "date": "1996-09-30",
+        "year": 1996,
+        "housingPct": 39.7,
+        "ownerOccPct": 31.3,
+        "investorPct": 8.4,
+        "businessPct": 49.8,
+        "personalPct": 10.6,
+        "housingBn": 186.7,
+        "businessBn": 234.2,
+        "totalBn": 470.4
+      },
+      {
+        "date": "1996-12-31",
+        "year": 1996,
+        "housingPct": 39.9,
+        "ownerOccPct": 31.3,
+        "investorPct": 8.6,
+        "businessPct": 49.6,
+        "personalPct": 10.5,
+        "housingBn": 191.4,
+        "businessBn": 237.8,
+        "totalBn": 479.7
+      },
+      {
+        "date": "1997-03-31",
+        "year": 1997,
+        "housingPct": 40.2,
+        "ownerOccPct": 31.2,
+        "investorPct": 8.9,
+        "businessPct": 49.3,
+        "personalPct": 10.5,
+        "housingBn": 196.6,
+        "businessBn": 241.2,
+        "totalBn": 489.3
+      },
+      {
+        "date": "1997-06-30",
+        "year": 1997,
+        "housingPct": 40.4,
+        "ownerOccPct": 31.1,
+        "investorPct": 9.3,
+        "businessPct": 49.3,
+        "personalPct": 10.4,
+        "housingBn": 202.9,
+        "businessBn": 247.3,
+        "totalBn": 501.9
+      },
+      {
+        "date": "1997-09-30",
+        "year": 1997,
+        "housingPct": 40.3,
+        "ownerOccPct": 30.7,
+        "investorPct": 9.6,
+        "businessPct": 49.5,
+        "personalPct": 10.2,
+        "housingBn": 209.3,
+        "businessBn": 257.1,
+        "totalBn": 519.3
+      },
+      {
+        "date": "1997-12-31",
+        "year": 1997,
+        "housingPct": 40.2,
+        "ownerOccPct": 30.3,
+        "investorPct": 9.9,
+        "businessPct": 49.6,
+        "personalPct": 10.3,
+        "housingBn": 215.5,
+        "businessBn": 265.9,
+        "totalBn": 536.6
+      },
+      {
+        "date": "1998-03-31",
+        "year": 1998,
+        "housingPct": 40.5,
+        "ownerOccPct": 30.2,
+        "investorPct": 10.2,
+        "businessPct": 49.2,
+        "personalPct": 10.4,
+        "housingBn": 221.8,
+        "businessBn": 269.5,
+        "totalBn": 548.3
+      },
+      {
+        "date": "1998-06-30",
+        "year": 1998,
+        "housingPct": 40.9,
+        "ownerOccPct": 30.3,
+        "investorPct": 10.6,
+        "businessPct": 48.8,
+        "personalPct": 10.4,
+        "housingBn": 230,
+        "businessBn": 274.2,
+        "totalBn": 562
+      },
+      {
+        "date": "1998-09-30",
+        "year": 1998,
+        "housingPct": 40.8,
+        "ownerOccPct": 29.9,
+        "investorPct": 10.9,
+        "businessPct": 48.6,
+        "personalPct": 10.6,
+        "housingBn": 236.1,
+        "businessBn": 281.2,
+        "totalBn": 578.7
+      },
+      {
+        "date": "1998-12-31",
+        "year": 1998,
+        "housingPct": 40.8,
+        "ownerOccPct": 29.7,
+        "investorPct": 11,
+        "businessPct": 48.5,
+        "personalPct": 10.7,
+        "housingBn": 242.8,
+        "businessBn": 288.9,
+        "totalBn": 595.8
+      },
+      {
+        "date": "1999-03-31",
+        "year": 1999,
+        "housingPct": 41,
+        "ownerOccPct": 29.7,
+        "investorPct": 11.3,
+        "businessPct": 48.1,
+        "personalPct": 11,
+        "housingBn": 250.2,
+        "businessBn": 293.4,
+        "totalBn": 610.5
+      },
+      {
+        "date": "1999-06-30",
+        "year": 1999,
+        "housingPct": 41.3,
+        "ownerOccPct": 29.6,
+        "investorPct": 11.7,
+        "businessPct": 47.7,
+        "personalPct": 11,
+        "housingBn": 258.2,
+        "businessBn": 298.2,
+        "totalBn": 624.6
+      },
+      {
+        "date": "1999-09-30",
+        "year": 1999,
+        "housingPct": 41.9,
+        "ownerOccPct": 29.8,
+        "investorPct": 12.1,
+        "businessPct": 47.1,
+        "personalPct": 11,
+        "housingBn": 268.2,
+        "businessBn": 301.7,
+        "totalBn": 640.7
+      },
+      {
+        "date": "1999-12-31",
+        "year": 1999,
+        "housingPct": 42.7,
+        "ownerOccPct": 30.1,
+        "investorPct": 12.6,
+        "businessPct": 46.7,
+        "personalPct": 10.6,
+        "housingBn": 279.9,
+        "businessBn": 305.7,
+        "totalBn": 655.2
+      },
+      {
+        "date": "2000-03-31",
+        "year": 2000,
+        "housingPct": 43.5,
+        "ownerOccPct": 30.3,
+        "investorPct": 13.1,
+        "businessPct": 45.9,
+        "personalPct": 10.6,
+        "housingBn": 293.9,
+        "businessBn": 310.4,
+        "totalBn": 676.3
+      },
+      {
+        "date": "2000-06-30",
+        "year": 2000,
+        "housingPct": 43.8,
+        "ownerOccPct": 30.3,
+        "investorPct": 13.5,
+        "businessPct": 45.6,
+        "personalPct": 10.7,
+        "housingBn": 305,
+        "businessBn": 317.7,
+        "totalBn": 696.9
+      },
+      {
+        "date": "2000-09-30",
+        "year": 2000,
+        "housingPct": 44.9,
+        "ownerOccPct": 31.2,
+        "investorPct": 13.7,
+        "businessPct": 45.3,
+        "personalPct": 9.8,
+        "housingBn": 321.4,
+        "businessBn": 324,
+        "totalBn": 715.3
+      },
+      {
+        "date": "2000-12-31",
+        "year": 2000,
+        "housingPct": 44.8,
+        "ownerOccPct": 31.2,
+        "investorPct": 13.7,
+        "businessPct": 45.3,
+        "personalPct": 9.9,
+        "housingBn": 329.6,
+        "businessBn": 332.8,
+        "totalBn": 735
+      },
+      {
+        "date": "2001-03-31",
+        "year": 2001,
+        "housingPct": 45.1,
+        "ownerOccPct": 31.2,
+        "investorPct": 13.9,
+        "businessPct": 45.3,
+        "personalPct": 9.6,
+        "housingBn": 340.7,
+        "businessBn": 342,
+        "totalBn": 755.2
+      },
+      {
+        "date": "2001-04-30",
+        "year": 2001,
+        "housingPct": 45.4,
+        "ownerOccPct": 31.4,
+        "investorPct": 14,
+        "businessPct": 45,
+        "personalPct": 9.6,
+        "housingBn": 344.6,
+        "businessBn": 341.1,
+        "totalBn": 758.5
+      },
+      {
+        "date": "2001-06-30",
+        "year": 2001,
+        "housingPct": 45.9,
+        "ownerOccPct": 31.8,
+        "investorPct": 14.1,
+        "businessPct": 44.6,
+        "personalPct": 9.6,
+        "housingBn": 353.7,
+        "businessBn": 344.2,
+        "totalBn": 771.3
+      },
+      {
+        "date": "2001-09-30",
+        "year": 2001,
+        "housingPct": 46.6,
+        "ownerOccPct": 32.4,
+        "investorPct": 14.3,
+        "businessPct": 43.8,
+        "personalPct": 9.5,
+        "housingBn": 366.6,
+        "businessBn": 344.4,
+        "totalBn": 786.5
+      },
+      {
+        "date": "2001-12-31",
+        "year": 2001,
+        "housingPct": 47.6,
+        "ownerOccPct": 33.2,
+        "investorPct": 14.4,
+        "businessPct": 42.9,
+        "personalPct": 9.5,
+        "housingBn": 384.4,
+        "businessBn": 346.6,
+        "totalBn": 807.9
+      },
+      {
+        "date": "2002-03-31",
+        "year": 2002,
+        "housingPct": 48.6,
+        "ownerOccPct": 33.9,
+        "investorPct": 14.8,
+        "businessPct": 41.9,
+        "personalPct": 9.5,
+        "housingBn": 403.2,
+        "businessBn": 347.8,
+        "totalBn": 829.1
+      },
+      {
+        "date": "2002-06-30",
+        "year": 2002,
+        "housingPct": 47.8,
+        "ownerOccPct": 33.3,
+        "investorPct": 14.5,
+        "businessPct": 42.7,
+        "personalPct": 9.5,
+        "housingBn": 413.8,
+        "businessBn": 370.3,
+        "totalBn": 866.5
+      },
+      {
+        "date": "2002-09-30",
+        "year": 2002,
+        "housingPct": 48.4,
+        "ownerOccPct": 33.4,
+        "investorPct": 14.9,
+        "businessPct": 42.1,
+        "personalPct": 9.5,
+        "housingBn": 433.5,
+        "businessBn": 377.6,
+        "totalBn": 896.5
+      },
+      {
+        "date": "2002-12-31",
+        "year": 2002,
+        "housingPct": 49.5,
+        "ownerOccPct": 34,
+        "investorPct": 15.5,
+        "businessPct": 40.9,
+        "personalPct": 9.5,
+        "housingBn": 450.2,
+        "businessBn": 372.3,
+        "totalBn": 909.2
+      },
+      {
+        "date": "2003-03-31",
+        "year": 2003,
+        "housingPct": 50.1,
+        "ownerOccPct": 34.1,
+        "investorPct": 16,
+        "businessPct": 40.4,
+        "personalPct": 9.6,
+        "housingBn": 470.3,
+        "businessBn": 379.4,
+        "totalBn": 939.2
+      },
+      {
+        "date": "2003-06-30",
+        "year": 2003,
+        "housingPct": 51.3,
+        "ownerOccPct": 35,
+        "investorPct": 16.3,
+        "businessPct": 39.2,
+        "personalPct": 9.5,
+        "housingBn": 492.7,
+        "businessBn": 376.4,
+        "totalBn": 960
+      },
+      {
+        "date": "2003-09-30",
+        "year": 2003,
+        "housingPct": 52.6,
+        "ownerOccPct": 35.6,
+        "investorPct": 17,
+        "businessPct": 37.7,
+        "personalPct": 9.6,
+        "housingBn": 517,
+        "businessBn": 370.5,
+        "totalBn": 982.3
+      },
+      {
+        "date": "2003-12-31",
+        "year": 2003,
+        "housingPct": 53.3,
+        "ownerOccPct": 35.7,
+        "investorPct": 17.6,
+        "businessPct": 37.3,
+        "personalPct": 9.4,
+        "housingBn": 543,
+        "businessBn": 379.8,
+        "totalBn": 1019.4
+      },
+      {
+        "date": "2004-03-31",
+        "year": 2004,
+        "housingPct": 54.4,
+        "ownerOccPct": 36.4,
+        "investorPct": 18,
+        "businessPct": 36.3,
+        "personalPct": 9.4,
+        "housingBn": 571.6,
+        "businessBn": 381.7,
+        "totalBn": 1051
+      },
+      {
+        "date": "2004-06-30",
+        "year": 2004,
+        "housingPct": 54.6,
+        "ownerOccPct": 36.2,
+        "investorPct": 18.4,
+        "businessPct": 36.1,
+        "personalPct": 9.3,
+        "housingBn": 593.9,
+        "businessBn": 392.7,
+        "totalBn": 1087
+      },
+      {
+        "date": "2004-09-30",
+        "year": 2004,
+        "housingPct": 54.9,
+        "ownerOccPct": 36.3,
+        "investorPct": 18.6,
+        "businessPct": 35.9,
+        "personalPct": 9.2,
+        "housingBn": 616.2,
+        "businessBn": 402.5,
+        "totalBn": 1121.9
+      },
+      {
+        "date": "2004-12-31",
+        "year": 2004,
+        "housingPct": 55.1,
+        "ownerOccPct": 36.6,
+        "investorPct": 18.6,
+        "businessPct": 35.6,
+        "personalPct": 9.2,
+        "housingBn": 641,
+        "businessBn": 414.3,
+        "totalBn": 1162.5
+      },
+      {
+        "date": "2005-03-31",
+        "year": 2005,
+        "housingPct": 55.3,
+        "ownerOccPct": 36.7,
+        "investorPct": 18.7,
+        "businessPct": 35.5,
+        "personalPct": 9.2,
+        "housingBn": 660.8,
+        "businessBn": 424.6,
+        "totalBn": 1194.6
+      },
+      {
+        "date": "2005-06-30",
+        "year": 2005,
+        "housingPct": 55.2,
+        "ownerOccPct": 36.7,
+        "investorPct": 18.5,
+        "businessPct": 35.6,
+        "personalPct": 9.2,
+        "housingBn": 680.7,
+        "businessBn": 439.5,
+        "totalBn": 1233.3
+      },
+      {
+        "date": "2005-09-30",
+        "year": 2005,
+        "housingPct": 54.8,
+        "ownerOccPct": 36.5,
+        "investorPct": 18.3,
+        "businessPct": 36,
+        "personalPct": 9.2,
+        "housingBn": 698.4,
+        "businessBn": 457.9,
+        "totalBn": 1273.3
+      },
+      {
+        "date": "2005-12-31",
+        "year": 2005,
+        "housingPct": 54.8,
+        "ownerOccPct": 36.7,
+        "investorPct": 18.2,
+        "businessPct": 36.2,
+        "personalPct": 9,
+        "housingBn": 722.5,
+        "businessBn": 476.4,
+        "totalBn": 1317.8
+      },
+      {
+        "date": "2006-03-31",
+        "year": 2006,
+        "housingPct": 54.7,
+        "ownerOccPct": 36.7,
+        "investorPct": 18,
+        "businessPct": 36.5,
+        "personalPct": 8.9,
+        "housingBn": 745.4,
+        "businessBn": 497.3,
+        "totalBn": 1363.4
+      },
+      {
+        "date": "2006-06-30",
+        "year": 2006,
+        "housingPct": 54.6,
+        "ownerOccPct": 36.6,
+        "investorPct": 18,
+        "businessPct": 36.6,
+        "personalPct": 8.8,
+        "housingBn": 772.5,
+        "businessBn": 517.5,
+        "totalBn": 1414.6
+      },
+      {
+        "date": "2006-09-30",
+        "year": 2006,
+        "housingPct": 54.6,
+        "ownerOccPct": 37.2,
+        "investorPct": 17.4,
+        "businessPct": 36.4,
+        "personalPct": 9,
+        "housingBn": 798.1,
+        "businessBn": 532.7,
+        "totalBn": 1461.9
+      },
+      {
+        "date": "2006-12-31",
+        "year": 2006,
+        "housingPct": 54.3,
+        "ownerOccPct": 37.1,
+        "investorPct": 17.2,
+        "businessPct": 36.8,
+        "personalPct": 8.9,
+        "housingBn": 818.7,
+        "businessBn": 554.2,
+        "totalBn": 1506.7
+      },
+      {
+        "date": "2007-03-31",
+        "year": 2007,
+        "housingPct": 54,
+        "ownerOccPct": 36.9,
+        "investorPct": 17.1,
+        "businessPct": 37.2,
+        "personalPct": 8.9,
+        "housingBn": 842.7,
+        "businessBn": 581.7,
+        "totalBn": 1562
+      },
+      {
+        "date": "2007-06-30",
+        "year": 2007,
+        "housingPct": 53.2,
+        "ownerOccPct": 36.3,
+        "investorPct": 16.9,
+        "businessPct": 37.7,
+        "personalPct": 9.1,
+        "housingBn": 869.3,
+        "businessBn": 615.9,
+        "totalBn": 1633.7
+      },
+      {
+        "date": "2007-09-30",
+        "year": 2007,
+        "housingPct": 52.6,
+        "ownerOccPct": 35.9,
+        "investorPct": 16.7,
+        "businessPct": 38.7,
+        "personalPct": 8.8,
+        "housingBn": 891.8,
+        "businessBn": 656.1,
+        "totalBn": 1696
+      },
+      {
+        "date": "2007-12-31",
+        "year": 2007,
+        "housingPct": 51.9,
+        "ownerOccPct": 35.5,
+        "investorPct": 16.4,
+        "businessPct": 39.4,
+        "personalPct": 8.7,
+        "housingBn": 916.6,
+        "businessBn": 696.2,
+        "totalBn": 1766.9
+      },
+      {
+        "date": "2008-03-31",
+        "year": 2008,
+        "housingPct": 51.6,
+        "ownerOccPct": 35.4,
+        "investorPct": 16.3,
+        "businessPct": 39.9,
+        "personalPct": 8.5,
+        "housingBn": 937.8,
+        "businessBn": 723.8,
+        "totalBn": 1815.7
+      },
+      {
+        "date": "2008-06-30",
+        "year": 2008,
+        "housingPct": 51.8,
+        "ownerOccPct": 35.5,
+        "investorPct": 16.3,
+        "businessPct": 39.9,
+        "personalPct": 8.3,
+        "housingBn": 959.4,
+        "businessBn": 738.2,
+        "totalBn": 1851.6
+      },
+      {
+        "date": "2008-09-30",
+        "year": 2008,
+        "housingPct": 51.9,
+        "ownerOccPct": 35.6,
+        "investorPct": 16.3,
+        "businessPct": 40.2,
+        "personalPct": 7.9,
+        "housingBn": 979.9,
+        "businessBn": 758.8,
+        "totalBn": 1888
+      },
+      {
+        "date": "2008-12-31",
+        "year": 2008,
+        "housingPct": 52.2,
+        "ownerOccPct": 35,
+        "investorPct": 17.2,
+        "businessPct": 40.2,
+        "personalPct": 7.6,
+        "housingBn": 992.9,
+        "businessBn": 764.1,
+        "totalBn": 1900.5
+      },
+      {
+        "date": "2009-03-31",
+        "year": 2009,
+        "housingPct": 53.1,
+        "ownerOccPct": 35.9,
+        "investorPct": 17.3,
+        "businessPct": 39.6,
+        "personalPct": 7.2,
+        "housingBn": 1012.9,
+        "businessBn": 755.8,
+        "totalBn": 1906.4
+      },
+      {
+        "date": "2009-06-30",
+        "year": 2009,
+        "housingPct": 54.1,
+        "ownerOccPct": 36.7,
+        "investorPct": 17.5,
+        "businessPct": 38.8,
+        "personalPct": 7.1,
+        "housingBn": 1034.2,
+        "businessBn": 740.8,
+        "totalBn": 1910.7
+      },
+      {
+        "date": "2009-09-30",
+        "year": 2009,
+        "housingPct": 55.1,
+        "ownerOccPct": 37.4,
+        "investorPct": 17.7,
+        "businessPct": 37.9,
+        "personalPct": 7.1,
+        "housingBn": 1056,
+        "businessBn": 725.7,
+        "totalBn": 1916.6
+      },
+      {
+        "date": "2009-12-31",
+        "year": 2009,
+        "housingPct": 56,
+        "ownerOccPct": 38.1,
+        "investorPct": 17.9,
+        "businessPct": 36.9,
+        "personalPct": 7.2,
+        "housingBn": 1079.6,
+        "businessBn": 710.8,
+        "totalBn": 1928.3
+      },
+      {
+        "date": "2010-03-31",
+        "year": 2010,
+        "housingPct": 56.6,
+        "ownerOccPct": 38.4,
+        "investorPct": 18.2,
+        "businessPct": 36.2,
+        "personalPct": 7.2,
+        "housingBn": 1102.2,
+        "businessBn": 704.2,
+        "totalBn": 1946.1
+      },
+      {
+        "date": "2010-06-30",
+        "year": 2010,
+        "housingPct": 57.2,
+        "ownerOccPct": 38.7,
+        "investorPct": 18.5,
+        "businessPct": 35.6,
+        "personalPct": 7.2,
+        "housingBn": 1122.6,
+        "businessBn": 697.5,
+        "totalBn": 1961
+      },
+      {
+        "date": "2010-09-30",
+        "year": 2010,
+        "housingPct": 57.9,
+        "ownerOccPct": 39.2,
+        "investorPct": 18.7,
+        "businessPct": 35.1,
+        "personalPct": 7,
+        "housingBn": 1140.6,
+        "businessBn": 691.5,
+        "totalBn": 1970.1
+      },
+      {
+        "date": "2010-12-31",
+        "year": 2010,
+        "housingPct": 58.4,
+        "ownerOccPct": 39.6,
+        "investorPct": 18.9,
+        "businessPct": 34.6,
+        "personalPct": 7,
+        "housingBn": 1160.5,
+        "businessBn": 687.4,
+        "totalBn": 1987
+      },
+      {
+        "date": "2011-03-31",
+        "year": 2011,
+        "housingPct": 58.5,
+        "ownerOccPct": 39.5,
+        "investorPct": 19,
+        "businessPct": 34.6,
+        "personalPct": 7,
+        "housingBn": 1176.3,
+        "businessBn": 695.5,
+        "totalBn": 2012.1
+      },
+      {
+        "date": "2011-06-30",
+        "year": 2011,
+        "housingPct": 58.8,
+        "ownerOccPct": 39.9,
+        "investorPct": 18.9,
+        "businessPct": 34.3,
+        "personalPct": 6.9,
+        "housingBn": 1184.4,
+        "businessBn": 691.2,
+        "totalBn": 2015.4
+      },
+      {
+        "date": "2011-09-30",
+        "year": 2011,
+        "housingPct": 58.9,
+        "ownerOccPct": 40.1,
+        "investorPct": 18.8,
+        "businessPct": 34.4,
+        "personalPct": 6.8,
+        "housingBn": 1201.4,
+        "businessBn": 700.6,
+        "totalBn": 2039.5
+      },
+      {
+        "date": "2011-12-31",
+        "year": 2011,
+        "housingPct": 58.9,
+        "ownerOccPct": 40.1,
+        "investorPct": 18.8,
+        "businessPct": 34.6,
+        "personalPct": 6.6,
+        "housingBn": 1211.5,
+        "businessBn": 711.7,
+        "totalBn": 2058.6
+      },
+      {
+        "date": "2012-03-31",
+        "year": 2012,
+        "housingPct": 58.9,
+        "ownerOccPct": 40,
+        "investorPct": 18.9,
+        "businessPct": 34.6,
+        "personalPct": 6.5,
+        "housingBn": 1226.2,
+        "businessBn": 719.4,
+        "totalBn": 2081.2
+      },
+      {
+        "date": "2012-06-30",
+        "year": 2012,
+        "housingPct": 58.9,
+        "ownerOccPct": 40,
+        "investorPct": 18.9,
+        "businessPct": 34.7,
+        "personalPct": 6.4,
+        "housingBn": 1241.2,
+        "businessBn": 730.8,
+        "totalBn": 2106.5
+      },
+      {
+        "date": "2012-09-30",
+        "year": 2012,
+        "housingPct": 59.3,
+        "ownerOccPct": 39.6,
+        "investorPct": 19.7,
+        "businessPct": 34.6,
+        "personalPct": 6.1,
+        "housingBn": 1256.9,
+        "businessBn": 734.4,
+        "totalBn": 2120.4
+      },
+      {
+        "date": "2012-12-31",
+        "year": 2012,
+        "housingPct": 59.6,
+        "ownerOccPct": 39.7,
+        "investorPct": 19.9,
+        "businessPct": 34.3,
+        "personalPct": 6.1,
+        "housingBn": 1269.8,
+        "businessBn": 731.8,
+        "totalBn": 2132.1
+      },
+      {
+        "date": "2013-03-31",
+        "year": 2013,
+        "housingPct": 59.8,
+        "ownerOccPct": 39.7,
+        "investorPct": 20.1,
+        "businessPct": 34.1,
+        "personalPct": 6.1,
+        "housingBn": 1283,
+        "businessBn": 732.1,
+        "totalBn": 2146.6
+      },
+      {
+        "date": "2013-06-30",
+        "year": 2013,
+        "housingPct": 60,
+        "ownerOccPct": 39.5,
+        "investorPct": 20.5,
+        "businessPct": 34,
+        "personalPct": 6.1,
+        "housingBn": 1300.1,
+        "businessBn": 737.5,
+        "totalBn": 2168.6
+      },
+      {
+        "date": "2013-09-30",
+        "year": 2013,
+        "housingPct": 59.8,
+        "ownerOccPct": 38.1,
+        "investorPct": 21.7,
+        "businessPct": 33.7,
+        "personalPct": 6.5,
+        "housingBn": 1309.4,
+        "businessBn": 737,
+        "totalBn": 2189.6
+      },
+      {
+        "date": "2013-12-31",
+        "year": 2013,
+        "housingPct": 59.9,
+        "ownerOccPct": 37.8,
+        "investorPct": 22.2,
+        "businessPct": 33.6,
+        "personalPct": 6.5,
+        "housingBn": 1329.3,
+        "businessBn": 744.5,
+        "totalBn": 2218.8
+      },
+      {
+        "date": "2014-03-31",
+        "year": 2014,
+        "housingPct": 60.1,
+        "ownerOccPct": 37.6,
+        "investorPct": 22.5,
+        "businessPct": 33.5,
+        "personalPct": 6.4,
+        "housingBn": 1347,
+        "businessBn": 751.4,
+        "totalBn": 2242.3
+      },
+      {
+        "date": "2014-06-30",
+        "year": 2014,
+        "housingPct": 60.1,
+        "ownerOccPct": 37.6,
+        "investorPct": 22.5,
+        "businessPct": 33.5,
+        "personalPct": 6.4,
+        "housingBn": 1369.9,
+        "businessBn": 763.2,
+        "totalBn": 2277.7
+      },
+      {
+        "date": "2014-09-30",
+        "year": 2014,
+        "housingPct": 60.4,
+        "ownerOccPct": 37.7,
+        "investorPct": 22.7,
+        "businessPct": 33.3,
+        "personalPct": 6.3,
+        "housingBn": 1392.5,
+        "businessBn": 768.9,
+        "totalBn": 2306.4
+      },
+      {
+        "date": "2014-12-31",
+        "year": 2014,
+        "housingPct": 60.6,
+        "ownerOccPct": 37.4,
+        "investorPct": 23.1,
+        "businessPct": 33.2,
+        "personalPct": 6.2,
+        "housingBn": 1418.5,
+        "businessBn": 778,
+        "totalBn": 2341.9
+      },
+      {
+        "date": "2015-03-31",
+        "year": 2015,
+        "housingPct": 60.7,
+        "ownerOccPct": 37.3,
+        "investorPct": 23.4,
+        "businessPct": 33.2,
+        "personalPct": 6.1,
+        "housingBn": 1443.5,
+        "businessBn": 790,
+        "totalBn": 2378.4
+      },
+      {
+        "date": "2015-06-30",
+        "year": 2015,
+        "housingPct": 61,
+        "ownerOccPct": 37.4,
+        "investorPct": 23.5,
+        "businessPct": 33,
+        "personalPct": 6,
+        "housingBn": 1470.4,
+        "businessBn": 796.9,
+        "totalBn": 2411.9
+      },
+      {
+        "date": "2015-09-30",
+        "year": 2015,
+        "housingPct": 60.9,
+        "ownerOccPct": 38,
+        "investorPct": 22.8,
+        "businessPct": 33.2,
+        "personalPct": 5.9,
+        "housingBn": 1497.7,
+        "businessBn": 817.9,
+        "totalBn": 2460.6
+      },
+      {
+        "date": "2015-12-31",
+        "year": 2015,
+        "housingPct": 60.7,
+        "ownerOccPct": 38.8,
+        "investorPct": 21.8,
+        "businessPct": 33.3,
+        "personalPct": 6.1,
+        "housingBn": 1517,
+        "businessBn": 831.9,
+        "totalBn": 2501.2
+      },
+      {
+        "date": "2016-03-31",
+        "year": 2016,
+        "housingPct": 60.6,
+        "ownerOccPct": 39,
+        "investorPct": 21.6,
+        "businessPct": 33.4,
+        "personalPct": 6,
+        "housingBn": 1538.7,
+        "businessBn": 846.4,
+        "totalBn": 2537.7
+      },
+      {
+        "date": "2016-06-30",
+        "year": 2016,
+        "housingPct": 60.9,
+        "ownerOccPct": 39.4,
+        "investorPct": 21.4,
+        "businessPct": 33.2,
+        "personalPct": 6,
+        "housingBn": 1561.5,
+        "businessBn": 851.4,
+        "totalBn": 2565.7
+      },
+      {
+        "date": "2016-09-30",
+        "year": 2016,
+        "housingPct": 61.1,
+        "ownerOccPct": 39.7,
+        "investorPct": 21.3,
+        "businessPct": 33.1,
+        "personalPct": 5.8,
+        "housingBn": 1587.4,
+        "businessBn": 859.7,
+        "totalBn": 2598.9
+      },
+      {
+        "date": "2016-12-31",
+        "year": 2016,
+        "housingPct": 61.1,
+        "ownerOccPct": 39.6,
+        "investorPct": 21.5,
+        "businessPct": 33.1,
+        "personalPct": 5.7,
+        "housingBn": 1614.9,
+        "businessBn": 875.6,
+        "totalBn": 2642
+      },
+      {
+        "date": "2017-03-31",
+        "year": 2017,
+        "housingPct": 61.6,
+        "ownerOccPct": 39.9,
+        "investorPct": 21.7,
+        "businessPct": 32.7,
+        "personalPct": 5.7,
+        "housingBn": 1645.7,
+        "businessBn": 873.2,
+        "totalBn": 2671.5
+      },
+      {
+        "date": "2017-06-30",
+        "year": 2017,
+        "housingPct": 61.6,
+        "ownerOccPct": 40.2,
+        "investorPct": 21.4,
+        "businessPct": 32.7,
+        "personalPct": 5.6,
+        "housingBn": 1674.1,
+        "businessBn": 889.4,
+        "totalBn": 2715.8
+      },
+      {
+        "date": "2017-09-30",
+        "year": 2017,
+        "housingPct": 61.9,
+        "ownerOccPct": 40.7,
+        "investorPct": 21.2,
+        "businessPct": 32.6,
+        "personalPct": 5.5,
+        "housingBn": 1701.8,
+        "businessBn": 896.4,
+        "totalBn": 2748.9
+      },
+      {
+        "date": "2017-12-31",
+        "year": 2017,
+        "housingPct": 62,
+        "ownerOccPct": 40.8,
+        "investorPct": 21.2,
+        "businessPct": 32.6,
+        "personalPct": 5.4,
+        "housingBn": 1724.6,
+        "businessBn": 904.9,
+        "totalBn": 2780
+      },
+      {
+        "date": "2018-03-31",
+        "year": 2018,
+        "housingPct": 62.2,
+        "ownerOccPct": 41,
+        "investorPct": 21.1,
+        "businessPct": 32.4,
+        "personalPct": 5.4,
+        "housingBn": 1745.5,
+        "businessBn": 910.2,
+        "totalBn": 2807.7
+      },
+      {
+        "date": "2018-06-30",
+        "year": 2018,
+        "housingPct": 62.2,
+        "ownerOccPct": 41.4,
+        "investorPct": 20.9,
+        "businessPct": 32.4,
+        "personalPct": 5.3,
+        "housingBn": 1767.4,
+        "businessBn": 920.7,
+        "totalBn": 2839.3
+      },
+      {
+        "date": "2018-09-30",
+        "year": 2018,
+        "housingPct": 62.3,
+        "ownerOccPct": 41.8,
+        "investorPct": 20.5,
+        "businessPct": 32.6,
+        "personalPct": 5.2,
+        "housingBn": 1795.4,
+        "businessBn": 940.5,
+        "totalBn": 2884.1
+      },
+      {
+        "date": "2018-12-31",
+        "year": 2018,
+        "housingPct": 62.1,
+        "ownerOccPct": 41.7,
+        "investorPct": 20.4,
+        "businessPct": 32.8,
+        "personalPct": 5.1,
+        "housingBn": 1808.4,
+        "businessBn": 955.6,
+        "totalBn": 2911.4
+      },
+      {
+        "date": "2019-03-31",
+        "year": 2019,
+        "housingPct": 62.1,
+        "ownerOccPct": 41.7,
+        "investorPct": 20.4,
+        "businessPct": 32.8,
+        "personalPct": 5,
+        "housingBn": 1818.1,
+        "businessBn": 958.9,
+        "totalBn": 2925.6
+      },
+      {
+        "date": "2019-06-30",
+        "year": 2019,
+        "housingPct": 62.4,
+        "ownerOccPct": 42.1,
+        "investorPct": 20.3,
+        "businessPct": 32.7,
+        "personalPct": 5,
+        "housingBn": 1832.4,
+        "businessBn": 960,
+        "totalBn": 2938.6
+      },
+      {
+        "date": "2019-09-30",
+        "year": 2019,
+        "housingPct": 62.3,
+        "ownerOccPct": 39.4,
+        "investorPct": 22.9,
+        "businessPct": 31.9,
+        "personalPct": 5.8,
+        "housingBn": 1800.5,
+        "businessBn": 921.4,
+        "totalBn": 2889
+      },
+      {
+        "date": "2019-12-31",
+        "year": 2019,
+        "housingPct": 62.5,
+        "ownerOccPct": 39.6,
+        "investorPct": 22.8,
+        "businessPct": 31.9,
+        "personalPct": 5.7,
+        "housingBn": 1814.8,
+        "businessBn": 925.6,
+        "totalBn": 2905.4
+      },
+      {
+        "date": "2020-03-31",
+        "year": 2020,
+        "housingPct": 62,
+        "ownerOccPct": 39.4,
+        "investorPct": 22.7,
+        "businessPct": 32.5,
+        "personalPct": 5.5,
+        "housingBn": 1829.1,
+        "businessBn": 956.7,
+        "totalBn": 2947.8
+      },
+      {
+        "date": "2020-06-30",
+        "year": 2020,
+        "housingPct": 62.8,
+        "ownerOccPct": 40.1,
+        "investorPct": 22.6,
+        "businessPct": 32.1,
+        "personalPct": 5.2,
+        "housingBn": 1842.9,
+        "businessBn": 941.5,
+        "totalBn": 2936.5
+      },
+      {
+        "date": "2020-09-30",
+        "year": 2020,
+        "housingPct": 63.3,
+        "ownerOccPct": 40.9,
+        "investorPct": 22.4,
+        "businessPct": 31.7,
+        "personalPct": 5,
+        "housingBn": 1861.5,
+        "businessBn": 932.9,
+        "totalBn": 2940.8
+      },
+      {
+        "date": "2020-12-31",
+        "year": 2020,
+        "housingPct": 63.6,
+        "ownerOccPct": 41.2,
+        "investorPct": 22.4,
+        "businessPct": 31.5,
+        "personalPct": 4.9,
+        "housingBn": 1881.1,
+        "businessBn": 930.3,
+        "totalBn": 2956.8
+      },
+      {
+        "date": "2021-03-31",
+        "year": 2021,
+        "housingPct": 63.8,
+        "ownerOccPct": 42.1,
+        "investorPct": 21.7,
+        "businessPct": 31.4,
+        "personalPct": 4.8,
+        "housingBn": 1906.1,
+        "businessBn": 937.1,
+        "totalBn": 2988.6
+      },
+      {
+        "date": "2021-06-30",
+        "year": 2021,
+        "housingPct": 64,
+        "ownerOccPct": 42.5,
+        "investorPct": 21.5,
+        "businessPct": 31.3,
+        "personalPct": 4.7,
+        "housingBn": 1943.3,
+        "businessBn": 951.8,
+        "totalBn": 3038.6
+      },
+      {
+        "date": "2021-09-30",
+        "year": 2021,
+        "housingPct": 64.1,
+        "ownerOccPct": 42.9,
+        "investorPct": 21.2,
+        "businessPct": 31.4,
+        "personalPct": 4.5,
+        "housingBn": 1988.4,
+        "businessBn": 973.3,
+        "totalBn": 3101.1
+      },
+      {
+        "date": "2021-10-31",
+        "year": 2021,
+        "housingPct": 64.2,
+        "ownerOccPct": 43,
+        "investorPct": 21.2,
+        "businessPct": 31.3,
+        "personalPct": 4.5,
+        "housingBn": 1999.5,
+        "businessBn": 976.1,
+        "totalBn": 3115.6
+      },
+      {
+        "date": "2021-12-31",
+        "year": 2021,
+        "housingPct": 64,
+        "ownerOccPct": 42.8,
+        "investorPct": 21.2,
+        "businessPct": 31.6,
+        "personalPct": 4.5,
+        "housingBn": 2026.6,
+        "businessBn": 1000.8,
+        "totalBn": 3168.6
+      },
+      {
+        "date": "2022-03-31",
+        "year": 2022,
+        "housingPct": 63.9,
+        "ownerOccPct": 42.7,
+        "investorPct": 21.2,
+        "businessPct": 31.7,
+        "personalPct": 4.4,
+        "housingBn": 2063.8,
+        "businessBn": 1023.8,
+        "totalBn": 3228.1
+      },
+      {
+        "date": "2022-06-30",
+        "year": 2022,
+        "housingPct": 63.6,
+        "ownerOccPct": 42.6,
+        "investorPct": 21,
+        "businessPct": 32.2,
+        "personalPct": 4.2,
+        "housingBn": 2103.4,
+        "businessBn": 1064,
+        "totalBn": 3307.4
+      },
+      {
+        "date": "2022-09-30",
+        "year": 2022,
+        "housingPct": 63.1,
+        "ownerOccPct": 42.5,
+        "investorPct": 20.7,
+        "businessPct": 32.7,
+        "personalPct": 4.2,
+        "housingBn": 2134.2,
+        "businessBn": 1104,
+        "totalBn": 3380.5
+      },
+      {
+        "date": "2022-12-31",
+        "year": 2022,
+        "housingPct": 63.1,
+        "ownerOccPct": 42.5,
+        "investorPct": 20.6,
+        "businessPct": 32.8,
+        "personalPct": 4.2,
+        "housingBn": 2156,
+        "businessBn": 1119.8,
+        "totalBn": 3418.7
+      },
+      {
+        "date": "2023-03-31",
+        "year": 2023,
+        "housingPct": 63.1,
+        "ownerOccPct": 42.5,
+        "investorPct": 20.6,
+        "businessPct": 32.8,
+        "personalPct": 4.1,
+        "housingBn": 2176.3,
+        "businessBn": 1133,
+        "totalBn": 3450.4
+      },
+      {
+        "date": "2023-06-30",
+        "year": 2023,
+        "housingPct": 62.9,
+        "ownerOccPct": 42.5,
+        "investorPct": 20.5,
+        "businessPct": 33,
+        "personalPct": 4.1,
+        "housingBn": 2199.6,
+        "businessBn": 1152.1,
+        "totalBn": 3494.9
+      },
+      {
+        "date": "2023-09-30",
+        "year": 2023,
+        "housingPct": 62.7,
+        "ownerOccPct": 42.5,
+        "investorPct": 20.3,
+        "businessPct": 33.1,
+        "personalPct": 4.1,
+        "housingBn": 2221.3,
+        "businessBn": 1172.9,
+        "totalBn": 3540.4
+      },
+      {
+        "date": "2023-12-31",
+        "year": 2023,
+        "housingPct": 62.8,
+        "ownerOccPct": 42.6,
+        "investorPct": 20.3,
+        "businessPct": 33.1,
+        "personalPct": 4,
+        "housingBn": 2246.5,
+        "businessBn": 1184.9,
+        "totalBn": 3574.8
+      },
+      {
+        "date": "2024-03-31",
+        "year": 2024,
+        "housingPct": 62.3,
+        "ownerOccPct": 42.2,
+        "investorPct": 20,
+        "businessPct": 33.6,
+        "personalPct": 4.1,
+        "housingBn": 2272.3,
+        "businessBn": 1227.5,
+        "totalBn": 3648.3
+      },
+      {
+        "date": "2024-06-30",
+        "year": 2024,
+        "housingPct": 62.3,
+        "ownerOccPct": 42.3,
+        "investorPct": 20,
+        "businessPct": 33.7,
+        "personalPct": 4.1,
+        "housingBn": 2304.4,
+        "businessBn": 1245.5,
+        "totalBn": 3700.2
+      },
+      {
+        "date": "2024-09-30",
+        "year": 2024,
+        "housingPct": 62.1,
+        "ownerOccPct": 42.2,
+        "investorPct": 19.9,
+        "businessPct": 33.8,
+        "personalPct": 4,
+        "housingBn": 2338.3,
+        "businessBn": 1271.9,
+        "totalBn": 3764.5
+      },
+      {
+        "date": "2024-12-31",
+        "year": 2024,
+        "housingPct": 61.9,
+        "ownerOccPct": 42,
+        "investorPct": 19.9,
+        "businessPct": 34.1,
+        "personalPct": 4,
+        "housingBn": 2371.1,
+        "businessBn": 1306.7,
+        "totalBn": 3830.6
+      },
+      {
+        "date": "2025-03-31",
+        "year": 2025,
+        "housingPct": 61.9,
+        "ownerOccPct": 42,
+        "investorPct": 19.9,
+        "businessPct": 34.2,
+        "personalPct": 4,
+        "housingBn": 2401.3,
+        "businessBn": 1329,
+        "totalBn": 3881.7
+      },
+      {
+        "date": "2025-06-30",
+        "year": 2025,
+        "housingPct": 61.7,
+        "ownerOccPct": 41.9,
+        "investorPct": 19.9,
+        "businessPct": 34.3,
+        "personalPct": 4,
+        "housingBn": 2435.6,
+        "businessBn": 1355.3,
+        "totalBn": 3945.7
+      },
+      {
+        "date": "2025-09-30",
+        "year": 2025,
+        "housingPct": 61.6,
+        "ownerOccPct": 41.7,
+        "investorPct": 19.9,
+        "businessPct": 34.4,
+        "personalPct": 3.9,
+        "housingBn": 2479,
+        "businessBn": 1385.2,
+        "totalBn": 4025.7
+      },
+      {
+        "date": "2025-12-31",
+        "year": 2025,
+        "housingPct": 61.5,
+        "ownerOccPct": 41.5,
+        "investorPct": 19.9,
+        "businessPct": 34.7,
+        "personalPct": 3.9,
+        "housingBn": 2526.2,
+        "businessBn": 1425.6,
+        "totalBn": 4110.4
+      },
+      {
+        "date": "2026-03-31",
+        "year": 2026,
+        "housingPct": 61.5,
+        "ownerOccPct": 41.4,
+        "investorPct": 20.1,
+        "businessPct": 34.7,
+        "personalPct": 3.9,
+        "housingBn": 2572.8,
+        "businessBn": 1450.9,
+        "totalBn": 4182.7
+      },
+      {
+        "date": "2026-06-30",
+        "year": 2026,
+        "housingPct": 61.2,
+        "ownerOccPct": 41,
+        "investorPct": 20.2,
+        "businessPct": 34.9,
+        "personalPct": 3.9,
+        "housingBn": 2619.6,
+        "businessBn": 1494.3,
+        "totalBn": 4277.8
+      },
+      {
+        "date": "2026-09-30",
+        "year": 2026,
+        "housingPct": 60.6,
+        "ownerOccPct": 40.7,
+        "investorPct": 19.9,
+        "businessPct": 35.4,
+        "personalPct": 3.9,
+        "housingBn": 2640.2,
+        "businessBn": 1541.2,
+        "totalBn": 4353.4
+      },
+      {
+        "date": "2026-10-31",
+        "year": 2026,
+        "housingPct": 60.7,
+        "ownerOccPct": 40.7,
+        "investorPct": 20,
+        "businessPct": 35.4,
+        "personalPct": 3.9,
+        "housingBn": 2659.9,
+        "businessBn": 1553.2,
+        "totalBn": 4383.4
+      }
+    ]
+  },
+  "apraBankBuckets": {
+    "totalDomesticNonFinBn": 3980.7,
+    "buckets": [
+      {
+        "id": "owner-occ",
+        "label": "Owner-occupier mortgages",
+        "amountBn": 1691.8,
+        "sharePct": 42.5,
+        "group": "housing"
+      },
+      {
+        "id": "investor",
+        "label": "Investor residential mortgages",
+        "amountBn": 818.2,
+        "sharePct": 20.6,
+        "group": "housing"
+      },
+      {
+        "id": "resi-dev",
+        "label": "Residential dev & land subdivisions",
+        "amountBn": 101.2,
+        "sharePct": 2.5,
+        "group": "housing-dev"
+      },
+      {
+        "id": "non-resi-cre",
+        "label": "Non-residential CRE (retail/office/ind.)",
+        "amountBn": 400.4,
+        "sharePct": 10.1,
+        "group": "cre"
+      },
+      {
+        "id": "non-prop-biz",
+        "label": "Non-property business lending",
+        "amountBn": 799.7,
+        "sharePct": 20.1,
+        "group": "business"
+      },
+      {
+        "id": "personal",
+        "label": "Personal credit (cards & loans)",
+        "amountBn": 169.4,
+        "sharePct": 4.3,
+        "group": "other"
+      }
+    ],
+    "strictlyHousingPct": 65.6,
+    "allPropertyPct": 75.7
+  },
+  "bisPrivateCredit": {
+    "latestPeriod": "2026-Q2",
+    "rows": [
+      {
+        "code": "XM",
+        "country": "Euro area",
+        "period": "2026-Q2",
+        "householdGdp": 50,
+        "corporateGdp": 103.7,
+        "totalPrivateGdp": 153.6,
+        "householdSharePct": 32.5
+      },
+      {
+        "code": "JP",
+        "country": "Japan",
+        "period": "2026-Q2",
+        "householdGdp": 60.9,
+        "corporateGdp": 112.6,
+        "totalPrivateGdp": 173.5,
+        "householdSharePct": 35.1
+      },
+      {
+        "code": "DE",
+        "country": "Germany",
+        "period": "2026-Q2",
+        "householdGdp": 47.7,
+        "corporateGdp": 87.3,
+        "totalPrivateGdp": 135.1,
+        "householdSharePct": 35.3
+      },
+      {
+        "code": "CA",
+        "country": "Canada",
+        "period": "2026-Q2",
+        "householdGdp": 99.6,
+        "corporateGdp": 118.6,
+        "totalPrivateGdp": 218.2,
+        "householdSharePct": 45.6
+      },
+      {
+        "code": "US",
+        "country": "United States",
+        "period": "2026-Q2",
+        "householdGdp": 67,
+        "corporateGdp": 75.5,
+        "totalPrivateGdp": 142.5,
+        "householdSharePct": 47
+      },
+      {
+        "code": "CH",
+        "country": "Switzerland",
+        "period": "2026-Q2",
+        "householdGdp": 125.8,
+        "corporateGdp": 127.3,
+        "totalPrivateGdp": 253.1,
+        "householdSharePct": 49.7
+      },
+      {
+        "code": "GB",
+        "country": "United Kingdom",
+        "period": "2026-Q2",
+        "householdGdp": 72.2,
+        "corporateGdp": 57.8,
+        "totalPrivateGdp": 130,
+        "householdSharePct": 55.5
+      },
+      {
+        "code": "NZ",
+        "country": "New Zealand",
+        "period": "2026-Q2",
+        "householdGdp": 90.8,
+        "corporateGdp": 68.9,
+        "totalPrivateGdp": 159.7,
+        "householdSharePct": 56.9
+      },
+      {
+        "code": "AU",
+        "country": "Australia",
+        "period": "2026-Q2",
+        "householdGdp": 115.2,
+        "corporateGdp": 62.6,
+        "totalPrivateGdp": 177.8,
+        "householdSharePct": 64.8
+      }
+    ]
+  },
+  "policyRates": {
+    "latestPeriod": "2026-12",
+    "note": "BIS Central Bank Policy Rates (WS_CBPOL, monthly 1990–Nov 2026) extended with verified Dec 2026 decisions (RBA hold at 4.85%; US Fed hike to 4.00–4.25% on 9 Dec 2026).",
+    "latest": {
+      "AU": 4.85,
+      "US": 4.125,
+      "GB": 4,
+      "CA": 2.5,
+      "NZ": 2.75,
+      "XM": 2.5,
+      "JP": 1.25
+    },
+    "series": [
+      {
+        "period": "1990-01",
+        "date": "1990-01-01",
+        "CA": 12.29,
+        "GB": 14.875,
+        "JP": 4.25,
+        "NZ": 13.88,
+        "US": 8.25,
+        "AU": 17.25
+      },
+      {
+        "period": "1990-03",
+        "date": "1990-03-01",
+        "CA": 13.51,
+        "GB": 14.875,
+        "JP": 5.25,
+        "NZ": 12.98,
+        "US": 8.25,
+        "AU": 16.75
+      },
+      {
+        "period": "1990-06",
+        "date": "1990-06-01",
+        "CA": 13.83,
+        "GB": 14.875,
+        "JP": 5.25,
+        "NZ": 13.35,
+        "US": 8.25,
+        "AU": 15.25
+      },
+      {
+        "period": "1990-09",
+        "date": "1990-09-01",
+        "CA": 12.65,
+        "GB": 14.875,
+        "JP": 6,
+        "NZ": 13.88,
+        "US": 8,
+        "AU": 14
+      },
+      {
+        "period": "1990-12",
+        "date": "1990-12-01",
+        "CA": 11.72,
+        "GB": 13.875,
+        "JP": 6,
+        "NZ": 11.25,
+        "US": 7,
+        "AU": 12
+      },
+      {
+        "period": "1991-03",
+        "date": "1991-03-01",
+        "CA": 9.92,
+        "GB": 12.375,
+        "JP": 6,
+        "NZ": 12,
+        "US": 6,
+        "AU": 12
+      },
+      {
+        "period": "1991-06",
+        "date": "1991-06-01",
+        "CA": 8.9,
+        "GB": 11.375,
+        "JP": 6,
+        "NZ": 10.05,
+        "US": 5.75,
+        "AU": 10.5
+      },
+      {
+        "period": "1991-09",
+        "date": "1991-09-01",
+        "CA": 8.59,
+        "GB": 10.375,
+        "JP": 5.5,
+        "NZ": 7.6,
+        "US": 5.25,
+        "AU": 9.5
+      },
+      {
+        "period": "1991-12",
+        "date": "1991-12-01",
+        "CA": 7.67,
+        "GB": 10.375,
+        "JP": 4.5,
+        "NZ": 7.2,
+        "US": 4,
+        "AU": 8.5
+      },
+      {
+        "period": "1992-03",
+        "date": "1992-03-01",
+        "CA": 7.49,
+        "GB": 10.375,
+        "JP": 4.5,
+        "NZ": 6.8,
+        "US": 4,
+        "AU": 7.5
+      },
+      {
+        "period": "1992-06",
+        "date": "1992-06-01",
+        "CA": 5.85,
+        "GB": 9.875,
+        "JP": 3.75,
+        "NZ": 6.5,
+        "US": 3.75,
+        "AU": 6.5
+      },
+      {
+        "period": "1992-09",
+        "date": "1992-09-01",
+        "CA": 5.69,
+        "GB": 8.875,
+        "JP": 3.25,
+        "NZ": 6.45,
+        "US": 3,
+        "AU": 5.75
+      },
+      {
+        "period": "1992-12",
+        "date": "1992-12-01",
+        "CA": 7.36,
+        "GB": 6.875,
+        "JP": 3.25,
+        "NZ": 8.45,
+        "US": 3,
+        "AU": 5.75
+      },
+      {
+        "period": "1993-03",
+        "date": "1993-03-01",
+        "CA": 5.36,
+        "GB": 5.875,
+        "JP": 2.5,
+        "NZ": 6.8,
+        "US": 3,
+        "AU": 5.25
+      },
+      {
+        "period": "1993-06",
+        "date": "1993-06-01",
+        "CA": 4.79,
+        "GB": 5.875,
+        "JP": 2.5,
+        "NZ": 5.75,
+        "US": 3,
+        "AU": 5.25
+      },
+      {
+        "period": "1993-09",
+        "date": "1993-09-01",
+        "CA": 4.9,
+        "GB": 5.875,
+        "JP": 1.75,
+        "NZ": 5.2,
+        "US": 3,
+        "AU": 4.75
+      },
+      {
+        "period": "1993-12",
+        "date": "1993-12-01",
+        "CA": 4.11,
+        "GB": 5.375,
+        "JP": 1.75,
+        "NZ": 4.8,
+        "US": 3,
+        "AU": 4.75
+      },
+      {
+        "period": "1994-03",
+        "date": "1994-03-01",
+        "CA": 5.64,
+        "GB": 5.125,
+        "JP": 1.75,
+        "NZ": 9.5,
+        "US": 3.5,
+        "AU": 4.75
+      },
+      {
+        "period": "1994-06",
+        "date": "1994-06-01",
+        "CA": 5.69,
+        "GB": 5.125,
+        "JP": 1.75,
+        "NZ": 6.3,
+        "US": 4.25,
+        "AU": 4.75
+      },
+      {
+        "period": "1994-09",
+        "date": "1994-09-01",
+        "CA": 5,
+        "GB": 5.625,
+        "JP": 1.75,
+        "NZ": 6.5,
+        "US": 4.75,
+        "AU": 5.5
+      },
+      {
+        "period": "1994-12",
+        "date": "1994-12-01",
+        "CA": 5.69,
+        "GB": 6.125,
+        "JP": 1.75,
+        "NZ": 8.3,
+        "US": 5.5,
+        "AU": 7.5
+      },
+      {
+        "period": "1995-03",
+        "date": "1995-03-01",
+        "CA": 8.06,
+        "GB": 6.625,
+        "JP": 1.75,
+        "NZ": 9,
+        "US": 6,
+        "AU": 7.5
+      },
+      {
+        "period": "1995-06",
+        "date": "1995-06-01",
+        "CA": 7.19,
+        "GB": 6.625,
+        "JP": 1,
+        "NZ": 9,
+        "US": 6,
+        "AU": 7.5
+      },
+      {
+        "period": "1995-09",
+        "date": "1995-09-01",
+        "CA": 6.19,
+        "GB": 6.625,
+        "JP": 0.5,
+        "NZ": 9.45,
+        "US": 5.75,
+        "AU": 7.5
+      },
+      {
+        "period": "1995-12",
+        "date": "1995-12-01",
+        "CA": 5.78,
+        "GB": 6.375,
+        "JP": 0.5,
+        "NZ": 9,
+        "US": 5.5,
+        "AU": 7.5
+      },
+      {
+        "period": "1996-03",
+        "date": "1996-03-01",
+        "CA": 5,
+        "GB": 5.938,
+        "JP": 0.5,
+        "NZ": 9.15,
+        "US": 5.25,
+        "AU": 7.5
+      },
+      {
+        "period": "1996-06",
+        "date": "1996-06-01",
+        "CA": 4.75,
+        "GB": 5.688,
+        "JP": 0.5,
+        "NZ": 9.8,
+        "US": 5.25,
+        "AU": 7.5
+      },
+      {
+        "period": "1996-09",
+        "date": "1996-09-01",
+        "CA": 4,
+        "GB": 5.688,
+        "JP": 0.5,
+        "NZ": 10.05,
+        "US": 5.25,
+        "AU": 7
+      },
+      {
+        "period": "1996-12",
+        "date": "1996-12-01",
+        "CA": 3,
+        "GB": 5.938,
+        "JP": 0.5,
+        "NZ": 7.9,
+        "US": 5.25,
+        "AU": 6
+      },
+      {
+        "period": "1997-03",
+        "date": "1997-03-01",
+        "CA": 3,
+        "GB": 5.938,
+        "JP": 0.5,
+        "NZ": 7.5,
+        "US": 5.5,
+        "AU": 6
+      },
+      {
+        "period": "1997-06",
+        "date": "1997-06-01",
+        "CA": 3.25,
+        "GB": 6.5,
+        "JP": 0.5,
+        "NZ": 6.55,
+        "US": 5.5,
+        "AU": 5.5
+      },
+      {
+        "period": "1997-09",
+        "date": "1997-09-01",
+        "CA": 3.25,
+        "GB": 7,
+        "JP": 0.5,
+        "NZ": 7.5,
+        "US": 5.5,
+        "AU": 5
+      },
+      {
+        "period": "1997-12",
+        "date": "1997-12-01",
+        "CA": 4.25,
+        "GB": 7.25,
+        "JP": 0.5,
+        "NZ": 8.35,
+        "US": 5.5,
+        "AU": 5
+      },
+      {
+        "period": "1998-03",
+        "date": "1998-03-01",
+        "CA": 4.75,
+        "GB": 7.25,
+        "JP": 0.5,
+        "NZ": 10.1,
+        "US": 5.5,
+        "AU": 5
+      },
+      {
+        "period": "1998-06",
+        "date": "1998-06-01",
+        "CA": 4.75,
+        "GB": 7.5,
+        "JP": 0.5,
+        "NZ": 8.45,
+        "US": 5.5,
+        "AU": 5
+      },
+      {
+        "period": "1998-09",
+        "date": "1998-09-01",
+        "CA": 5.5,
+        "GB": 7.5,
+        "JP": 0.25,
+        "NZ": 4.5,
+        "US": 5.25,
+        "AU": 5
+      },
+      {
+        "period": "1998-12",
+        "date": "1998-12-01",
+        "CA": 5,
+        "GB": 6.25,
+        "JP": 0.25,
+        "NZ": 3.85,
+        "US": 4.75,
+        "AU": 4.75
+      },
+      {
+        "period": "1999-03",
+        "date": "1999-03-01",
+        "CA": 4.75,
+        "GB": 5.5,
+        "NZ": 4.5,
+        "US": 4.75,
+        "XM": 3,
+        "AU": 4.75
+      },
+      {
+        "period": "1999-06",
+        "date": "1999-06-01",
+        "CA": 4.5,
+        "GB": 5,
+        "NZ": 4.5,
+        "US": 5,
+        "XM": 2.5,
+        "AU": 4.75
+      },
+      {
+        "period": "1999-09",
+        "date": "1999-09-01",
+        "CA": 4.5,
+        "GB": 5.25,
+        "NZ": 4.5,
+        "US": 5.25,
+        "XM": 2.5,
+        "AU": 4.75
+      },
+      {
+        "period": "1999-12",
+        "date": "1999-12-01",
+        "CA": 4.75,
+        "GB": 5.5,
+        "NZ": 5,
+        "US": 5.5,
+        "XM": 3,
+        "AU": 5
+      },
+      {
+        "period": "2000-03",
+        "date": "2000-03-01",
+        "CA": 5.25,
+        "GB": 6,
+        "NZ": 5.75,
+        "US": 6,
+        "XM": 3.5,
+        "AU": 5.5
+      },
+      {
+        "period": "2000-06",
+        "date": "2000-06-01",
+        "CA": 5.75,
+        "GB": 6,
+        "NZ": 6.5,
+        "US": 6.5,
+        "XM": 4.25,
+        "AU": 6
+      },
+      {
+        "period": "2000-09",
+        "date": "2000-09-01",
+        "CA": 5.75,
+        "GB": 6,
+        "JP": 0.25,
+        "NZ": 6.5,
+        "US": 6.5,
+        "XM": 4.5,
+        "AU": 6.25
+      },
+      {
+        "period": "2000-12",
+        "date": "2000-12-01",
+        "CA": 5.75,
+        "GB": 6,
+        "JP": 0.25,
+        "NZ": 6.5,
+        "US": 6.5,
+        "XM": 4.75,
+        "AU": 6.25
+      },
+      {
+        "period": "2001-03",
+        "date": "2001-03-01",
+        "CA": 5,
+        "GB": 5.75,
+        "JP": 0.15,
+        "NZ": 6.25,
+        "US": 5,
+        "XM": 4.75,
+        "AU": 5.5
+      },
+      {
+        "period": "2001-06",
+        "date": "2001-06-01",
+        "CA": 4.5,
+        "GB": 5.25,
+        "NZ": 5.75,
+        "US": 3.75,
+        "XM": 4.5,
+        "AU": 5
+      },
+      {
+        "period": "2001-09",
+        "date": "2001-09-01",
+        "CA": 3.5,
+        "GB": 4.75,
+        "NZ": 5.25,
+        "US": 3,
+        "XM": 3.75,
+        "AU": 4.75
+      },
+      {
+        "period": "2001-12",
+        "date": "2001-12-01",
+        "CA": 2.25,
+        "GB": 4,
+        "NZ": 4.75,
+        "US": 1.75,
+        "XM": 3.25,
+        "AU": 4.25
+      },
+      {
+        "period": "2002-03",
+        "date": "2002-03-01",
+        "CA": 2,
+        "GB": 4,
+        "NZ": 5,
+        "US": 1.75,
+        "XM": 3.25,
+        "AU": 4.25
+      },
+      {
+        "period": "2002-06",
+        "date": "2002-06-01",
+        "CA": 2.5,
+        "GB": 4,
+        "NZ": 5.5,
+        "US": 1.75,
+        "XM": 3.25,
+        "AU": 4.75
+      },
+      {
+        "period": "2002-09",
+        "date": "2002-09-01",
+        "CA": 2.75,
+        "GB": 4,
+        "NZ": 5.75,
+        "US": 1.75,
+        "XM": 3.25,
+        "AU": 4.75
+      },
+      {
+        "period": "2002-12",
+        "date": "2002-12-01",
+        "CA": 2.75,
+        "GB": 4,
+        "NZ": 5.75,
+        "US": 1.25,
+        "XM": 2.75,
+        "AU": 4.75
+      },
+      {
+        "period": "2003-03",
+        "date": "2003-03-01",
+        "CA": 3,
+        "GB": 3.75,
+        "NZ": 5.75,
+        "US": 1.25,
+        "XM": 2.5,
+        "AU": 4.75
+      },
+      {
+        "period": "2003-06",
+        "date": "2003-06-01",
+        "CA": 3.25,
+        "GB": 3.75,
+        "NZ": 5.25,
+        "US": 1,
+        "XM": 2,
+        "AU": 4.75
+      },
+      {
+        "period": "2003-09",
+        "date": "2003-09-01",
+        "CA": 2.75,
+        "GB": 3.5,
+        "NZ": 5,
+        "US": 1,
+        "XM": 2,
+        "AU": 4.75
+      },
+      {
+        "period": "2003-12",
+        "date": "2003-12-01",
+        "CA": 2.75,
+        "GB": 3.75,
+        "NZ": 5,
+        "US": 1,
+        "XM": 2,
+        "AU": 5.25
+      },
+      {
+        "period": "2004-03",
+        "date": "2004-03-01",
+        "CA": 2.25,
+        "GB": 4,
+        "NZ": 5.25,
+        "US": 1,
+        "XM": 2,
+        "AU": 5.25
+      },
+      {
+        "period": "2004-06",
+        "date": "2004-06-01",
+        "CA": 2,
+        "GB": 4.5,
+        "NZ": 5.75,
+        "US": 1.25,
+        "XM": 2,
+        "AU": 5.25
+      },
+      {
+        "period": "2004-09",
+        "date": "2004-09-01",
+        "CA": 2.25,
+        "GB": 4.75,
+        "NZ": 6.25,
+        "US": 1.75,
+        "XM": 2,
+        "AU": 5.25
+      },
+      {
+        "period": "2004-12",
+        "date": "2004-12-01",
+        "CA": 2.5,
+        "GB": 4.75,
+        "NZ": 6.5,
+        "US": 2.25,
+        "XM": 2,
+        "AU": 5.25
+      },
+      {
+        "period": "2005-03",
+        "date": "2005-03-01",
+        "CA": 2.5,
+        "GB": 4.75,
+        "NZ": 6.75,
+        "US": 2.75,
+        "XM": 2,
+        "AU": 5.5
+      },
+      {
+        "period": "2005-06",
+        "date": "2005-06-01",
+        "CA": 2.5,
+        "GB": 4.75,
+        "NZ": 6.75,
+        "US": 3.25,
+        "XM": 2,
+        "AU": 5.5
+      },
+      {
+        "period": "2005-09",
+        "date": "2005-09-01",
+        "CA": 2.75,
+        "GB": 4.5,
+        "NZ": 6.75,
+        "US": 3.75,
+        "XM": 2,
+        "AU": 5.5
+      },
+      {
+        "period": "2005-12",
+        "date": "2005-12-01",
+        "CA": 3.25,
+        "GB": 4.5,
+        "NZ": 7.25,
+        "US": 4.25,
+        "XM": 2.25,
+        "AU": 5.5
+      },
+      {
+        "period": "2006-03",
+        "date": "2006-03-01",
+        "CA": 3.75,
+        "GB": 4.5,
+        "JP": 0,
+        "NZ": 7.25,
+        "US": 4.75,
+        "XM": 2.5,
+        "AU": 5.5
+      },
+      {
+        "period": "2006-06",
+        "date": "2006-06-01",
+        "CA": 4.25,
+        "GB": 4.5,
+        "JP": 0,
+        "NZ": 7.25,
+        "US": 5.25,
+        "XM": 2.75,
+        "AU": 5.75
+      },
+      {
+        "period": "2006-09",
+        "date": "2006-09-01",
+        "CA": 4.25,
+        "GB": 4.75,
+        "JP": 0.25,
+        "NZ": 7.25,
+        "US": 5.25,
+        "XM": 3,
+        "AU": 6
+      },
+      {
+        "period": "2006-12",
+        "date": "2006-12-01",
+        "CA": 4.25,
+        "GB": 5,
+        "JP": 0.25,
+        "NZ": 7.25,
+        "US": 5.25,
+        "XM": 3.5,
+        "AU": 6.25
+      },
+      {
+        "period": "2007-03",
+        "date": "2007-03-01",
+        "CA": 4.25,
+        "GB": 5.25,
+        "JP": 0.5,
+        "NZ": 7.5,
+        "US": 5.25,
+        "XM": 3.75,
+        "AU": 6.25
+      },
+      {
+        "period": "2007-06",
+        "date": "2007-06-01",
+        "CA": 4.25,
+        "GB": 5.5,
+        "JP": 0.5,
+        "NZ": 8,
+        "US": 5.25,
+        "XM": 4,
+        "AU": 6.25
+      },
+      {
+        "period": "2007-09",
+        "date": "2007-09-01",
+        "CA": 4.5,
+        "GB": 5.75,
+        "JP": 0.5,
+        "NZ": 8.25,
+        "US": 4.75,
+        "XM": 4,
+        "AU": 6.5
+      },
+      {
+        "period": "2007-12",
+        "date": "2007-12-01",
+        "CA": 4.25,
+        "GB": 5.5,
+        "JP": 0.5,
+        "NZ": 8.25,
+        "US": 4.25,
+        "XM": 4,
+        "AU": 6.75
+      },
+      {
+        "period": "2008-03",
+        "date": "2008-03-01",
+        "CA": 3.5,
+        "GB": 5.25,
+        "JP": 0.5,
+        "NZ": 8.25,
+        "US": 2.25,
+        "XM": 4,
+        "AU": 7.25
+      },
+      {
+        "period": "2008-06",
+        "date": "2008-06-01",
+        "CA": 3,
+        "GB": 5,
+        "JP": 0.5,
+        "NZ": 8.25,
+        "US": 2,
+        "XM": 4,
+        "AU": 7.25
+      },
+      {
+        "period": "2008-09",
+        "date": "2008-09-01",
+        "CA": 3,
+        "GB": 5,
+        "JP": 0.5,
+        "NZ": 7.5,
+        "US": 2,
+        "XM": 4.25,
+        "AU": 7
+      },
+      {
+        "period": "2008-12",
+        "date": "2008-12-01",
+        "CA": 1.5,
+        "GB": 2,
+        "JP": 0.1,
+        "NZ": 5,
+        "US": 0.125,
+        "XM": 2.5,
+        "AU": 4.25
+      },
+      {
+        "period": "2009-03",
+        "date": "2009-03-01",
+        "CA": 0.5,
+        "GB": 0.5,
+        "JP": 0.1,
+        "NZ": 3,
+        "US": 0.125,
+        "XM": 1.5,
+        "AU": 3.25
+      },
+      {
+        "period": "2009-06",
+        "date": "2009-06-01",
+        "CA": 0.25,
+        "GB": 0.5,
+        "JP": 0.1,
+        "NZ": 2.5,
+        "US": 0.125,
+        "XM": 1,
+        "AU": 3
+      },
+      {
+        "period": "2009-09",
+        "date": "2009-09-01",
+        "CA": 0.25,
+        "GB": 0.5,
+        "JP": 0.1,
+        "NZ": 2.5,
+        "US": 0.125,
+        "XM": 1,
+        "AU": 3
+      },
+      {
+        "period": "2009-12",
+        "date": "2009-12-01",
+        "CA": 0.25,
+        "GB": 0.5,
+        "JP": 0.1,
+        "NZ": 2.5,
+        "US": 0.125,
+        "XM": 1,
+        "AU": 3.75
+      },
+      {
+        "period": "2010-03",
+        "date": "2010-03-01",
+        "CA": 0.25,
+        "GB": 0.5,
+        "JP": 0.1,
+        "NZ": 2.5,
+        "US": 0.125,
+        "XM": 1,
+        "AU": 4
+      },
+      {
+        "period": "2010-06",
+        "date": "2010-06-01",
+        "CA": 0.5,
+        "GB": 0.5,
+        "JP": 0.1,
+        "NZ": 2.75,
+        "US": 0.125,
+        "XM": 1,
+        "AU": 4.5
+      },
+      {
+        "period": "2010-09",
+        "date": "2010-09-01",
+        "CA": 1,
+        "GB": 0.5,
+        "JP": 0.1,
+        "NZ": 3,
+        "US": 0.125,
+        "XM": 1,
+        "AU": 4.5
+      },
+      {
+        "period": "2010-12",
+        "date": "2010-12-01",
+        "CA": 1,
+        "GB": 0.5,
+        "JP": 0.05,
+        "NZ": 3,
+        "US": 0.125,
+        "XM": 1,
+        "AU": 4.75
+      },
+      {
+        "period": "2011-03",
+        "date": "2011-03-01",
+        "CA": 1,
+        "GB": 0.5,
+        "JP": 0.05,
+        "NZ": 2.5,
+        "US": 0.125,
+        "XM": 1,
+        "AU": 4.75
+      },
+      {
+        "period": "2011-06",
+        "date": "2011-06-01",
+        "CA": 1,
+        "GB": 0.5,
+        "JP": 0.05,
+        "NZ": 2.5,
+        "US": 0.125,
+        "XM": 1.25,
+        "AU": 4.75
+      },
+      {
+        "period": "2011-09",
+        "date": "2011-09-01",
+        "CA": 1,
+        "GB": 0.5,
+        "JP": 0.05,
+        "NZ": 2.5,
+        "US": 0.125,
+        "XM": 1.5,
+        "AU": 4.75
+      },
+      {
+        "period": "2011-12",
+        "date": "2011-12-01",
+        "CA": 1,
+        "GB": 0.5,
+        "JP": 0.05,
+        "NZ": 2.5,
+        "US": 0.125,
+        "XM": 1,
+        "AU": 4.25
+      },
+      {
+        "period": "2012-03",
+        "date": "2012-03-01",
+        "CA": 1,
+        "GB": 0.5,
+        "JP": 0.05,
+        "NZ": 2.5,
+        "US": 0.125,
+        "XM": 1,
+        "AU": 4.25
+      },
+      {
+        "period": "2012-06",
+        "date": "2012-06-01",
+        "CA": 1,
+        "GB": 0.5,
+        "JP": 0.05,
+        "NZ": 2.5,
+        "US": 0.125,
+        "XM": 1,
+        "AU": 3.5
+      },
+      {
+        "period": "2012-09",
+        "date": "2012-09-01",
+        "CA": 1,
+        "GB": 0.5,
+        "JP": 0.05,
+        "NZ": 2.5,
+        "US": 0.125,
+        "XM": 0.75,
+        "AU": 3.5
+      },
+      {
+        "period": "2012-12",
+        "date": "2012-12-01",
+        "CA": 1,
+        "GB": 0.5,
+        "JP": 0.05,
+        "NZ": 2.5,
+        "US": 0.125,
+        "XM": 0.75,
+        "AU": 3
+      },
+      {
+        "period": "2013-03",
+        "date": "2013-03-01",
+        "CA": 1,
+        "GB": 0.5,
+        "JP": 0.05,
+        "NZ": 2.5,
+        "US": 0.125,
+        "XM": 0.75,
+        "AU": 3
+      },
+      {
+        "period": "2013-06",
+        "date": "2013-06-01",
+        "CA": 1,
+        "GB": 0.5,
+        "NZ": 2.5,
+        "US": 0.125,
+        "XM": 0.5,
+        "AU": 2.75
+      },
+      {
+        "period": "2013-09",
+        "date": "2013-09-01",
+        "CA": 1,
+        "GB": 0.5,
+        "NZ": 2.5,
+        "US": 0.125,
+        "XM": 0.5,
+        "AU": 2.5
+      },
+      {
+        "period": "2013-12",
+        "date": "2013-12-01",
+        "CA": 1,
+        "GB": 0.5,
+        "NZ": 2.5,
+        "US": 0.125,
+        "XM": 0.25,
+        "AU": 2.5
+      },
+      {
+        "period": "2014-03",
+        "date": "2014-03-01",
+        "CA": 1,
+        "GB": 0.5,
+        "NZ": 2.75,
+        "US": 0.125,
+        "XM": 0.25,
+        "AU": 2.5
+      },
+      {
+        "period": "2014-06",
+        "date": "2014-06-01",
+        "CA": 1,
+        "GB": 0.5,
+        "NZ": 3.25,
+        "US": 0.125,
+        "XM": 0.15,
+        "AU": 2.5
+      },
+      {
+        "period": "2014-09",
+        "date": "2014-09-01",
+        "CA": 1,
+        "GB": 0.5,
+        "NZ": 3.5,
+        "US": 0.125,
+        "XM": 0.05,
+        "AU": 2.5
+      },
+      {
+        "period": "2014-12",
+        "date": "2014-12-01",
+        "CA": 1,
+        "GB": 0.5,
+        "NZ": 3.5,
+        "US": 0.125,
+        "XM": 0.05,
+        "AU": 2.5
+      },
+      {
+        "period": "2015-03",
+        "date": "2015-03-01",
+        "CA": 0.75,
+        "GB": 0.5,
+        "NZ": 3.5,
+        "US": 0.125,
+        "XM": 0.05,
+        "AU": 2.25
+      },
+      {
+        "period": "2015-06",
+        "date": "2015-06-01",
+        "CA": 0.75,
+        "GB": 0.5,
+        "NZ": 3.25,
+        "US": 0.125,
+        "XM": 0.05,
+        "AU": 2
+      },
+      {
+        "period": "2015-09",
+        "date": "2015-09-01",
+        "CA": 0.5,
+        "GB": 0.5,
+        "NZ": 2.75,
+        "US": 0.125,
+        "XM": 0.05,
+        "AU": 2
+      },
+      {
+        "period": "2015-12",
+        "date": "2015-12-01",
+        "CA": 0.5,
+        "GB": 0.5,
+        "NZ": 2.5,
+        "US": 0.375,
+        "XM": 0.05,
+        "AU": 2
+      },
+      {
+        "period": "2016-03",
+        "date": "2016-03-01",
+        "CA": 0.5,
+        "GB": 0.5,
+        "NZ": 2.25,
+        "US": 0.375,
+        "XM": 0,
+        "AU": 2
+      },
+      {
+        "period": "2016-06",
+        "date": "2016-06-01",
+        "CA": 0.5,
+        "GB": 0.5,
+        "NZ": 2.25,
+        "US": 0.375,
+        "XM": 0,
+        "AU": 1.75
+      },
+      {
+        "period": "2016-09",
+        "date": "2016-09-01",
+        "CA": 0.5,
+        "GB": 0.25,
+        "JP": -0.1,
+        "NZ": 2,
+        "US": 0.375,
+        "XM": 0,
+        "AU": 1.5
+      },
+      {
+        "period": "2016-12",
+        "date": "2016-12-01",
+        "CA": 0.5,
+        "GB": 0.25,
+        "JP": -0.1,
+        "NZ": 1.75,
+        "US": 0.625,
+        "XM": 0,
+        "AU": 1.5
+      },
+      {
+        "period": "2017-03",
+        "date": "2017-03-01",
+        "CA": 0.5,
+        "GB": 0.25,
+        "JP": -0.1,
+        "NZ": 1.75,
+        "US": 0.875,
+        "XM": 0,
+        "AU": 1.5
+      },
+      {
+        "period": "2017-06",
+        "date": "2017-06-01",
+        "CA": 0.5,
+        "GB": 0.25,
+        "JP": -0.1,
+        "NZ": 1.75,
+        "US": 1.125,
+        "XM": 0,
+        "AU": 1.5
+      },
+      {
+        "period": "2017-09",
+        "date": "2017-09-01",
+        "CA": 1,
+        "GB": 0.25,
+        "JP": -0.1,
+        "NZ": 1.75,
+        "US": 1.125,
+        "XM": 0,
+        "AU": 1.5
+      },
+      {
+        "period": "2017-12",
+        "date": "2017-12-01",
+        "CA": 1,
+        "GB": 0.5,
+        "JP": -0.1,
+        "NZ": 1.75,
+        "US": 1.375,
+        "XM": 0,
+        "AU": 1.5
+      },
+      {
+        "period": "2018-03",
+        "date": "2018-03-01",
+        "CA": 1.25,
+        "GB": 0.5,
+        "JP": -0.1,
+        "NZ": 1.75,
+        "US": 1.625,
+        "XM": 0,
+        "AU": 1.5
+      },
+      {
+        "period": "2018-06",
+        "date": "2018-06-01",
+        "CA": 1.25,
+        "GB": 0.5,
+        "JP": -0.1,
+        "NZ": 1.75,
+        "US": 1.875,
+        "XM": 0,
+        "AU": 1.5
+      },
+      {
+        "period": "2018-09",
+        "date": "2018-09-01",
+        "CA": 1.5,
+        "GB": 0.75,
+        "JP": -0.1,
+        "NZ": 1.75,
+        "US": 2.125,
+        "XM": 0,
+        "AU": 1.5
+      },
+      {
+        "period": "2018-12",
+        "date": "2018-12-01",
+        "CA": 1.75,
+        "GB": 0.75,
+        "JP": -0.1,
+        "NZ": 1.75,
+        "US": 2.375,
+        "XM": 0,
+        "AU": 1.5
+      },
+      {
+        "period": "2019-03",
+        "date": "2019-03-01",
+        "CA": 1.75,
+        "GB": 0.75,
+        "JP": -0.1,
+        "NZ": 1.75,
+        "US": 2.375,
+        "XM": 0,
+        "AU": 1.5
+      },
+      {
+        "period": "2019-06",
+        "date": "2019-06-01",
+        "CA": 1.75,
+        "GB": 0.75,
+        "JP": -0.1,
+        "NZ": 1.5,
+        "US": 2.375,
+        "XM": 0,
+        "AU": 1.25
+      },
+      {
+        "period": "2019-09",
+        "date": "2019-09-01",
+        "CA": 1.75,
+        "GB": 0.75,
+        "JP": -0.1,
+        "NZ": 1,
+        "US": 1.875,
+        "XM": 0,
+        "AU": 1
+      },
+      {
+        "period": "2019-12",
+        "date": "2019-12-01",
+        "CA": 1.75,
+        "GB": 0.75,
+        "JP": -0.1,
+        "NZ": 1,
+        "US": 1.625,
+        "XM": 0,
+        "AU": 0.75
+      },
+      {
+        "period": "2020-01",
+        "date": "2020-01-01",
+        "CA": 1.75,
+        "GB": 0.75,
+        "JP": -0.1,
+        "NZ": 1,
+        "US": 1.625,
+        "XM": 0,
+        "AU": 0.75
+      },
+      {
+        "period": "2020-02",
+        "date": "2020-02-01",
+        "CA": 1.75,
+        "GB": 0.75,
+        "JP": -0.1,
+        "NZ": 1,
+        "US": 1.625,
+        "XM": 0,
+        "AU": 0.75
+      },
+      {
+        "period": "2020-03",
+        "date": "2020-03-01",
+        "CA": 0.25,
+        "GB": 0.1,
+        "JP": -0.1,
+        "NZ": 0.25,
+        "US": 0.125,
+        "XM": 0,
+        "AU": 0.25
+      },
+      {
+        "period": "2020-04",
+        "date": "2020-04-01",
+        "CA": 0.25,
+        "GB": 0.1,
+        "JP": -0.1,
+        "NZ": 0.25,
+        "US": 0.125,
+        "XM": 0,
+        "AU": 0.25
+      },
+      {
+        "period": "2020-05",
+        "date": "2020-05-01",
+        "CA": 0.25,
+        "GB": 0.1,
+        "JP": -0.1,
+        "NZ": 0.25,
+        "US": 0.125,
+        "XM": 0,
+        "AU": 0.25
+      },
+      {
+        "period": "2020-06",
+        "date": "2020-06-01",
+        "CA": 0.25,
+        "GB": 0.1,
+        "JP": -0.1,
+        "NZ": 0.25,
+        "US": 0.125,
+        "XM": 0,
+        "AU": 0.25
+      },
+      {
+        "period": "2020-07",
+        "date": "2020-07-01",
+        "CA": 0.25,
+        "GB": 0.1,
+        "JP": -0.1,
+        "NZ": 0.25,
+        "US": 0.125,
+        "XM": 0,
+        "AU": 0.25
+      },
+      {
+        "period": "2020-08",
+        "date": "2020-08-01",
+        "CA": 0.25,
+        "GB": 0.1,
+        "JP": -0.1,
+        "NZ": 0.25,
+        "US": 0.125,
+        "XM": 0,
+        "AU": 0.25
+      },
+      {
+        "period": "2020-09",
+        "date": "2020-09-01",
+        "CA": 0.25,
+        "GB": 0.1,
+        "JP": -0.1,
+        "NZ": 0.25,
+        "US": 0.125,
+        "XM": 0,
+        "AU": 0.25
+      },
+      {
+        "period": "2020-10",
+        "date": "2020-10-01",
+        "CA": 0.25,
+        "GB": 0.1,
+        "JP": -0.1,
+        "NZ": 0.25,
+        "US": 0.125,
+        "XM": 0,
+        "AU": 0.25
+      },
+      {
+        "period": "2020-11",
+        "date": "2020-11-01",
+        "CA": 0.25,
+        "GB": 0.1,
+        "JP": -0.1,
+        "NZ": 0.25,
+        "US": 0.125,
+        "XM": 0,
+        "AU": 0.1
+      },
+      {
+        "period": "2020-12",
+        "date": "2020-12-01",
+        "CA": 0.25,
+        "GB": 0.1,
+        "JP": -0.1,
+        "NZ": 0.25,
+        "US": 0.125,
+        "XM": 0,
+        "AU": 0.1
+      },
+      {
+        "period": "2021-01",
+        "date": "2021-01-01",
+        "CA": 0.25,
+        "GB": 0.1,
+        "JP": -0.1,
+        "NZ": 0.25,
+        "US": 0.125,
+        "XM": 0,
+        "AU": 0.1
+      },
+      {
+        "period": "2021-02",
+        "date": "2021-02-01",
+        "CA": 0.25,
+        "GB": 0.1,
+        "JP": -0.1,
+        "NZ": 0.25,
+        "US": 0.125,
+        "XM": 0,
+        "AU": 0.1
+      },
+      {
+        "period": "2021-03",
+        "date": "2021-03-01",
+        "CA": 0.25,
+        "GB": 0.1,
+        "JP": -0.1,
+        "NZ": 0.25,
+        "US": 0.125,
+        "XM": 0,
+        "AU": 0.1
+      },
+      {
+        "period": "2021-04",
+        "date": "2021-04-01",
+        "CA": 0.25,
+        "GB": 0.1,
+        "JP": -0.1,
+        "NZ": 0.25,
+        "US": 0.125,
+        "XM": 0,
+        "AU": 0.1
+      },
+      {
+        "period": "2021-05",
+        "date": "2021-05-01",
+        "CA": 0.25,
+        "GB": 0.1,
+        "JP": -0.1,
+        "NZ": 0.25,
+        "US": 0.125,
+        "XM": 0,
+        "AU": 0.1
+      },
+      {
+        "period": "2021-06",
+        "date": "2021-06-01",
+        "CA": 0.25,
+        "GB": 0.1,
+        "JP": -0.1,
+        "NZ": 0.25,
+        "US": 0.125,
+        "XM": 0,
+        "AU": 0.1
+      },
+      {
+        "period": "2021-07",
+        "date": "2021-07-01",
+        "CA": 0.25,
+        "GB": 0.1,
+        "JP": -0.1,
+        "NZ": 0.25,
+        "US": 0.125,
+        "XM": 0,
+        "AU": 0.1
+      },
+      {
+        "period": "2021-08",
+        "date": "2021-08-01",
+        "CA": 0.25,
+        "GB": 0.1,
+        "JP": -0.1,
+        "NZ": 0.25,
+        "US": 0.125,
+        "XM": 0,
+        "AU": 0.1
+      },
+      {
+        "period": "2021-09",
+        "date": "2021-09-01",
+        "CA": 0.25,
+        "GB": 0.1,
+        "JP": -0.1,
+        "NZ": 0.25,
+        "US": 0.125,
+        "XM": 0,
+        "AU": 0.1
+      },
+      {
+        "period": "2021-10",
+        "date": "2021-10-01",
+        "CA": 0.25,
+        "GB": 0.1,
+        "JP": -0.1,
+        "NZ": 0.5,
+        "US": 0.125,
+        "XM": 0,
+        "AU": 0.1
+      },
+      {
+        "period": "2021-11",
+        "date": "2021-11-01",
+        "CA": 0.25,
+        "GB": 0.1,
+        "JP": -0.1,
+        "NZ": 0.75,
+        "US": 0.125,
+        "XM": 0,
+        "AU": 0.1
+      },
+      {
+        "period": "2021-12",
+        "date": "2021-12-01",
+        "CA": 0.25,
+        "GB": 0.25,
+        "JP": -0.1,
+        "NZ": 0.75,
+        "US": 0.125,
+        "XM": 0,
+        "AU": 0.1
+      },
+      {
+        "period": "2022-01",
+        "date": "2022-01-01",
+        "CA": 0.25,
+        "GB": 0.25,
+        "JP": -0.1,
+        "NZ": 0.75,
+        "US": 0.125,
+        "XM": 0,
+        "AU": 0.1
+      },
+      {
+        "period": "2022-02",
+        "date": "2022-02-01",
+        "CA": 0.25,
+        "GB": 0.5,
+        "JP": -0.1,
+        "NZ": 1,
+        "US": 0.125,
+        "XM": 0,
+        "AU": 0.1
+      },
+      {
+        "period": "2022-03",
+        "date": "2022-03-01",
+        "CA": 0.5,
+        "GB": 0.75,
+        "JP": -0.1,
+        "NZ": 1,
+        "US": 0.375,
+        "XM": 0,
+        "AU": 0.1
+      },
+      {
+        "period": "2022-04",
+        "date": "2022-04-01",
+        "CA": 1,
+        "GB": 0.75,
+        "JP": -0.1,
+        "NZ": 1.5,
+        "US": 0.375,
+        "XM": 0,
+        "AU": 0.1
+      },
+      {
+        "period": "2022-05",
+        "date": "2022-05-01",
+        "CA": 1,
+        "GB": 1,
+        "JP": -0.1,
+        "NZ": 2,
+        "US": 0.875,
+        "XM": 0,
+        "AU": 0.35
+      },
+      {
+        "period": "2022-06",
+        "date": "2022-06-01",
+        "CA": 1.5,
+        "GB": 1.25,
+        "JP": -0.1,
+        "NZ": 2,
+        "US": 1.625,
+        "XM": 0,
+        "AU": 0.85
+      },
+      {
+        "period": "2022-07",
+        "date": "2022-07-01",
+        "CA": 2.5,
+        "GB": 1.25,
+        "JP": -0.1,
+        "NZ": 2.5,
+        "US": 2.375,
+        "XM": 0.5,
+        "AU": 1.35
+      },
+      {
+        "period": "2022-08",
+        "date": "2022-08-01",
+        "CA": 2.5,
+        "GB": 1.75,
+        "JP": -0.1,
+        "NZ": 3,
+        "US": 2.375,
+        "XM": 0.5,
+        "AU": 1.85
+      },
+      {
+        "period": "2022-09",
+        "date": "2022-09-01",
+        "CA": 3.25,
+        "GB": 2.25,
+        "JP": -0.1,
+        "NZ": 3,
+        "US": 3.125,
+        "XM": 1.25,
+        "AU": 2.35
+      },
+      {
+        "period": "2022-10",
+        "date": "2022-10-01",
+        "CA": 3.75,
+        "GB": 2.25,
+        "JP": -0.1,
+        "NZ": 3.5,
+        "US": 3.125,
+        "XM": 1.25,
+        "AU": 2.6
+      },
+      {
+        "period": "2022-11",
+        "date": "2022-11-01",
+        "CA": 3.75,
+        "GB": 3,
+        "JP": -0.1,
+        "NZ": 4.25,
+        "US": 3.875,
+        "XM": 2,
+        "AU": 2.85
+      },
+      {
+        "period": "2022-12",
+        "date": "2022-12-01",
+        "CA": 4.25,
+        "GB": 3.5,
+        "JP": -0.1,
+        "NZ": 4.25,
+        "US": 4.375,
+        "XM": 2.5,
+        "AU": 3.1
+      },
+      {
+        "period": "2023-01",
+        "date": "2023-01-01",
+        "CA": 4.5,
+        "GB": 3.5,
+        "JP": -0.1,
+        "NZ": 4.25,
+        "US": 4.375,
+        "XM": 2.5,
+        "AU": 3.1
+      },
+      {
+        "period": "2023-02",
+        "date": "2023-02-01",
+        "CA": 4.5,
+        "GB": 4,
+        "JP": -0.1,
+        "NZ": 4.75,
+        "US": 4.625,
+        "XM": 3,
+        "AU": 3.35
+      },
+      {
+        "period": "2023-03",
+        "date": "2023-03-01",
+        "CA": 4.5,
+        "GB": 4.25,
+        "JP": -0.1,
+        "NZ": 4.75,
+        "US": 4.875,
+        "XM": 3.5,
+        "AU": 3.6
+      },
+      {
+        "period": "2023-04",
+        "date": "2023-04-01",
+        "CA": 4.5,
+        "GB": 4.25,
+        "JP": -0.1,
+        "NZ": 5.25,
+        "US": 4.875,
+        "XM": 3.5,
+        "AU": 3.6
+      },
+      {
+        "period": "2023-05",
+        "date": "2023-05-01",
+        "CA": 4.5,
+        "GB": 4.5,
+        "JP": -0.1,
+        "NZ": 5.5,
+        "US": 5.125,
+        "XM": 3.75,
+        "AU": 3.85
+      },
+      {
+        "period": "2023-06",
+        "date": "2023-06-01",
+        "CA": 4.75,
+        "GB": 5,
+        "JP": -0.1,
+        "NZ": 5.5,
+        "US": 5.125,
+        "XM": 4,
+        "AU": 4.1
+      },
+      {
+        "period": "2023-07",
+        "date": "2023-07-01",
+        "CA": 5,
+        "GB": 5,
+        "JP": -0.1,
+        "NZ": 5.5,
+        "US": 5.375,
+        "XM": 4,
+        "AU": 4.1
+      },
+      {
+        "period": "2023-08",
+        "date": "2023-08-01",
+        "CA": 5,
+        "GB": 5.25,
+        "JP": -0.1,
+        "NZ": 5.5,
+        "US": 5.375,
+        "XM": 4.25,
+        "AU": 4.1
+      },
+      {
+        "period": "2023-09",
+        "date": "2023-09-01",
+        "CA": 5,
+        "GB": 5.25,
+        "JP": -0.1,
+        "NZ": 5.5,
+        "US": 5.375,
+        "XM": 4.5,
+        "AU": 4.1
+      },
+      {
+        "period": "2023-10",
+        "date": "2023-10-01",
+        "CA": 5,
+        "GB": 5.25,
+        "JP": -0.1,
+        "NZ": 5.5,
+        "US": 5.375,
+        "XM": 4.5,
+        "AU": 4.1
+      },
+      {
+        "period": "2023-11",
+        "date": "2023-11-01",
+        "CA": 5,
+        "GB": 5.25,
+        "JP": -0.1,
+        "NZ": 5.5,
+        "US": 5.375,
+        "XM": 4.5,
+        "AU": 4.35
+      },
+      {
+        "period": "2023-12",
+        "date": "2023-12-01",
+        "CA": 5,
+        "GB": 5.25,
+        "JP": -0.1,
+        "NZ": 5.5,
+        "US": 5.375,
+        "XM": 4.5,
+        "AU": 4.35
+      },
+      {
+        "period": "2024-01",
+        "date": "2024-01-01",
+        "CA": 5,
+        "GB": 5.25,
+        "JP": -0.1,
+        "NZ": 5.5,
+        "US": 5.375,
+        "XM": 4.5,
+        "AU": 4.35
+      },
+      {
+        "period": "2024-02",
+        "date": "2024-02-01",
+        "CA": 5,
+        "GB": 5.25,
+        "JP": -0.1,
+        "NZ": 5.5,
+        "US": 5.375,
+        "XM": 4.5,
+        "AU": 4.35
+      },
+      {
+        "period": "2024-03",
+        "date": "2024-03-01",
+        "CA": 5,
+        "GB": 5.25,
+        "JP": 0.05,
+        "NZ": 5.5,
+        "US": 5.375,
+        "XM": 4.5,
+        "AU": 4.35
+      },
+      {
+        "period": "2024-04",
+        "date": "2024-04-01",
+        "CA": 5,
+        "GB": 5.25,
+        "JP": 0.05,
+        "NZ": 5.5,
+        "US": 5.375,
+        "XM": 4.5,
+        "AU": 4.35
+      },
+      {
+        "period": "2024-05",
+        "date": "2024-05-01",
+        "CA": 5,
+        "GB": 5.25,
+        "JP": 0.05,
+        "NZ": 5.5,
+        "US": 5.375,
+        "XM": 4.5,
+        "AU": 4.35
+      },
+      {
+        "period": "2024-06",
+        "date": "2024-06-01",
+        "CA": 4.75,
+        "GB": 5.25,
+        "JP": 0.05,
+        "NZ": 5.5,
+        "US": 5.375,
+        "XM": 4.25,
+        "AU": 4.35
+      },
+      {
+        "period": "2024-07",
+        "date": "2024-07-01",
+        "CA": 4.5,
+        "GB": 5.25,
+        "JP": 0.05,
+        "NZ": 5.5,
+        "US": 5.375,
+        "XM": 4.25,
+        "AU": 4.35
+      },
+      {
+        "period": "2024-08",
+        "date": "2024-08-01",
+        "CA": 4.5,
+        "GB": 5,
+        "JP": 0.25,
+        "NZ": 5.25,
+        "US": 5.375,
+        "XM": 4.25,
+        "AU": 4.35
+      },
+      {
+        "period": "2024-09",
+        "date": "2024-09-01",
+        "CA": 4.25,
+        "GB": 5,
+        "JP": 0.25,
+        "NZ": 5.25,
+        "US": 4.875,
+        "XM": 3.5,
+        "AU": 4.35
+      },
+      {
+        "period": "2024-10",
+        "date": "2024-10-01",
+        "CA": 3.75,
+        "GB": 5,
+        "JP": 0.25,
+        "NZ": 4.75,
+        "US": 4.875,
+        "XM": 3.25,
+        "AU": 4.35
+      },
+      {
+        "period": "2024-11",
+        "date": "2024-11-01",
+        "CA": 3.75,
+        "GB": 4.75,
+        "JP": 0.25,
+        "NZ": 4.25,
+        "US": 4.625,
+        "XM": 3.25,
+        "AU": 4.35
+      },
+      {
+        "period": "2024-12",
+        "date": "2024-12-01",
+        "CA": 3.25,
+        "GB": 4.75,
+        "JP": 0.25,
+        "NZ": 4.25,
+        "US": 4.375,
+        "XM": 3,
+        "AU": 4.35
+      },
+      {
+        "period": "2025-01",
+        "date": "2025-01-01",
+        "CA": 3,
+        "GB": 4.75,
+        "JP": 0.5,
+        "NZ": 4.25,
+        "US": 4.375,
+        "XM": 3,
+        "AU": 4.35
+      },
+      {
+        "period": "2025-02",
+        "date": "2025-02-01",
+        "CA": 3,
+        "GB": 4.5,
+        "JP": 0.5,
+        "NZ": 3.75,
+        "US": 4.375,
+        "XM": 2.75,
+        "AU": 4.1
+      },
+      {
+        "period": "2025-03",
+        "date": "2025-03-01",
+        "CA": 2.75,
+        "GB": 4.5,
+        "JP": 0.5,
+        "NZ": 3.75,
+        "US": 4.375,
+        "XM": 2.5,
+        "AU": 4.1
+      },
+      {
+        "period": "2025-04",
+        "date": "2025-04-01",
+        "CA": 2.75,
+        "GB": 4.5,
+        "JP": 0.5,
+        "NZ": 3.5,
+        "US": 4.375,
+        "XM": 2.25,
+        "AU": 4.1
+      },
+      {
+        "period": "2025-05",
+        "date": "2025-05-01",
+        "CA": 2.75,
+        "GB": 4.25,
+        "JP": 0.5,
+        "NZ": 3.25,
+        "US": 4.375,
+        "XM": 2.25,
+        "AU": 3.85
+      },
+      {
+        "period": "2025-06",
+        "date": "2025-06-01",
+        "CA": 2.75,
+        "GB": 4.25,
+        "JP": 0.5,
+        "NZ": 3.25,
+        "US": 4.375,
+        "XM": 2,
+        "AU": 3.85
+      },
+      {
+        "period": "2025-07",
+        "date": "2025-07-01",
+        "CA": 2.75,
+        "GB": 4.25,
+        "JP": 0.5,
+        "NZ": 3.25,
+        "US": 4.375,
+        "XM": 2,
+        "AU": 3.85
+      },
+      {
+        "period": "2025-08",
+        "date": "2025-08-01",
+        "CA": 2.75,
+        "GB": 4,
+        "JP": 0.5,
+        "NZ": 3,
+        "US": 4.375,
+        "XM": 2,
+        "AU": 3.6
+      },
+      {
+        "period": "2025-09",
+        "date": "2025-09-01",
+        "CA": 2.5,
+        "GB": 4,
+        "JP": 0.5,
+        "NZ": 3,
+        "US": 4.125,
+        "XM": 2,
+        "AU": 3.6
+      },
+      {
+        "period": "2025-10",
+        "date": "2025-10-01",
+        "CA": 2.25,
+        "GB": 4,
+        "JP": 0.5,
+        "NZ": 2.5,
+        "US": 3.875,
+        "XM": 2,
+        "AU": 3.6
+      },
+      {
+        "period": "2025-11",
+        "date": "2025-11-01",
+        "CA": 2.25,
+        "GB": 4,
+        "JP": 0.5,
+        "NZ": 2.25,
+        "US": 3.875,
+        "XM": 2,
+        "AU": 3.6
+      },
+      {
+        "period": "2025-12",
+        "date": "2025-12-01",
+        "CA": 2.25,
+        "GB": 3.75,
+        "JP": 0.75,
+        "NZ": 2.25,
+        "US": 3.625,
+        "XM": 2,
+        "AU": 3.6
+      },
+      {
+        "period": "2026-01",
+        "date": "2026-01-01",
+        "CA": 2.25,
+        "GB": 3.75,
+        "JP": 0.75,
+        "NZ": 2.25,
+        "US": 3.625,
+        "XM": 2,
+        "AU": 3.6
+      },
+      {
+        "period": "2026-02",
+        "date": "2026-02-01",
+        "CA": 2.25,
+        "GB": 3.75,
+        "JP": 0.75,
+        "NZ": 2.25,
+        "US": 3.625,
+        "XM": 2,
+        "AU": 3.85
+      },
+      {
+        "period": "2026-03",
+        "date": "2026-03-01",
+        "CA": 2.25,
+        "GB": 3.75,
+        "JP": 0.75,
+        "NZ": 2.25,
+        "US": 3.625,
+        "XM": 2,
+        "AU": 4.1
+      },
+      {
+        "period": "2026-04",
+        "date": "2026-04-01",
+        "CA": 2.25,
+        "GB": 3.75,
+        "JP": 0.75,
+        "NZ": 2.25,
+        "US": 3.625,
+        "XM": 2,
+        "AU": 4.1
+      },
+      {
+        "period": "2026-05",
+        "date": "2026-05-01",
+        "CA": 2.25,
+        "GB": 3.75,
+        "JP": 0.75,
+        "NZ": 2.25,
+        "US": 3.625,
+        "XM": 2,
+        "AU": 4.35
+      },
+      {
+        "period": "2026-06",
+        "date": "2026-06-01",
+        "CA": 2.25,
+        "GB": 3.75,
+        "JP": 1,
+        "NZ": 2.25,
+        "US": 3.625,
+        "XM": 2.25,
+        "AU": 4.35
+      },
+      {
+        "period": "2026-07",
+        "date": "2026-07-01",
+        "CA": 2.25,
+        "GB": 3.75,
+        "JP": 1,
+        "NZ": 2.5,
+        "US": 3.625,
+        "XM": 2.25,
+        "AU": 4.35
+      },
+      {
+        "period": "2026-08",
+        "date": "2026-08-01",
+        "CA": 2.25,
+        "GB": 3.75,
+        "JP": 1,
+        "NZ": 2.5,
+        "US": 3.625,
+        "XM": 2.25,
+        "AU": 4.35
+      },
+      {
+        "period": "2026-09",
+        "date": "2026-09-01",
+        "CA": 2.25,
+        "GB": 3.75,
+        "JP": 1.25,
+        "NZ": 2.75,
+        "US": 3.875,
+        "XM": 2.5,
+        "AU": 4.6
+      },
+      {
+        "period": "2026-10",
+        "date": "2026-10-01",
+        "CA": 2.5,
+        "GB": 3.75,
+        "JP": 1.25,
+        "NZ": 2.75,
+        "US": 3.875,
+        "XM": 2.5,
+        "AU": 4.6
+      },
+      {
+        "period": "2026-11",
+        "date": "2026-11-01",
+        "CA": 2.5,
+        "GB": 4,
+        "JP": 1.25,
+        "US": 3.875,
+        "XM": 2.5,
+        "AU": 4.85,
+        "NZ": 2.75
+      },
+      {
+        "period": "2026-12",
+        "date": "2026-12-01",
+        "AU": 4.85,
+        "US": 4.125,
+        "GB": 4,
+        "CA": 2.5,
+        "NZ": 2.75,
+        "XM": 2.5,
+        "JP": 1.25
+      }
+    ]
+  },
+  "economicComplexity": {
+    "latestYear": 2024,
+    "totalCountries": 145,
+    "peers": [
+      {
+        "code": "JPN",
+        "name": "Japan",
+        "group": "rich",
+        "rank2024": 1,
+        "rank1995": 1,
+        "eci2024": 1.73,
+        "rankSitc2024": 2,
+        "series": [
+          {
+            "year": 1995,
+            "rank": 1,
+            "eci": 1.933
+          },
+          {
+            "year": 1996,
+            "rank": 1,
+            "eci": 1.975
+          },
+          {
+            "year": 1997,
+            "rank": 1,
+            "eci": 1.892
+          },
+          {
+            "year": 1998,
+            "rank": 1,
+            "eci": 1.879
+          },
+          {
+            "year": 1999,
+            "rank": 1,
+            "eci": 1.909
+          },
+          {
+            "year": 2000,
+            "rank": 1,
+            "eci": 2.086
+          },
+          {
+            "year": 2001,
+            "rank": 1,
+            "eci": 2.007
+          },
+          {
+            "year": 2002,
+            "rank": 1,
+            "eci": 2.099
+          },
+          {
+            "year": 2003,
+            "rank": 1,
+            "eci": 2.058
+          },
+          {
+            "year": 2004,
+            "rank": 1,
+            "eci": 2.039
+          },
+          {
+            "year": 2005,
+            "rank": 1,
+            "eci": 1.912
+          },
+          {
+            "year": 2006,
+            "rank": 1,
+            "eci": 1.927
+          },
+          {
+            "year": 2007,
+            "rank": 1,
+            "eci": 1.97
+          },
+          {
+            "year": 2008,
+            "rank": 1,
+            "eci": 1.916
+          },
+          {
+            "year": 2009,
+            "rank": 1,
+            "eci": 1.96
+          },
+          {
+            "year": 2010,
+            "rank": 1,
+            "eci": 2.045
+          },
+          {
+            "year": 2011,
+            "rank": 1,
+            "eci": 2.08
+          },
+          {
+            "year": 2012,
+            "rank": 1,
+            "eci": 2.001
+          },
+          {
+            "year": 2013,
+            "rank": 1,
+            "eci": 2.016
+          },
+          {
+            "year": 2014,
+            "rank": 1,
+            "eci": 2.014
+          },
+          {
+            "year": 2015,
+            "rank": 1,
+            "eci": 2.091
+          },
+          {
+            "year": 2016,
+            "rank": 1,
+            "eci": 2.1
+          },
+          {
+            "year": 2017,
+            "rank": 1,
+            "eci": 2.005
+          },
+          {
+            "year": 2018,
+            "rank": 1,
+            "eci": 2.044
+          },
+          {
+            "year": 2019,
+            "rank": 1,
+            "eci": 2.047
+          },
+          {
+            "year": 2020,
+            "rank": 1,
+            "eci": 2.005
+          },
+          {
+            "year": 2021,
+            "rank": 1,
+            "eci": 2.021
+          },
+          {
+            "year": 2022,
+            "rank": 1,
+            "eci": 1.993
+          },
+          {
+            "year": 2023,
+            "rank": 1,
+            "eci": 1.916
+          },
+          {
+            "year": 2024,
+            "rank": 1,
+            "eci": 1.729
+          }
+        ]
+      },
+      {
+        "code": "KOR",
+        "name": "South Korea",
+        "group": "rich",
+        "rank2024": 3,
+        "rank1995": 21,
+        "eci2024": 1.6,
+        "rankSitc2024": 3,
+        "series": [
+          {
+            "year": 1995,
+            "rank": 21,
+            "eci": 1.103
+          },
+          {
+            "year": 1996,
+            "rank": 18,
+            "eci": 1.139
+          },
+          {
+            "year": 1997,
+            "rank": 17,
+            "eci": 1.156
+          },
+          {
+            "year": 1998,
+            "rank": 17,
+            "eci": 1.146
+          },
+          {
+            "year": 1999,
+            "rank": 17,
+            "eci": 1.157
+          },
+          {
+            "year": 2000,
+            "rank": 13,
+            "eci": 1.287
+          },
+          {
+            "year": 2001,
+            "rank": 11,
+            "eci": 1.338
+          },
+          {
+            "year": 2002,
+            "rank": 11,
+            "eci": 1.394
+          },
+          {
+            "year": 2003,
+            "rank": 8,
+            "eci": 1.438
+          },
+          {
+            "year": 2004,
+            "rank": 7,
+            "eci": 1.459
+          },
+          {
+            "year": 2005,
+            "rank": 6,
+            "eci": 1.447
+          },
+          {
+            "year": 2006,
+            "rank": 5,
+            "eci": 1.514
+          },
+          {
+            "year": 2007,
+            "rank": 5,
+            "eci": 1.556
+          },
+          {
+            "year": 2008,
+            "rank": 5,
+            "eci": 1.523
+          },
+          {
+            "year": 2009,
+            "rank": 4,
+            "eci": 1.562
+          },
+          {
+            "year": 2010,
+            "rank": 4,
+            "eci": 1.621
+          },
+          {
+            "year": 2011,
+            "rank": 4,
+            "eci": 1.688
+          },
+          {
+            "year": 2012,
+            "rank": 3,
+            "eci": 1.624
+          },
+          {
+            "year": 2013,
+            "rank": 3,
+            "eci": 1.659
+          },
+          {
+            "year": 2014,
+            "rank": 3,
+            "eci": 1.696
+          },
+          {
+            "year": 2015,
+            "rank": 4,
+            "eci": 1.748
+          },
+          {
+            "year": 2016,
+            "rank": 3,
+            "eci": 1.787
+          },
+          {
+            "year": 2017,
+            "rank": 2,
+            "eci": 1.755
+          },
+          {
+            "year": 2018,
+            "rank": 2,
+            "eci": 1.797
+          },
+          {
+            "year": 2019,
+            "rank": 2,
+            "eci": 1.807
+          },
+          {
+            "year": 2020,
+            "rank": 3,
+            "eci": 1.78
+          },
+          {
+            "year": 2021,
+            "rank": 3,
+            "eci": 1.77
+          },
+          {
+            "year": 2022,
+            "rank": 3,
+            "eci": 1.774
+          },
+          {
+            "year": 2023,
+            "rank": 4,
+            "eci": 1.724
+          },
+          {
+            "year": 2024,
+            "rank": 3,
+            "eci": 1.6
+          }
+        ]
+      },
+      {
+        "code": "CHE",
+        "name": "Switzerland",
+        "group": "rich",
+        "rank2024": 4,
+        "rank1995": 3,
+        "eci2024": 1.58,
+        "rankSitc2024": 4,
+        "series": [
+          {
+            "year": 1995,
+            "rank": 3,
+            "eci": 1.595
+          },
+          {
+            "year": 1996,
+            "rank": 3,
+            "eci": 1.622
+          },
+          {
+            "year": 1997,
+            "rank": 2,
+            "eci": 1.599
+          },
+          {
+            "year": 1998,
+            "rank": 2,
+            "eci": 1.575
+          },
+          {
+            "year": 1999,
+            "rank": 2,
+            "eci": 1.59
+          },
+          {
+            "year": 2000,
+            "rank": 2,
+            "eci": 1.703
+          },
+          {
+            "year": 2001,
+            "rank": 2,
+            "eci": 1.706
+          },
+          {
+            "year": 2002,
+            "rank": 2,
+            "eci": 1.732
+          },
+          {
+            "year": 2003,
+            "rank": 2,
+            "eci": 1.704
+          },
+          {
+            "year": 2004,
+            "rank": 2,
+            "eci": 1.658
+          },
+          {
+            "year": 2005,
+            "rank": 2,
+            "eci": 1.582
+          },
+          {
+            "year": 2006,
+            "rank": 2,
+            "eci": 1.581
+          },
+          {
+            "year": 2007,
+            "rank": 2,
+            "eci": 1.66
+          },
+          {
+            "year": 2008,
+            "rank": 2,
+            "eci": 1.624
+          },
+          {
+            "year": 2009,
+            "rank": 2,
+            "eci": 1.676
+          },
+          {
+            "year": 2010,
+            "rank": 2,
+            "eci": 1.728
+          },
+          {
+            "year": 2011,
+            "rank": 2,
+            "eci": 1.768
+          },
+          {
+            "year": 2012,
+            "rank": 2,
+            "eci": 1.726
+          },
+          {
+            "year": 2013,
+            "rank": 2,
+            "eci": 1.75
+          },
+          {
+            "year": 2014,
+            "rank": 2,
+            "eci": 1.797
+          },
+          {
+            "year": 2015,
+            "rank": 2,
+            "eci": 1.836
+          },
+          {
+            "year": 2016,
+            "rank": 2,
+            "eci": 1.839
+          },
+          {
+            "year": 2017,
+            "rank": 4,
+            "eci": 1.73
+          },
+          {
+            "year": 2018,
+            "rank": 3,
+            "eci": 1.752
+          },
+          {
+            "year": 2019,
+            "rank": 3,
+            "eci": 1.758
+          },
+          {
+            "year": 2020,
+            "rank": 4,
+            "eci": 1.725
+          },
+          {
+            "year": 2021,
+            "rank": 4,
+            "eci": 1.736
+          },
+          {
+            "year": 2022,
+            "rank": 4,
+            "eci": 1.749
+          },
+          {
+            "year": 2023,
+            "rank": 3,
+            "eci": 1.773
+          },
+          {
+            "year": 2024,
+            "rank": 4,
+            "eci": 1.584
+          }
+        ]
+      },
+      {
+        "code": "DEU",
+        "name": "Germany",
+        "group": "rich",
+        "rank2024": 6,
+        "rank1995": 4,
+        "eci2024": 1.36,
+        "rankSitc2024": 9,
+        "series": [
+          {
+            "year": 1995,
+            "rank": 4,
+            "eci": 1.551
+          },
+          {
+            "year": 1996,
+            "rank": 4,
+            "eci": 1.568
+          },
+          {
+            "year": 1997,
+            "rank": 4,
+            "eci": 1.515
+          },
+          {
+            "year": 1998,
+            "rank": 4,
+            "eci": 1.503
+          },
+          {
+            "year": 1999,
+            "rank": 5,
+            "eci": 1.5
+          },
+          {
+            "year": 2000,
+            "rank": 5,
+            "eci": 1.584
+          },
+          {
+            "year": 2001,
+            "rank": 4,
+            "eci": 1.566
+          },
+          {
+            "year": 2002,
+            "rank": 5,
+            "eci": 1.625
+          },
+          {
+            "year": 2003,
+            "rank": 4,
+            "eci": 1.61
+          },
+          {
+            "year": 2004,
+            "rank": 4,
+            "eci": 1.567
+          },
+          {
+            "year": 2005,
+            "rank": 5,
+            "eci": 1.484
+          },
+          {
+            "year": 2006,
+            "rank": 6,
+            "eci": 1.484
+          },
+          {
+            "year": 2007,
+            "rank": 6,
+            "eci": 1.525
+          },
+          {
+            "year": 2008,
+            "rank": 6,
+            "eci": 1.476
+          },
+          {
+            "year": 2009,
+            "rank": 6,
+            "eci": 1.487
+          },
+          {
+            "year": 2010,
+            "rank": 5,
+            "eci": 1.523
+          },
+          {
+            "year": 2011,
+            "rank": 5,
+            "eci": 1.572
+          },
+          {
+            "year": 2012,
+            "rank": 5,
+            "eci": 1.506
+          },
+          {
+            "year": 2013,
+            "rank": 5,
+            "eci": 1.537
+          },
+          {
+            "year": 2014,
+            "rank": 5,
+            "eci": 1.545
+          },
+          {
+            "year": 2015,
+            "rank": 5,
+            "eci": 1.585
+          },
+          {
+            "year": 2016,
+            "rank": 6,
+            "eci": 1.592
+          },
+          {
+            "year": 2017,
+            "rank": 6,
+            "eci": 1.537
+          },
+          {
+            "year": 2018,
+            "rank": 6,
+            "eci": 1.543
+          },
+          {
+            "year": 2019,
+            "rank": 6,
+            "eci": 1.544
+          },
+          {
+            "year": 2020,
+            "rank": 6,
+            "eci": 1.507
+          },
+          {
+            "year": 2021,
+            "rank": 6,
+            "eci": 1.519
+          },
+          {
+            "year": 2022,
+            "rank": 6,
+            "eci": 1.521
+          },
+          {
+            "year": 2023,
+            "rank": 6,
+            "eci": 1.499
+          },
+          {
+            "year": 2024,
+            "rank": 6,
+            "eci": 1.356
+          }
+        ]
+      },
+      {
+        "code": "GBR",
+        "name": "United Kingdom",
+        "group": "rich",
+        "rank2024": 12,
+        "rank1995": 7,
+        "eci2024": 1.25,
+        "rankSitc2024": 18,
+        "series": [
+          {
+            "year": 1995,
+            "rank": 7,
+            "eci": 1.348
+          },
+          {
+            "year": 1996,
+            "rank": 8,
+            "eci": 1.355
+          },
+          {
+            "year": 1997,
+            "rank": 8,
+            "eci": 1.308
+          },
+          {
+            "year": 1998,
+            "rank": 7,
+            "eci": 1.313
+          },
+          {
+            "year": 1999,
+            "rank": 8,
+            "eci": 1.323
+          },
+          {
+            "year": 2000,
+            "rank": 7,
+            "eci": 1.4
+          },
+          {
+            "year": 2001,
+            "rank": 8,
+            "eci": 1.421
+          },
+          {
+            "year": 2002,
+            "rank": 10,
+            "eci": 1.426
+          },
+          {
+            "year": 2003,
+            "rank": 10,
+            "eci": 1.394
+          },
+          {
+            "year": 2004,
+            "rank": 10,
+            "eci": 1.362
+          },
+          {
+            "year": 2005,
+            "rank": 10,
+            "eci": 1.303
+          },
+          {
+            "year": 2006,
+            "rank": 10,
+            "eci": 1.316
+          },
+          {
+            "year": 2007,
+            "rank": 11,
+            "eci": 1.312
+          },
+          {
+            "year": 2008,
+            "rank": 12,
+            "eci": 1.302
+          },
+          {
+            "year": 2009,
+            "rank": 11,
+            "eci": 1.309
+          },
+          {
+            "year": 2010,
+            "rank": 12,
+            "eci": 1.332
+          },
+          {
+            "year": 2011,
+            "rank": 12,
+            "eci": 1.382
+          },
+          {
+            "year": 2012,
+            "rank": 12,
+            "eci": 1.323
+          },
+          {
+            "year": 2013,
+            "rank": 12,
+            "eci": 1.322
+          },
+          {
+            "year": 2014,
+            "rank": 12,
+            "eci": 1.31
+          },
+          {
+            "year": 2015,
+            "rank": 12,
+            "eci": 1.345
+          },
+          {
+            "year": 2016,
+            "rank": 13,
+            "eci": 1.318
+          },
+          {
+            "year": 2017,
+            "rank": 13,
+            "eci": 1.278
+          },
+          {
+            "year": 2018,
+            "rank": 13,
+            "eci": 1.291
+          },
+          {
+            "year": 2019,
+            "rank": 12,
+            "eci": 1.309
+          },
+          {
+            "year": 2020,
+            "rank": 15,
+            "eci": 1.293
+          },
+          {
+            "year": 2021,
+            "rank": 10,
+            "eci": 1.378
+          },
+          {
+            "year": 2022,
+            "rank": 8,
+            "eci": 1.397
+          },
+          {
+            "year": 2023,
+            "rank": 8,
+            "eci": 1.379
+          },
+          {
+            "year": 2024,
+            "rank": 12,
+            "eci": 1.246
+          }
+        ]
+      },
+      {
+        "code": "USA",
+        "name": "United States",
+        "group": "rich",
+        "rank2024": 18,
+        "rank1995": 14,
+        "eci2024": 1.12,
+        "rankSitc2024": 25,
+        "series": [
+          {
+            "year": 1995,
+            "rank": 14,
+            "eci": 1.238
+          },
+          {
+            "year": 1996,
+            "rank": 13,
+            "eci": 1.244
+          },
+          {
+            "year": 1997,
+            "rank": 10,
+            "eci": 1.25
+          },
+          {
+            "year": 1998,
+            "rank": 11,
+            "eci": 1.209
+          },
+          {
+            "year": 1999,
+            "rank": 10,
+            "eci": 1.246
+          },
+          {
+            "year": 2000,
+            "rank": 10,
+            "eci": 1.328
+          },
+          {
+            "year": 2001,
+            "rank": 12,
+            "eci": 1.313
+          },
+          {
+            "year": 2002,
+            "rank": 13,
+            "eci": 1.332
+          },
+          {
+            "year": 2003,
+            "rank": 13,
+            "eci": 1.316
+          },
+          {
+            "year": 2004,
+            "rank": 13,
+            "eci": 1.289
+          },
+          {
+            "year": 2005,
+            "rank": 14,
+            "eci": 1.219
+          },
+          {
+            "year": 2006,
+            "rank": 13,
+            "eci": 1.225
+          },
+          {
+            "year": 2007,
+            "rank": 14,
+            "eci": 1.261
+          },
+          {
+            "year": 2008,
+            "rank": 14,
+            "eci": 1.244
+          },
+          {
+            "year": 2009,
+            "rank": 14,
+            "eci": 1.288
+          },
+          {
+            "year": 2010,
+            "rank": 13,
+            "eci": 1.316
+          },
+          {
+            "year": 2011,
+            "rank": 13,
+            "eci": 1.363
+          },
+          {
+            "year": 2012,
+            "rank": 13,
+            "eci": 1.296
+          },
+          {
+            "year": 2013,
+            "rank": 13,
+            "eci": 1.295
+          },
+          {
+            "year": 2014,
+            "rank": 13,
+            "eci": 1.305
+          },
+          {
+            "year": 2015,
+            "rank": 13,
+            "eci": 1.344
+          },
+          {
+            "year": 2016,
+            "rank": 12,
+            "eci": 1.325
+          },
+          {
+            "year": 2017,
+            "rank": 15,
+            "eci": 1.267
+          },
+          {
+            "year": 2018,
+            "rank": 14,
+            "eci": 1.28
+          },
+          {
+            "year": 2019,
+            "rank": 14,
+            "eci": 1.294
+          },
+          {
+            "year": 2020,
+            "rank": 13,
+            "eci": 1.323
+          },
+          {
+            "year": 2021,
+            "rank": 15,
+            "eci": 1.274
+          },
+          {
+            "year": 2022,
+            "rank": 14,
+            "eci": 1.304
+          },
+          {
+            "year": 2023,
+            "rank": 15,
+            "eci": 1.232
+          },
+          {
+            "year": 2024,
+            "rank": 18,
+            "eci": 1.122
+          }
+        ]
+      },
+      {
+        "code": "CAN",
+        "name": "Canada",
+        "group": "resource-peer",
+        "rank2024": 35,
+        "rank1995": 17,
+        "eci2024": 0.78,
+        "rankSitc2024": 45,
+        "series": [
+          {
+            "year": 1995,
+            "rank": 17,
+            "eci": 1.148
+          },
+          {
+            "year": 1996,
+            "rank": 16,
+            "eci": 1.182
+          },
+          {
+            "year": 1997,
+            "rank": 16,
+            "eci": 1.171
+          },
+          {
+            "year": 1998,
+            "rank": 19,
+            "eci": 1.104
+          },
+          {
+            "year": 1999,
+            "rank": 20,
+            "eci": 1.065
+          },
+          {
+            "year": 2000,
+            "rank": 20,
+            "eci": 1.117
+          },
+          {
+            "year": 2001,
+            "rank": 23,
+            "eci": 1.065
+          },
+          {
+            "year": 2002,
+            "rank": 22,
+            "eci": 1.091
+          },
+          {
+            "year": 2003,
+            "rank": 23,
+            "eci": 1.096
+          },
+          {
+            "year": 2004,
+            "rank": 26,
+            "eci": 1.029
+          },
+          {
+            "year": 2005,
+            "rank": 25,
+            "eci": 1.002
+          },
+          {
+            "year": 2006,
+            "rank": 28,
+            "eci": 0.967
+          },
+          {
+            "year": 2007,
+            "rank": 29,
+            "eci": 0.944
+          },
+          {
+            "year": 2008,
+            "rank": 29,
+            "eci": 0.952
+          },
+          {
+            "year": 2009,
+            "rank": 28,
+            "eci": 0.971
+          },
+          {
+            "year": 2010,
+            "rank": 27,
+            "eci": 1.012
+          },
+          {
+            "year": 2011,
+            "rank": 27,
+            "eci": 1.048
+          },
+          {
+            "year": 2012,
+            "rank": 28,
+            "eci": 0.976
+          },
+          {
+            "year": 2013,
+            "rank": 27,
+            "eci": 0.966
+          },
+          {
+            "year": 2014,
+            "rank": 30,
+            "eci": 0.941
+          },
+          {
+            "year": 2015,
+            "rank": 30,
+            "eci": 0.953
+          },
+          {
+            "year": 2016,
+            "rank": 30,
+            "eci": 0.943
+          },
+          {
+            "year": 2017,
+            "rank": 30,
+            "eci": 0.938
+          },
+          {
+            "year": 2018,
+            "rank": 33,
+            "eci": 0.893
+          },
+          {
+            "year": 2019,
+            "rank": 33,
+            "eci": 0.916
+          },
+          {
+            "year": 2020,
+            "rank": 34,
+            "eci": 0.894
+          },
+          {
+            "year": 2021,
+            "rank": 34,
+            "eci": 0.858
+          },
+          {
+            "year": 2022,
+            "rank": 33,
+            "eci": 0.867
+          },
+          {
+            "year": 2023,
+            "rank": 34,
+            "eci": 0.826
+          },
+          {
+            "year": 2024,
+            "rank": 35,
+            "eci": 0.778
+          }
+        ]
+      },
+      {
+        "code": "NOR",
+        "name": "Norway",
+        "group": "resource-peer",
+        "rank2024": 40,
+        "rank1995": 12,
+        "eci2024": 0.73,
+        "rankSitc2024": 48,
+        "series": [
+          {
+            "year": 1995,
+            "rank": 12,
+            "eci": 1.244
+          },
+          {
+            "year": 1996,
+            "rank": 10,
+            "eci": 1.251
+          },
+          {
+            "year": 1997,
+            "rank": 13,
+            "eci": 1.203
+          },
+          {
+            "year": 1998,
+            "rank": 10,
+            "eci": 1.236
+          },
+          {
+            "year": 1999,
+            "rank": 13,
+            "eci": 1.213
+          },
+          {
+            "year": 2000,
+            "rank": 14,
+            "eci": 1.283
+          },
+          {
+            "year": 2001,
+            "rank": 15,
+            "eci": 1.233
+          },
+          {
+            "year": 2002,
+            "rank": 15,
+            "eci": 1.265
+          },
+          {
+            "year": 2003,
+            "rank": 15,
+            "eci": 1.282
+          },
+          {
+            "year": 2004,
+            "rank": 15,
+            "eci": 1.253
+          },
+          {
+            "year": 2005,
+            "rank": 16,
+            "eci": 1.187
+          },
+          {
+            "year": 2006,
+            "rank": 16,
+            "eci": 1.156
+          },
+          {
+            "year": 2007,
+            "rank": 19,
+            "eci": 1.139
+          },
+          {
+            "year": 2008,
+            "rank": 19,
+            "eci": 1.128
+          },
+          {
+            "year": 2009,
+            "rank": 18,
+            "eci": 1.151
+          },
+          {
+            "year": 2010,
+            "rank": 22,
+            "eci": 1.105
+          },
+          {
+            "year": 2011,
+            "rank": 19,
+            "eci": 1.182
+          },
+          {
+            "year": 2012,
+            "rank": 26,
+            "eci": 1.004
+          },
+          {
+            "year": 2013,
+            "rank": 26,
+            "eci": 0.995
+          },
+          {
+            "year": 2014,
+            "rank": 26,
+            "eci": 1.007
+          },
+          {
+            "year": 2015,
+            "rank": 25,
+            "eci": 1.054
+          },
+          {
+            "year": 2016,
+            "rank": 27,
+            "eci": 1.01
+          },
+          {
+            "year": 2017,
+            "rank": 31,
+            "eci": 0.937
+          },
+          {
+            "year": 2018,
+            "rank": 31,
+            "eci": 0.922
+          },
+          {
+            "year": 2019,
+            "rank": 29,
+            "eci": 0.962
+          },
+          {
+            "year": 2020,
+            "rank": 29,
+            "eci": 0.97
+          },
+          {
+            "year": 2021,
+            "rank": 35,
+            "eci": 0.854
+          },
+          {
+            "year": 2022,
+            "rank": 38,
+            "eci": 0.786
+          },
+          {
+            "year": 2023,
+            "rank": 41,
+            "eci": 0.732
+          },
+          {
+            "year": 2024,
+            "rank": 40,
+            "eci": 0.726
+          }
+        ]
+      },
+      {
+        "code": "NZL",
+        "name": "New Zealand",
+        "group": "resource-peer",
+        "rank2024": 49,
+        "rank1995": 40,
+        "eci2024": 0.52,
+        "rankSitc2024": 54,
+        "series": [
+          {
+            "year": 1995,
+            "rank": 40,
+            "eci": 0.666
+          },
+          {
+            "year": 1996,
+            "rank": 45,
+            "eci": 0.609
+          },
+          {
+            "year": 1997,
+            "rank": 40,
+            "eci": 0.625
+          },
+          {
+            "year": 1998,
+            "rank": 39,
+            "eci": 0.657
+          },
+          {
+            "year": 1999,
+            "rank": 38,
+            "eci": 0.634
+          },
+          {
+            "year": 2000,
+            "rank": 43,
+            "eci": 0.623
+          },
+          {
+            "year": 2001,
+            "rank": 43,
+            "eci": 0.61
+          },
+          {
+            "year": 2002,
+            "rank": 42,
+            "eci": 0.604
+          },
+          {
+            "year": 2003,
+            "rank": 42,
+            "eci": 0.615
+          },
+          {
+            "year": 2004,
+            "rank": 43,
+            "eci": 0.597
+          },
+          {
+            "year": 2005,
+            "rank": 44,
+            "eci": 0.623
+          },
+          {
+            "year": 2006,
+            "rank": 44,
+            "eci": 0.64
+          },
+          {
+            "year": 2007,
+            "rank": 49,
+            "eci": 0.58
+          },
+          {
+            "year": 2008,
+            "rank": 46,
+            "eci": 0.62
+          },
+          {
+            "year": 2009,
+            "rank": 47,
+            "eci": 0.54
+          },
+          {
+            "year": 2010,
+            "rank": 47,
+            "eci": 0.532
+          },
+          {
+            "year": 2011,
+            "rank": 49,
+            "eci": 0.565
+          },
+          {
+            "year": 2012,
+            "rank": 50,
+            "eci": 0.577
+          },
+          {
+            "year": 2013,
+            "rank": 51,
+            "eci": 0.557
+          },
+          {
+            "year": 2014,
+            "rank": 52,
+            "eci": 0.529
+          },
+          {
+            "year": 2015,
+            "rank": 52,
+            "eci": 0.504
+          },
+          {
+            "year": 2016,
+            "rank": 53,
+            "eci": 0.477
+          },
+          {
+            "year": 2017,
+            "rank": 52,
+            "eci": 0.484
+          },
+          {
+            "year": 2018,
+            "rank": 53,
+            "eci": 0.46
+          },
+          {
+            "year": 2019,
+            "rank": 53,
+            "eci": 0.472
+          },
+          {
+            "year": 2020,
+            "rank": 53,
+            "eci": 0.429
+          },
+          {
+            "year": 2021,
+            "rank": 53,
+            "eci": 0.439
+          },
+          {
+            "year": 2022,
+            "rank": 50,
+            "eci": 0.485
+          },
+          {
+            "year": 2023,
+            "rank": 51,
+            "eci": 0.473
+          },
+          {
+            "year": 2024,
+            "rank": 49,
+            "eci": 0.523
+          }
+        ]
+      },
+      {
+        "code": "MDA",
+        "name": "Moldova",
+        "group": "neighbour",
+        "rank2024": 72,
+        "rank1995": 54,
+        "eci2024": 0.2,
+        "rankSitc2024": 50,
+        "series": [
+          {
+            "year": 1995,
+            "rank": 54,
+            "eci": 0.404
+          },
+          {
+            "year": 1996,
+            "rank": 59,
+            "eci": 0.349
+          },
+          {
+            "year": 1997,
+            "rank": 69,
+            "eci": 0.195
+          },
+          {
+            "year": 1998,
+            "rank": 71,
+            "eci": 0.15
+          },
+          {
+            "year": 1999,
+            "rank": 73,
+            "eci": 0.083
+          },
+          {
+            "year": 2000,
+            "rank": 69,
+            "eci": 0.113
+          },
+          {
+            "year": 2001,
+            "rank": 73,
+            "eci": 0.028
+          },
+          {
+            "year": 2002,
+            "rank": 76,
+            "eci": -0.064
+          },
+          {
+            "year": 2003,
+            "rank": 75,
+            "eci": -0.021
+          },
+          {
+            "year": 2004,
+            "rank": 76,
+            "eci": -0.02
+          },
+          {
+            "year": 2005,
+            "rank": 77,
+            "eci": 0.013
+          },
+          {
+            "year": 2006,
+            "rank": 74,
+            "eci": 0.064
+          },
+          {
+            "year": 2007,
+            "rank": 70,
+            "eci": 0.146
+          },
+          {
+            "year": 2008,
+            "rank": 62,
+            "eci": 0.305
+          },
+          {
+            "year": 2009,
+            "rank": 76,
+            "eci": 0.058
+          },
+          {
+            "year": 2010,
+            "rank": 73,
+            "eci": -0.002
+          },
+          {
+            "year": 2011,
+            "rank": 71,
+            "eci": 0.026
+          },
+          {
+            "year": 2012,
+            "rank": 67,
+            "eci": 0.173
+          },
+          {
+            "year": 2013,
+            "rank": 67,
+            "eci": 0.149
+          },
+          {
+            "year": 2014,
+            "rank": 72,
+            "eci": -0.008
+          },
+          {
+            "year": 2015,
+            "rank": 75,
+            "eci": -0.078
+          },
+          {
+            "year": 2016,
+            "rank": 71,
+            "eci": -0.048
+          },
+          {
+            "year": 2017,
+            "rank": 72,
+            "eci": 0.019
+          },
+          {
+            "year": 2018,
+            "rank": 73,
+            "eci": -0.015
+          },
+          {
+            "year": 2019,
+            "rank": 75,
+            "eci": -0.034
+          },
+          {
+            "year": 2020,
+            "rank": 72,
+            "eci": 0.066
+          },
+          {
+            "year": 2021,
+            "rank": 71,
+            "eci": 0.048
+          },
+          {
+            "year": 2022,
+            "rank": 70,
+            "eci": 0.123
+          },
+          {
+            "year": 2023,
+            "rank": 65,
+            "eci": 0.183
+          },
+          {
+            "year": 2024,
+            "rank": 72,
+            "eci": 0.203
+          }
+        ]
+      },
+      {
+        "code": "AUS",
+        "name": "Australia",
+        "group": "aus",
+        "rank2024": 73,
+        "rank1995": 33,
+        "eci2024": 0.13,
+        "rankSitc2024": 89,
+        "series": [
+          {
+            "year": 1995,
+            "rank": 33,
+            "eci": 0.768
+          },
+          {
+            "year": 1996,
+            "rank": 35,
+            "eci": 0.762
+          },
+          {
+            "year": 1997,
+            "rank": 35,
+            "eci": 0.701
+          },
+          {
+            "year": 1998,
+            "rank": 40,
+            "eci": 0.654
+          },
+          {
+            "year": 1999,
+            "rank": 35,
+            "eci": 0.657
+          },
+          {
+            "year": 2000,
+            "rank": 42,
+            "eci": 0.652
+          },
+          {
+            "year": 2001,
+            "rank": 40,
+            "eci": 0.648
+          },
+          {
+            "year": 2002,
+            "rank": 38,
+            "eci": 0.643
+          },
+          {
+            "year": 2003,
+            "rank": 40,
+            "eci": 0.657
+          },
+          {
+            "year": 2004,
+            "rank": 44,
+            "eci": 0.594
+          },
+          {
+            "year": 2005,
+            "rank": 48,
+            "eci": 0.566
+          },
+          {
+            "year": 2006,
+            "rank": 48,
+            "eci": 0.565
+          },
+          {
+            "year": 2007,
+            "rank": 50,
+            "eci": 0.556
+          },
+          {
+            "year": 2008,
+            "rank": 52,
+            "eci": 0.471
+          },
+          {
+            "year": 2009,
+            "rank": 55,
+            "eci": 0.448
+          },
+          {
+            "year": 2010,
+            "rank": 59,
+            "eci": 0.328
+          },
+          {
+            "year": 2011,
+            "rank": 56,
+            "eci": 0.371
+          },
+          {
+            "year": 2012,
+            "rank": 60,
+            "eci": 0.35
+          },
+          {
+            "year": 2013,
+            "rank": 62,
+            "eci": 0.292
+          },
+          {
+            "year": 2014,
+            "rank": 65,
+            "eci": 0.252
+          },
+          {
+            "year": 2015,
+            "rank": 63,
+            "eci": 0.262
+          },
+          {
+            "year": 2016,
+            "rank": 61,
+            "eci": 0.241
+          },
+          {
+            "year": 2017,
+            "rank": 67,
+            "eci": 0.144
+          },
+          {
+            "year": 2018,
+            "rank": 65,
+            "eci": 0.151
+          },
+          {
+            "year": 2019,
+            "rank": 63,
+            "eci": 0.203
+          },
+          {
+            "year": 2020,
+            "rank": 63,
+            "eci": 0.21
+          },
+          {
+            "year": 2021,
+            "rank": 68,
+            "eci": 0.083
+          },
+          {
+            "year": 2022,
+            "rank": 71,
+            "eci": 0.108
+          },
+          {
+            "year": 2023,
+            "rank": 71,
+            "eci": 0.091
+          },
+          {
+            "year": 2024,
+            "rank": 73,
+            "eci": 0.131
+          }
+        ]
+      },
+      {
+        "code": "URY",
+        "name": "Uruguay",
+        "group": "neighbour",
+        "rank2024": 74,
+        "rank1995": 52,
+        "eci2024": 0.12,
+        "rankSitc2024": 82,
+        "series": [
+          {
+            "year": 1995,
+            "rank": 52,
+            "eci": 0.406
+          },
+          {
+            "year": 1996,
+            "rank": 71,
+            "eci": 0.142
+          },
+          {
+            "year": 1997,
+            "rank": 67,
+            "eci": 0.206
+          },
+          {
+            "year": 1998,
+            "rank": 70,
+            "eci": 0.252
+          },
+          {
+            "year": 1999,
+            "rank": 64,
+            "eci": 0.277
+          },
+          {
+            "year": 2000,
+            "rank": 62,
+            "eci": 0.262
+          },
+          {
+            "year": 2001,
+            "rank": 62,
+            "eci": 0.314
+          },
+          {
+            "year": 2002,
+            "rank": 63,
+            "eci": 0.254
+          },
+          {
+            "year": 2003,
+            "rank": 61,
+            "eci": 0.22
+          },
+          {
+            "year": 2004,
+            "rank": 67,
+            "eci": 0.154
+          },
+          {
+            "year": 2005,
+            "rank": 59,
+            "eci": 0.397
+          },
+          {
+            "year": 2006,
+            "rank": 66,
+            "eci": 0.233
+          },
+          {
+            "year": 2007,
+            "rank": 69,
+            "eci": 0.164
+          },
+          {
+            "year": 2008,
+            "rank": 63,
+            "eci": 0.276
+          },
+          {
+            "year": 2009,
+            "rank": 66,
+            "eci": 0.264
+          },
+          {
+            "year": 2010,
+            "rank": 66,
+            "eci": 0.206
+          },
+          {
+            "year": 2011,
+            "rank": 65,
+            "eci": 0.198
+          },
+          {
+            "year": 2012,
+            "rank": 68,
+            "eci": 0.169
+          },
+          {
+            "year": 2013,
+            "rank": 66,
+            "eci": 0.179
+          },
+          {
+            "year": 2014,
+            "rank": 66,
+            "eci": 0.237
+          },
+          {
+            "year": 2015,
+            "rank": 60,
+            "eci": 0.291
+          },
+          {
+            "year": 2016,
+            "rank": 64,
+            "eci": 0.217
+          },
+          {
+            "year": 2017,
+            "rank": 64,
+            "eci": 0.186
+          },
+          {
+            "year": 2018,
+            "rank": 75,
+            "eci": -0.026
+          },
+          {
+            "year": 2019,
+            "rank": 78,
+            "eci": -0.086
+          },
+          {
+            "year": 2020,
+            "rank": 82,
+            "eci": -0.164
+          },
+          {
+            "year": 2021,
+            "rank": 76,
+            "eci": -0.049
+          },
+          {
+            "year": 2022,
+            "rank": 77,
+            "eci": -0.049
+          },
+          {
+            "year": 2023,
+            "rank": 76,
+            "eci": 0.021
+          },
+          {
+            "year": 2024,
+            "rank": 74,
+            "eci": 0.122
+          }
+        ]
+      },
+      {
+        "code": "CHL",
+        "name": "Chile",
+        "group": "resource-peer",
+        "rank2024": 84,
+        "rank1995": 70,
+        "eci2024": -0.04,
+        "rankSitc2024": 86,
+        "series": [
+          {
+            "year": 1995,
+            "rank": 70,
+            "eci": 0.095
+          },
+          {
+            "year": 1996,
+            "rank": 68,
+            "eci": 0.222
+          },
+          {
+            "year": 1997,
+            "rank": 70,
+            "eci": 0.195
+          },
+          {
+            "year": 1998,
+            "rank": 69,
+            "eci": 0.268
+          },
+          {
+            "year": 1999,
+            "rank": 67,
+            "eci": 0.214
+          },
+          {
+            "year": 2000,
+            "rank": 67,
+            "eci": 0.191
+          },
+          {
+            "year": 2001,
+            "rank": 69,
+            "eci": 0.12
+          },
+          {
+            "year": 2002,
+            "rank": 71,
+            "eci": 0.03
+          },
+          {
+            "year": 2003,
+            "rank": 64,
+            "eci": 0.181
+          },
+          {
+            "year": 2004,
+            "rank": 70,
+            "eci": 0.083
+          },
+          {
+            "year": 2005,
+            "rank": 73,
+            "eci": 0.048
+          },
+          {
+            "year": 2006,
+            "rank": 73,
+            "eci": 0.074
+          },
+          {
+            "year": 2007,
+            "rank": 74,
+            "eci": -0.058
+          },
+          {
+            "year": 2008,
+            "rank": 73,
+            "eci": 0.07
+          },
+          {
+            "year": 2009,
+            "rank": 78,
+            "eci": 0.004
+          },
+          {
+            "year": 2010,
+            "rank": 75,
+            "eci": -0.049
+          },
+          {
+            "year": 2011,
+            "rank": 69,
+            "eci": 0.03
+          },
+          {
+            "year": 2012,
+            "rank": 70,
+            "eci": 0.075
+          },
+          {
+            "year": 2013,
+            "rank": 71,
+            "eci": 0.062
+          },
+          {
+            "year": 2014,
+            "rank": 71,
+            "eci": 0.007
+          },
+          {
+            "year": 2015,
+            "rank": 74,
+            "eci": -0.066
+          },
+          {
+            "year": 2016,
+            "rank": 78,
+            "eci": -0.147
+          },
+          {
+            "year": 2017,
+            "rank": 75,
+            "eci": -0.062
+          },
+          {
+            "year": 2018,
+            "rank": 79,
+            "eci": -0.079
+          },
+          {
+            "year": 2019,
+            "rank": 76,
+            "eci": -0.059
+          },
+          {
+            "year": 2020,
+            "rank": 81,
+            "eci": -0.16
+          },
+          {
+            "year": 2021,
+            "rank": 82,
+            "eci": -0.198
+          },
+          {
+            "year": 2022,
+            "rank": 82,
+            "eci": -0.163
+          },
+          {
+            "year": 2023,
+            "rank": 85,
+            "eci": -0.137
+          },
+          {
+            "year": 2024,
+            "rank": 84,
+            "eci": -0.045
+          }
+        ]
+      },
+      {
+        "code": "PAK",
+        "name": "Pakistan",
+        "group": "neighbour",
+        "rank2024": 89,
+        "rank1995": 98,
+        "eci2024": -0.23,
+        "rankSitc2024": 88,
+        "series": [
+          {
+            "year": 1995,
+            "rank": 98,
+            "eci": -0.564
+          },
+          {
+            "year": 1996,
+            "rank": 98,
+            "eci": -0.594
+          },
+          {
+            "year": 1997,
+            "rank": 96,
+            "eci": -0.467
+          },
+          {
+            "year": 1998,
+            "rank": 92,
+            "eci": -0.525
+          },
+          {
+            "year": 1999,
+            "rank": 94,
+            "eci": -0.495
+          },
+          {
+            "year": 2000,
+            "rank": 101,
+            "eci": -0.52
+          },
+          {
+            "year": 2001,
+            "rank": 96,
+            "eci": -0.443
+          },
+          {
+            "year": 2002,
+            "rank": 99,
+            "eci": -0.464
+          },
+          {
+            "year": 2003,
+            "rank": 95,
+            "eci": -0.482
+          },
+          {
+            "year": 2004,
+            "rank": 94,
+            "eci": -0.44
+          },
+          {
+            "year": 2005,
+            "rank": 93,
+            "eci": -0.318
+          },
+          {
+            "year": 2006,
+            "rank": 90,
+            "eci": -0.287
+          },
+          {
+            "year": 2007,
+            "rank": 93,
+            "eci": -0.354
+          },
+          {
+            "year": 2008,
+            "rank": 89,
+            "eci": -0.27
+          },
+          {
+            "year": 2009,
+            "rank": 94,
+            "eci": -0.41
+          },
+          {
+            "year": 2010,
+            "rank": 94,
+            "eci": -0.504
+          },
+          {
+            "year": 2011,
+            "rank": 97,
+            "eci": -0.613
+          },
+          {
+            "year": 2012,
+            "rank": 95,
+            "eci": -0.478
+          },
+          {
+            "year": 2013,
+            "rank": 97,
+            "eci": -0.512
+          },
+          {
+            "year": 2014,
+            "rank": 92,
+            "eci": -0.436
+          },
+          {
+            "year": 2015,
+            "rank": 91,
+            "eci": -0.479
+          },
+          {
+            "year": 2016,
+            "rank": 96,
+            "eci": -0.49
+          },
+          {
+            "year": 2017,
+            "rank": 95,
+            "eci": -0.454
+          },
+          {
+            "year": 2018,
+            "rank": 93,
+            "eci": -0.445
+          },
+          {
+            "year": 2019,
+            "rank": 93,
+            "eci": -0.498
+          },
+          {
+            "year": 2020,
+            "rank": 92,
+            "eci": -0.43
+          },
+          {
+            "year": 2021,
+            "rank": 91,
+            "eci": -0.423
+          },
+          {
+            "year": 2022,
+            "rank": 93,
+            "eci": -0.402
+          },
+          {
+            "year": 2023,
+            "rank": 90,
+            "eci": -0.391
+          },
+          {
+            "year": 2024,
+            "rank": 89,
+            "eci": -0.233
+          }
+        ]
+      }
+    ],
+    "note": "Harvard Growth Lab Atlas of Economic Complexity (HS92 continuous methodology, 1995–2024; 145 countries). Lower rank = more complex exports."
+  },
+  "smallBusiness": {
+    "cabeeGrowthFy26": [
+      {
+        "id": "non-employing",
+        "label": "Non-employing (sole traders / trusts)",
+        "growthPct": 4.8,
+        "netChange": 83105,
+        "total": 1818575,
+        "shareOfGrowthPct": 97.6
+      },
+      {
+        "id": "micro-1-4",
+        "label": "1–4 employees",
+        "growthPct": 0.1,
+        "netChange": 730,
+        "total": 689600,
+        "shareOfGrowthPct": 0.9
+      },
+      {
+        "id": "small-5-19",
+        "label": "5–19 employees",
+        "growthPct": 0.3,
+        "netChange": 783,
+        "total": 232912,
+        "shareOfGrowthPct": 0.9
+      }
+    ],
+    "shrankToNonEmployingFy26": 28127,
+    "gdpShare": {
+      "y2006": 40,
+      "y2025": 33
+    },
+    "employmentShare": {
+      "y2006": 53,
+      "y2025": 42
+    },
+    "smeCollateral": {
+      "securedPct": 95,
+      "residentialBackedPct": 50,
+      "unsecuredPct": 5,
+      "unsecuredRatePenaltyBps": 300
+    },
+    "housingToGdp": [
+      {
+        "country": "Australia",
+        "ratio": 4.1,
+        "note": "ABS $12.16T all residential dwellings vs ~$3.0T GDP (Sep 2026)"
+      },
+      {
+        "country": "United Kingdom",
+        "ratio": 2.9,
+        "note": "Savills £9.18T total UK housing stock vs £3.1T GDP"
+      },
+      {
+        "country": "Canada",
+        "ratio": 2.8,
+        "note": "StatsCan ~C$8.5T residential real estate vs ~C$3.1T GDP"
+      },
+      {
+        "country": "United States",
+        "ratio": 1.7,
+        "note": "Fed Z.1 $49.8T owner-occ (1.53×) + ~$6T multifamily/investor ≈ 1.7× GDP"
+      }
+    ]
   }
 }

@@ -12,13 +12,13 @@
 	let showData = $state(false);
 
 	const PEER_META = [
-		{ code: 'AUS', label: 'Australia', color: '#1e40af' },
-		{ code: 'USA', label: 'United States', color: '#059669' },
+		{ code: 'AUS', label: 'Australia', color: '#e3120b' },
+		{ code: 'USA', label: 'United States', color: '#076fa1' },
 		{ code: 'GBR', label: 'United Kingdom', color: '#d97706' },
-		{ code: 'CAN', label: 'Canada', color: '#dc2626' },
+		{ code: 'CAN', label: 'Canada', color: '#0d9488' },
 		{ code: 'NZL', label: 'New Zealand', color: '#7c3aed' },
 		{ code: 'JPN', label: 'Japan', color: '#0891b2' },
-		{ code: 'DEU', label: 'Germany', color: '#57534e' }
+		{ code: 'DEU', label: 'Germany', color: '#78716c' }
 	] as const;
 
 	type PeerCode = (typeof PEER_META)[number]['code'];
@@ -152,27 +152,32 @@
 	}
 </script>
 
-<div class="not-prose my-6 rounded-xl border border-stone-200 bg-white p-4 sm:p-5">
-	<div class="flex flex-wrap items-baseline justify-between gap-2">
-		<div>
-			<div class="text-base font-semibold text-stone-900">
+<figure class="not-prose my-8 border-t border-stone-300 bg-white pt-0 pb-4">
+	<!-- Economist-style crimson editorial tab -->
+	<div class="mb-3 h-1.5 w-9 bg-[#e3120b]"></div>
+
+	<div class="flex flex-wrap items-start justify-between gap-2">
+		<div class="max-w-xl">
+			<div class="text-[17px] font-bold leading-snug tracking-tight text-stone-950">
 				{#if mode === 'oecd'}
-					OECD Price-to-Income Index — rich-country comparison (1990–2026)
+					Australia kept climbing years after peer housing bubbles turned down
+				{:else if mode === 'sydney'}
+					Sydney peaked above 14× income — inside 1990 bubble Tokyo territory
 				{:else}
-					Looking backwards: {mode === 'aus' ? 'Australia' : 'Sydney (implied)'} price-to-income multiple (1980–2026)
+					Even after 2026's pullback, Australia sits at double the US multiple
 				{/if}
 			</div>
 			<p class="mt-0.5 text-xs text-stone-500">
 				{#if mode === 'oecd'}
-					Raw un-anchored OECD HPI_YDH index (2015 = 100). Shows change over time, not absolute multiple.
+					OECD Analytical House Prices price-to-income index (2015 = 100) · 1990–2026-Q3
 				{:else}
-					Quarterly OECD HPI_YDH index anchored to Demographia 2026 (Q3 2025: Australia 9.9×, Sydney 14.0×).
+					Implied {mode === 'aus' ? 'Australia' : 'Sydney'} price-to-income multiple (OECD HPI_YDH scaled to Demographia 2026 Q3-2025) · 1980–2026-Q3
 				{/if}
 			</p>
 		</div>
 
 		<!-- Dataset / view switcher -->
-		<div class="flex items-center gap-0.5 rounded-md border border-stone-200 bg-stone-50 p-0.5 text-xs">
+		<div class="flex items-center gap-0.5 rounded border border-stone-200 bg-stone-50 p-0.5 text-xs">
 			<button
 				type="button"
 				onclick={() => (mode = 'aus')}
@@ -332,7 +337,7 @@
 						key: 'multiple',
 						label: mode === 'aus' ? 'Australia' : 'Sydney',
 						value: 'multiple',
-						color: '#1e40af'
+						color: '#076fa1'
 					}
 				]}
 				seriesLayout="overlap"
@@ -415,83 +420,85 @@
 	{/if}
 
 	<!-- Inspect underlying data / CSV download bar -->
-	<div class="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-stone-100 pt-2.5 text-[11px] text-stone-500">
-		<span>
-			Source: OECD Analytical House Prices (<code class="font-mono">HPI_YDH</code>){mode === 'oecd' ? '' : ' + Demographia 2026 anchor'}.
-		</span>
-		<div class="flex items-center gap-2">
-			<button
-				type="button"
-				onclick={downloadCsv}
-				class="rounded border border-stone-200 px-2 py-0.5 text-stone-600 hover:bg-stone-50 hover:text-stone-900"
-			>
-				Download CSV
-			</button>
-			<button
-				type="button"
-				onclick={() => (showData = !showData)}
-				aria-expanded={showData}
-				class="rounded border border-stone-200 px-2 py-0.5 font-medium text-stone-700 hover:bg-stone-50"
-			>
-				{showData ? 'Hide data' : 'Inspect data'}
-			</button>
-		</div>
-	</div>
-
-	{#if showData}
-		<div class="mt-3 rounded-lg border border-stone-200 bg-stone-50/50">
-			{#if mode !== 'oecd'}
-				<div class="border-b border-stone-200 px-3 py-1.5 text-[11px] text-stone-500">
-					Formula: <code class="font-mono text-stone-700">implied_multiple = (oecd_index / 121.57) × {mode === 'sydney' ? '14.0' : '9.9'}</code> (anchored at 2025-Q3). Showing newest first ({history.australia.length} quarters).
-				</div>
-			{/if}
-			<div class="max-h-56 overflow-auto">
-				{#if mode === 'oecd'}
-					<table class="w-full border-collapse text-left font-mono text-[11px]">
-						<thead class="sticky top-0 bg-stone-100 text-stone-600">
-							<tr>
-								<th class="px-2.5 py-1.5 font-semibold">Quarter</th>
-								{#each activePeerMeta as p (p.code)}
-									<th class="px-2.5 py-1.5 text-right font-semibold">{p.code}</th>
-								{/each}
-							</tr>
-						</thead>
-						<tbody class="divide-y divide-stone-100 bg-white text-stone-700">
-							{#each [...oecdRows].reverse().slice(0, 60) as row (row.period)}
-								<tr>
-									<td class="px-2.5 py-1">{row.period}</td>
-									{#each activePeerMeta as p (p.code)}
-										<td class="px-2.5 py-1 text-right">
-											{typeof row[p.code] === 'number' ? row[p.code]?.toFixed(1) : '—'}
-										</td>
-									{/each}
-								</tr>
-							{/each}
-						</tbody>
-					</table>
-				{:else}
-					<table class="w-full border-collapse text-left font-mono text-[11px]">
-						<thead class="sticky top-0 bg-stone-100 text-stone-600">
-							<tr>
-								<th class="px-2.5 py-1.5 font-semibold">Quarter</th>
-								<th class="px-2.5 py-1.5 text-right font-semibold">OECD (2015=100)</th>
-								<th class="px-2.5 py-1.5 text-right font-semibold">Aus (×)</th>
-								<th class="px-2.5 py-1.5 text-right font-semibold">Sydney (×)</th>
-							</tr>
-						</thead>
-						<tbody class="divide-y divide-stone-100 bg-white text-stone-700">
-							{#each [...history.australia].reverse().slice(0, 60) as pt (pt.period)}
-								<tr>
-									<td class="px-2.5 py-1">{pt.period}</td>
-									<td class="px-2.5 py-1 text-right">{pt.oecdIndex.toFixed(1)}</td>
-									<td class="px-2.5 py-1 text-right font-medium text-blue-800">{pt.ausMultiple.toFixed(2)}×</td>
-									<td class="px-2.5 py-1 text-right">{pt.sydneyMultiple.toFixed(2)}×</td>
-								</tr>
-							{/each}
-						</tbody>
-					</table>
-				{/if}
+	<figcaption class="mt-3 border-t border-stone-200 pt-2 text-[11px] text-stone-500">
+		<div class="flex flex-wrap items-center justify-between gap-2">
+			<span>
+				Source: OECD Analytical House Prices (<code class="font-mono">HPI_YDH</code>){mode === 'oecd' ? '' : '; Demographia 2026 anchor'}.
+			</span>
+			<div class="flex items-center gap-2">
+				<button
+					type="button"
+					onclick={downloadCsv}
+					class="rounded border border-stone-200 px-2 py-0.5 text-stone-600 hover:bg-stone-50 hover:text-stone-900"
+				>
+					Download CSV
+				</button>
+				<button
+					type="button"
+					onclick={() => (showData = !showData)}
+					aria-expanded={showData}
+					class="rounded border border-stone-200 px-2 py-0.5 font-medium text-stone-700 hover:bg-stone-50"
+				>
+					{showData ? 'Hide data' : 'Inspect data'}
+				</button>
 			</div>
 		</div>
-	{/if}
-</div>
+
+		{#if showData}
+			<div class="mt-3 rounded-lg border border-stone-200 bg-stone-50/50">
+				{#if mode !== 'oecd'}
+					<div class="border-b border-stone-200 px-3 py-1.5 text-[11px] text-stone-500">
+						Formula: <code class="font-mono text-stone-700">implied_multiple = (oecd_index / 121.57) × {mode === 'sydney' ? '14.0' : '9.9'}</code> (anchored at 2025-Q3). Showing newest first ({history.australia.length} quarters).
+					</div>
+				{/if}
+				<div class="max-h-56 overflow-auto">
+					{#if mode === 'oecd'}
+						<table class="w-full border-collapse text-left font-mono text-[11px]">
+							<thead class="sticky top-0 bg-stone-100 text-stone-600">
+								<tr>
+									<th class="px-2.5 py-1.5 font-semibold">Quarter</th>
+									{#each activePeerMeta as p (p.code)}
+										<th class="px-2.5 py-1.5 text-right font-semibold">{p.code}</th>
+									{/each}
+								</tr>
+							</thead>
+							<tbody class="divide-y divide-stone-100 bg-white text-stone-700">
+								{#each [...oecdRows].reverse().slice(0, 60) as row (row.period)}
+									<tr>
+										<td class="px-2.5 py-1">{row.period}</td>
+										{#each activePeerMeta as p (p.code)}
+											<td class="px-2.5 py-1 text-right">
+												{typeof row[p.code] === 'number' ? row[p.code]?.toFixed(1) : '—'}
+											</td>
+										{/each}
+									</tr>
+								{/each}
+							</tbody>
+						</table>
+					{:else}
+						<table class="w-full border-collapse text-left font-mono text-[11px]">
+							<thead class="sticky top-0 bg-stone-100 text-stone-600">
+								<tr>
+									<th class="px-2.5 py-1.5 font-semibold">Quarter</th>
+									<th class="px-2.5 py-1.5 text-right font-semibold">OECD (2015=100)</th>
+									<th class="px-2.5 py-1.5 text-right font-semibold">Aus (×)</th>
+									<th class="px-2.5 py-1.5 text-right font-semibold">Sydney (×)</th>
+								</tr>
+							</thead>
+							<tbody class="divide-y divide-stone-100 bg-white text-stone-700">
+								{#each [...history.australia].reverse().slice(0, 60) as pt (pt.period)}
+									<tr>
+										<td class="px-2.5 py-1">{pt.period}</td>
+										<td class="px-2.5 py-1 text-right">{pt.oecdIndex.toFixed(1)}</td>
+										<td class="px-2.5 py-1 text-right font-medium text-[#076fa1]">{pt.ausMultiple.toFixed(2)}×</td>
+										<td class="px-2.5 py-1 text-right">{pt.sydneyMultiple.toFixed(2)}×</td>
+									</tr>
+								{/each}
+							</tbody>
+						</table>
+					{/if}
+				</div>
+			</div>
+		{/if}
+	</figcaption>
+</figure>
