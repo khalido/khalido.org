@@ -2,7 +2,7 @@
 	"extends": "$app/tsconfig",
 	"compilerOptions": {
 		"strict": true,
-		"types": ["$app/types", "node", "./worker-configuration.d.ts"]
+		"types": ["$app/types", "node", "./.cloudflare/types/index.d.ts"]
 	},
-	"include": ["src", "content/**/*.svelte", "vite.config.ts", "prettier.config.js", "eslint.config.js"]
+	"include": ["src", "content/**/*.svelte", "vite.config.ts", "cloudflare.config.ts", "prettier.config.js", "eslint.config.js"]
 }

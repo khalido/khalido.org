@@ -1,6 +1,6 @@
 /**
  * Fetches live market quotes + news headlines via yahoo-finance2 and writes
- * to public/data/market/market.json. Generic: add any Yahoo Finance symbol
+ * to static/data/market/market.json. Generic: add any Yahoo Finance symbol
  * (futures, stocks, ETFs, FX) to SYMBOLS and any search topic to NEWS_TOPICS.
  *
  * Usage:
@@ -17,7 +17,7 @@ import { fileURLToPath } from "node:url";
 import YahooFinance from "yahoo-finance2";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
-const DATA_DIR = join(__dirname, "..", "public", "data", "market");
+const DATA_DIR = join(__dirname, "..", "static", "data", "market");
 
 const SYMBOLS: { symbol: string; label: string }[] = [
   { symbol: "CL=F", label: "WTI Crude Oil" },

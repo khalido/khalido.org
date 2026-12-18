@@ -1,5 +1,5 @@
 /**
- * Fetches oil/energy news from RSS feeds and writes to public/data/oil/news.json.
+ * Fetches oil/energy news from RSS feeds and writes to static/data/oil/news.json.
  *
  * Usage:
  *   npx tsx scripts/fetch-oil-news.ts
@@ -18,7 +18,7 @@ import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
-const DATA_DIR = join(__dirname, "..", "public", "data", "oil");
+const DATA_DIR = join(__dirname, "..", "static", "data", "oil");
 
 interface Article {
   title: string;
