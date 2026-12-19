@@ -4,6 +4,7 @@ import {
 	postsCollection,
 	recipesCollection
 } from '#lib/content.config.ts';
+import { PUBLIC_TOOLS } from '#lib/tools.ts';
 import { renderMarkdown, type Heading, type MarkdownSegment } from './markdown.ts';
 
 export type Drawer = 'posts' | 'notes' | 'books' | 'recipes';
@@ -21,9 +22,11 @@ export interface ContentEntry {
 	date: string;
 	updated?: string;
 	summary?: string;
+	note?: string;
 	excerpt: string;
 	tags: string[];
 	draft: boolean;
+	unlisted?: boolean;
 	readingMinutes: number;
 	link?: string;
 	via?: string;
@@ -101,9 +104,11 @@ function collectAll(includeDrafts: boolean): ContentEntry[] {
 			date: doc.data.date,
 			updated: doc.data.updated,
 			summary: doc.data.summary,
+			note: doc.data.note,
 			excerpt: doc.data.summary ?? doc.excerpt,
 			tags: doc.data.tags,
 			draft: doc.data.draft,
+			unlisted: doc.data.unlisted,
 			readingMinutes: doc.readingMinutes,
 			rawMarkdown: doc.raw,
 			bodyMarkdown: doc.body
@@ -123,9 +128,11 @@ function collectAll(includeDrafts: boolean): ContentEntry[] {
 		date: doc.data.date,
 		updated: doc.data.updated,
 		summary: doc.data.summary,
+		note: doc.data.note,
 		excerpt: doc.data.summary ?? doc.excerpt,
 		tags: doc.data.tags,
 		draft: doc.data.draft,
+		unlisted: doc.data.unlisted,
 		readingMinutes: doc.readingMinutes,
 		link: doc.data.link,
 		via: doc.data.via,
@@ -148,9 +155,12 @@ function collectAll(includeDrafts: boolean): ContentEntry[] {
 		date: doc.data.date,
 		updated: doc.data.updated,
 		summary: doc.data.summary,
+		note: doc.data.note,
 		excerpt: doc.data.summary ?? doc.excerpt,
 		tags: doc.tags,
 		draft: doc.data.draft,
+		unlisted: doc.data.unlisted,
+		link: doc.data.link,
 		readingMinutes: doc.readingMinutes,
 		bookAuthor: doc.data.author,
 		rating: doc.data.rating,
@@ -170,9 +180,11 @@ function collectAll(includeDrafts: boolean): ContentEntry[] {
 		date: doc.data.date,
 		updated: doc.data.updated,
 		summary: doc.data.summary,
+		note: doc.data.note,
 		excerpt: doc.data.summary ?? doc.excerpt,
 		tags: doc.tags,
 		draft: doc.data.draft,
+		unlisted: doc.data.unlisted,
 		readingMinutes: doc.readingMinutes,
 		rawMarkdown: doc.raw,
 		bodyMarkdown: doc.body
@@ -183,17 +195,22 @@ function collectAll(includeDrafts: boolean): ContentEntry[] {
 
 export function getAllEntries({
 	drawer,
-	includeDrafts = false
-}: { drawer?: Drawer; includeDrafts?: boolean } = {}): ContentEntry[] {
-	const all = collectAll(includeDrafts);
+	includeDrafts = false,
+	includeUnlisted = false
+}: { drawer?: Drawer; includeDrafts?: boolean; includeUnlisted?: boolean } = {}): ContentEntry[] {
+	const all = collectAll(includeDrafts).filter((e) => includeUnlisted || !e.unlisted);
 	return drawer ? all.filter((e) => e.drawer === drawer) : all;
 }
 
 export function getDrawerEntries(
 	drawer: Drawer,
-	opts?: { includeDrafts?: boolean }
+	opts?: { includeDrafts?: boolean; includeUnlisted?: boolean }
 ): ContentEntry[] {
-	return getAllEntries({ drawer, includeDrafts: opts?.includeDrafts });
+	return getAllEntries({
+		drawer,
+		includeDrafts: opts?.includeDrafts,
+		includeUnlisted: opts?.includeUnlisted
+	});
 }
 
 function stripRawMarkdown(entry: ContentEntry): Omit<ContentEntry, 'rawMarkdown' | 'bodyMarkdown'> {
@@ -204,11 +221,12 @@ function stripRawMarkdown(entry: ContentEntry): Omit<ContentEntry, 'rawMarkdown'
 export async function getRenderedEntry(
 	drawer: Drawer,
 	slug: string,
-	opts?: { includeDrafts?: boolean }
+	opts?: { includeDrafts?: boolean; includeUnlisted?: boolean }
 ): Promise<RenderedContent | null> {
-	const entry = getDrawerEntries(drawer, opts).find(
-		(e) => e.slug === slug && !e.isInteractiveRoute
-	);
+	const entry = getDrawerEntries(drawer, {
+		includeDrafts: opts?.includeDrafts,
+		includeUnlisted: opts?.includeUnlisted ?? true
+	}).find((e) => e.slug === slug && !e.isInteractiveRoute);
 	if (!entry) return null;
 	const { html, headings, segments } = await renderMarkdown(entry.bodyMarkdown);
 	const hasEmbeds = segments.some((s) => s.type === 'embed');
@@ -234,6 +252,11 @@ export function getAllTags(): Array<{ tag: string; count: number }> {
 	const counts = new Map<string, number>();
 	for (const entry of getAllEntries()) {
 		for (const tag of entry.tags) {
+			counts.set(tag, (counts.get(tag) ?? 0) + 1);
+		}
+	}
+	for (const tool of PUBLIC_TOOLS) {
+		for (const tag of tool.tags) {
 			counts.set(tag, (counts.get(tag) ?? 0) + 1);
 		}
 	}

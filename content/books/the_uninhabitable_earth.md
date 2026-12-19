@@ -7,7 +7,7 @@ author: David Wallace-Wells
 tags:
   - books
   - nonfiction
-  - climate change
+  - climate-change
 ---
 
 It's a awesome political, economical and yes, climate overview of the planet and where its headed. Too much of future looking literature really holds its tongue. This is a no holds barred overview.

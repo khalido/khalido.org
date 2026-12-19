@@ -1,10 +1,21 @@
 import { z } from 'zod';
 import { defineCollection, isoDateSchema } from '#lib/content-kit/index.ts';
 
+function normalizeTag(tag: string): string {
+	return tag
+		.trim()
+		.normalize('NFKD')
+		.replace(/[\u0300-\u036f]/g, '')
+		.toLowerCase()
+		.replace(/[^a-z0-9-]+/g, '-')
+		.replace(/-+/g, '-')
+		.replace(/^-|-$/g, '');
+}
+
 const tagsSchema = z
 	.array(z.string().trim().min(1))
 	.default([])
-	.transform((list) => [...new Set(list)]);
+	.transform((list) => [...new Set(list.map(normalizeTag).filter(Boolean))]);
 
 function hostnameLabel(url: string): string {
 	try {
@@ -35,8 +46,10 @@ export const postsCollection = defineCollection({
 		date: isoDateSchema,
 		updated: isoDateSchema.optional(),
 		summary: z.string().trim().min(1).optional(),
+		note: z.string().trim().min(1).optional(),
 		tags: tagsSchema,
 		draft: z.boolean().default(false),
+		unlisted: z.boolean().default(false),
 		toc: z.boolean().optional(),
 		image: z.string().trim().optional()
 	}),
@@ -55,8 +68,10 @@ export const notesCollection = defineCollection({
 		date: isoDateSchema,
 		updated: isoDateSchema.optional(),
 		summary: z.string().trim().min(1).optional(),
+		note: z.string().trim().min(1).optional(),
 		tags: tagsSchema,
 		draft: z.boolean().default(false),
+		unlisted: z.boolean().default(false),
 		link: z.string().trim().url().optional(),
 		via: z.string().trim().url().optional(),
 		viaTitle: z.string().trim().optional(),
@@ -91,8 +106,11 @@ export const booksCollection = defineCollection({
 		rating: z.number().min(0).max(5).optional(),
 		isbn: z.union([z.string(), z.number()]).optional(),
 		summary: z.string().trim().min(1).optional(),
+		note: z.string().trim().min(1).optional(),
+		link: z.string().trim().url().optional(),
 		tags: tagsSchema,
-		draft: z.boolean().default(false)
+		draft: z.boolean().default(false),
+		unlisted: z.boolean().default(false)
 	}),
 	transform: (doc) => ({
 		tags: doc.data.tags.includes('books') ? doc.data.tags : [...doc.data.tags, 'books']
@@ -112,8 +130,10 @@ export const recipesCollection = defineCollection({
 		date: isoDateSchema,
 		updated: isoDateSchema.optional(),
 		summary: z.string().trim().min(1).optional(),
+		note: z.string().trim().min(1).optional(),
 		tags: tagsSchema,
-		draft: z.boolean().default(false)
+		draft: z.boolean().default(false),
+		unlisted: z.boolean().default(false)
 	}),
 	transform: (doc) => ({
 		tags: doc.data.tags.includes('recipes') ? doc.data.tags : [...doc.data.tags, 'recipes']

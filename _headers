@@ -3,3 +3,10 @@
 
 /_app/immutable/workers/*
   Referrer-Policy: no-referrer
+
+/feed.json
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=3600
+
+/search-index.json
+  Cache-Control: public, max-age=3600
