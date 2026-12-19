@@ -2,13 +2,17 @@ import type { EmbedLoader } from '#lib/content-kit/types.ts';
 
 /**
  * Global Svelte components usable in any `.md` post via standard MDX/MDsveX PascalCase tags
- * (e.g. `<QuickChart ... />`, `<OilPriceChart />`) or runnable fences (```` ```js run ````).
+ * (e.g. `<Chart ... />`, `<YouTube id="..." />`) or runnable fences (```` ```js run ````).
  * Every entry is lazy-imported so regular markdown posts pay zero JS bundle cost.
+ *
+ * Route-specific components (like `OilPriceChart.svelte`) are imported directly by their
+ * own route instead of living here.
  */
 export const GLOBAL_EMBEDS: Record<string, EmbedLoader> = {
 	CodeRunner: () => import('./CodeRunner.svelte'),
-	OilPriceChart: () => import('./OilPriceChart.svelte'),
-	QuickChart: () => import('./QuickChart.svelte')
+	Chart: () => import('./QuickChart.svelte'),
+	QuickChart: () => import('./QuickChart.svelte'),
+	YouTube: () => import('./YouTube.svelte')
 };
 
 /**
@@ -16,9 +20,14 @@ export const GLOBAL_EMBEDS: Record<string, EmbedLoader> = {
  *   content/posts/aus-housing-income/index.md
  *   content/posts/aus-housing-income/_IncomeHouseMatrix.svelte  (or IncomeHouseMatrix.svelte)
  *
- * Vite code-splits each colocated `.svelte` file into its own chunk automatically.
+ * Draft post folders are excluded in production builds so unpublished charts/data
+ * don't leak into public `_app/immutable/chunks/`. Remove a folder's negation when publishing.
  */
-const colocatedModules = import.meta.glob('/content/**/*.svelte') as Record<string, EmbedLoader>;
+const colocatedModules = (
+	import.meta.env.DEV
+		? import.meta.glob('/content/**/*.svelte')
+		: import.meta.glob(['/content/**/*.svelte', '!/content/posts/aus-housing-income/*.svelte'])
+) as Record<string, EmbedLoader>;
 
 /**
  * Resolve a PascalCase component name for a given markdown document:

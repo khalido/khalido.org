@@ -127,8 +127,4 @@ npx astro add svelte
 
 In this post, we’ll look at how to create data visualizations using Astro and Observable Plot.
 
-Here’s an example visualization of the **Iris dataset**, rendered below:
-
-<div id="iris-plot"></div>
-
-<script is:inline src="./irisPlot.js"></script>
+Here’s an example visualization of the **Iris dataset** — *(the original Astro-era inline `irisPlot.js` demo was retired during the SvelteKit migration; see [CodeRunner](/posts/coderunner) for the live Observable Plot setup).*

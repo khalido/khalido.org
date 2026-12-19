@@ -6,7 +6,7 @@ import type { EntryGenerator, PageServerLoad } from './$types';
 export const prerender = true;
 
 export const entries: EntryGenerator = () => {
-	return getDrawerEntries('posts')
+	return getDrawerEntries('posts', { includeUnlisted: true })
 		.filter((p) => !p.isInteractiveRoute)
 		.map((p) => ({ slug: p.slug }));
 };

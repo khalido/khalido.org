@@ -23,10 +23,15 @@ export interface MarkdownRendererOptions {
 	 */
 	runnableCodeBlocks?: boolean;
 	/**
-	 * Parse standalone PascalCase MDX/MDsveX component tags (e.g. `<OilPriceChart />`,
-	 * `<QuickChart src="..." height={280} />`) into embed segments. Default: true
+	 * Parse standalone PascalCase MDX/MDsveX component tags (e.g. `<Chart src="..." height={280} />`,
+	 * `<YouTube id="..." />`) into embed segments. Default: true
 	 */
 	jsxComponents?: boolean;
+	/**
+	 * Auto-convert standalone bare YouTube URLs on their own line into click-to-play `<YouTube />`
+	 * embeds while keeping clean URLs in raw Markdown / Obsidian. Default: true
+	 */
+	autoYouTubeEmbeds?: boolean;
 }
 
 const DEFAULT_LANG_ALIAS: Record<string, string> = {
@@ -171,15 +176,46 @@ function parseComponentProps(raw: string): Record<string, unknown> {
 	return props;
 }
 
+function parseYouTubeStart(raw: string | null): number {
+	if (!raw) return 0;
+	if (/^\d+$/.test(raw)) return Number(raw);
+	const m = raw.match(/^(?:(\d+)h)?(?:(\d+)m)?(?:(\d+)s?)?$/i);
+	if (!m) return 0;
+	return Number(m[1] ?? 0) * 3600 + Number(m[2] ?? 0) * 60 + Number(m[3] ?? 0);
+}
+
+function parseYouTubeUrl(rawUrl: string): { id: string; start: number } | null {
+	try {
+		const u = new URL(rawUrl.trim());
+		const host = u.hostname.replace(/^www\./, '').toLowerCase();
+		let id = '';
+		if (host === 'youtu.be') {
+			id = u.pathname.replace(/^\/+/, '').split('/')[0] ?? '';
+		} else if (host === 'youtube.com' || host === 'm.youtube.com') {
+			if (u.pathname === '/watch') {
+				id = u.searchParams.get('v') ?? '';
+			} else if (u.pathname.startsWith('/shorts/') || u.pathname.startsWith('/embed/')) {
+				id = u.pathname.split('/')[2] ?? '';
+			}
+		}
+		if (!/^[A-Za-z0-9_-]{11}$/.test(id)) return null;
+		const start = parseYouTubeStart(u.searchParams.get('t') ?? u.searchParams.get('start'));
+		return { id, start };
+	} catch {
+		return null;
+	}
+}
+
 /**
- * Extract runnable code fences (```` ```js run ````) and standalone PascalCase MDX/MDsveX
- * component tags (`<OilPriceChart />`, `<QuickChart src="..." height={280} />`) BEFORE
- * Sätteri compiles markdown, leaving code fences untouched so examples never get hijacked.
+ * Extract runnable code fences (```` ```js run ````), standalone PascalCase MDX/MDsveX
+ * component tags (`<Chart src="..." height={280} />`), and standalone bare YouTube URLs
+ * BEFORE Sätteri compiles markdown, leaving code fences untouched.
  */
 function extractEmbeds(
 	markdown: string,
 	runnableCodeBlocks: boolean,
-	jsxComponents: boolean
+	jsxComponents: boolean,
+	autoYouTubeEmbeds: boolean
 ): {
 	markdown: string;
 	embeds: Array<{ name: string; props: Record<string, unknown> }>;
@@ -191,30 +227,47 @@ function extractEmbeds(
 	let lastIndex = 0;
 
 	const processProse = (chunk: string): string => {
-		if (!jsxComponents) return chunk;
-		// Match standalone PascalCase self-closing (`<Comp ... />`) or paired (`<Comp ...>...</Comp>`)
-		// tags on their own lines so inline code or lowercase HTML tags are never touched.
-		const pairedRe =
-			/^[ \t]*<([A-Z][A-Za-z0-9]*)((?:\s+(?:[^>"'{]*"[^"]*"|[^>"'{]*'[^']*'|[^>"'{]*\{[^}]*\}|[^>"'/])*?)?)[ \t]*>([\s\S]*?)<\/\1>[ \t]*$/gm;
-		let replaced = chunk.replace(
-			pairedRe,
-			(_full, name: string, rawAttrs = '', inner = '') => {
-				const idx = embeds.length;
-				const props = parseComponentProps(rawAttrs);
-				const content = inner.trim();
-				if (content) props.content = content;
-				embeds.push({ name, props });
-				return `\n\n<!--CK_EMBED:${idx}-->\n\n`;
-			}
-		);
+		let replaced = chunk;
+		if (jsxComponents) {
+			// Match standalone PascalCase self-closing (`<Comp ... />`) or paired (`<Comp ...>...</Comp>`)
+			// tags on their own lines so inline code or lowercase HTML tags are never touched.
+			const pairedRe =
+				/^[ \t]*<([A-Z][A-Za-z0-9]*)((?:\s+(?:[^>"'{]*"[^"]*"|[^>"'{]*'[^']*'|[^>"'{]*\{[^}]*\}|[^>"'/])*?)?)[ \t]*>([\s\S]*?)<\/\1>[ \t]*$/gm;
+			replaced = replaced.replace(
+				pairedRe,
+				(_full, name: string, rawAttrs = '', inner = '') => {
+					const idx = embeds.length;
+					const props = parseComponentProps(rawAttrs);
+					const content = inner.trim();
+					if (content) props.content = content;
+					embeds.push({ name, props });
+					return `\n\n<!--CK_EMBED:${idx}-->\n\n`;
+				}
+			);
 
-		const selfClosingRe =
-			/^[ \t]*<([A-Z][A-Za-z0-9]*)((?:\s+(?:[^>"'{]*"[^"]*"|[^>"'{]*'[^']*'|[^>"'{]*\{[^}]*\}|[^>"'/])*?)?)[ \t]*\/>[ \t]*$/gm;
-		replaced = replaced.replace(selfClosingRe, (_full, name: string, rawAttrs = '') => {
-			const idx = embeds.length;
-			embeds.push({ name, props: parseComponentProps(rawAttrs) });
-			return `\n\n<!--CK_EMBED:${idx}-->\n\n`;
-		});
+			const selfClosingRe =
+				/^[ \t]*<([A-Z][A-Za-z0-9]*)((?:\s+(?:[^>"'{]*"[^"]*"|[^>"'{]*'[^']*'|[^>"'{]*\{[^}]*\}|[^>"'/])*?)?)[ \t]*\/>[ \t]*$/gm;
+			replaced = replaced.replace(selfClosingRe, (_full, name: string, rawAttrs = '') => {
+				const idx = embeds.length;
+				embeds.push({ name, props: parseComponentProps(rawAttrs) });
+				return `\n\n<!--CK_EMBED:${idx}-->\n\n`;
+			});
+		}
+
+		if (autoYouTubeEmbeds) {
+			const bareYtRe =
+				/^[ \t]*(https?:\/\/(?:(?:www\.|m\.)?youtube\.com\/(?:watch\?[^\s]+|shorts\/[A-Za-z0-9_-]{11}[^\s]*)|youtu\.be\/[A-Za-z0-9_-]{11}[^\s]*))[ \t]*$/gm;
+			replaced = replaced.replace(bareYtRe, (full, rawUrl: string) => {
+				const yt = parseYouTubeUrl(rawUrl);
+				if (!yt) return full;
+				const idx = embeds.length;
+				embeds.push({
+					name: 'YouTube',
+					props: yt.start > 0 ? { id: yt.id, start: yt.start } : { id: yt.id }
+				});
+				return `\n\n<!--CK_EMBED:${idx}-->\n\n`;
+			});
+		}
 
 		return replaced;
 	};
@@ -348,6 +401,7 @@ export function createMarkdownRenderer(options: MarkdownRendererOptions = {}) {
 	const theme = options.theme ?? 'github-light';
 	const runnableCodeBlocks = options.runnableCodeBlocks ?? true;
 	const jsxComponents = options.jsxComponents ?? true;
+	const autoYouTubeEmbeds = options.autoYouTubeEmbeds ?? true;
 	const langAlias = { ...DEFAULT_LANG_ALIAS, ...options.langAlias };
 
 	const mdastPlugins = [
@@ -408,7 +462,8 @@ export function createMarkdownRenderer(options: MarkdownRendererOptions = {}) {
 		const { markdown: preprocessed, embeds } = extractEmbeds(
 			bodyMarkdown,
 			runnableCodeBlocks,
-			jsxComponents
+			jsxComponents,
+			autoYouTubeEmbeds
 		);
 
 		const result = markdownToHtml(preprocessed, {
