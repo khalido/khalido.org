@@ -11,6 +11,7 @@ export interface ToolManifestEntry {
 	category: 'AI' | 'Reading' | 'Utilities';
 	tags: string[];
 	date: string;
+	updated?: string;
 	runtime: 'local' | 'byok' | 'worker';
 	test?: boolean;
 	fullWidth?: boolean;
@@ -56,7 +57,7 @@ export const TOOLS: ToolManifestEntry[] = [
 		desc: 'Papers (OpenAlex), Hacker News, trending ML, and page reading — browser-side',
 		category: 'AI',
 		tags: ['ai', 'agentic', 'tools'],
-		date: '2026-03-14',
+		date: '2026-07-10',
 		runtime: 'byok',
 		test: true,
 		fullWidth: true,
@@ -85,7 +86,7 @@ export const TOOLS: ToolManifestEntry[] = [
 		desc: 'LayerChart 2.x charts with the oil price dataset',
 		category: 'AI',
 		tags: ['dataviz', 'oil', 'tools'],
-		date: '2026-03-15',
+		date: '2026-07-10',
 		runtime: 'local',
 		test: true,
 		references: [
@@ -98,7 +99,7 @@ export const TOOLS: ToolManifestEntry[] = [
 		desc: 'Try to bypass article paywalls via archive and cache services',
 		category: 'Reading',
 		tags: ['reading', 'tools'],
-		date: '2026-02-20',
+		date: '2026-03-11',
 		runtime: 'local'
 	},
 	{
@@ -107,7 +108,8 @@ export const TOOLS: ToolManifestEntry[] = [
 		desc: 'When do Sydney clocks change? Animated NOAA sunrise/sunset chart with DST & city compare',
 		category: 'Utilities',
 		tags: ['sydney', 'tools'],
-		date: '2026-12-08',
+		date: '2026-03-15',
+		updated: '2026-12-08',
 		runtime: 'local',
 		references: [
 			{ title: 'NOAA Solar Calculations', url: 'https://gml.noaa.gov/grad/solcalc/calcdetails.html', note: 'pure-math sunrise/sunset equations' },
@@ -120,7 +122,8 @@ export const TOOLS: ToolManifestEntry[] = [
 		desc: 'Compare two timezones side by side with an interactive 24-hour day/night overlap scrubber',
 		category: 'Utilities',
 		tags: ['tools'],
-		date: '2026-12-08',
+		date: '2025-06-23',
+		updated: '2026-12-08',
 		runtime: 'local',
 		references: [
 			{ title: 'Chrome HTML-in-Canvas', url: 'https://developer.chrome.com/docs/web-platform/html-in-canvas' }
@@ -132,7 +135,8 @@ export const TOOLS: ToolManifestEntry[] = [
 		desc: 'Display text as large as possible — shareable via URL, rendered locally',
 		category: 'Utilities',
 		tags: ['tools'],
-		date: '2026-02-18',
+		date: '2026-03-15',
+		updated: '2026-07-14',
 		runtime: 'local',
 		fullWidth: true
 	},
@@ -142,10 +146,12 @@ export const TOOLS: ToolManifestEntry[] = [
 		desc: 'Count words, characters, reading time, and rough token estimates',
 		category: 'Utilities',
 		tags: ['tools'],
-		date: '2026-12-08',
+		date: '2025-06-23',
 		runtime: 'local'
 	}
 ];
+
+export const PUBLIC_TOOLS: ToolManifestEntry[] = TOOLS.filter((t) => !t.test);
 
 export function getToolBySlug(slug: string): ToolManifestEntry | undefined {
 	return TOOLS.find((t) => t.slug === slug);

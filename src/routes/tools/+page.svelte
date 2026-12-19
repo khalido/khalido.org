@@ -2,7 +2,7 @@
 	import { resolve } from '$app/paths';
 	import { TOOLS, type ToolManifestEntry } from '#lib/tools.ts';
 
-	let showTests = $state(true);
+	let showTests = $state(false);
 
 	const categories: ToolManifestEntry['category'][] = ['AI', 'Reading', 'Utilities'];
 
@@ -14,6 +14,12 @@
 			}))
 			.filter((s) => s.tools.length > 0)
 	);
+
+	function formatMonth(iso: string): string {
+		const d = new Date(iso + 'T00:00:00Z');
+		if (Number.isNaN(d.getTime())) return iso;
+		return d.toLocaleDateString('en-US', { year: 'numeric', month: 'short', timeZone: 'UTC' });
+	}
 </script>
 
 <svelte:head>
@@ -43,6 +49,11 @@
 							</a>
 							<!-- eslint-enable -->
 							<span class="text-sm text-stone-500">— {tool.desc}</span>
+							{#if tool.updated}
+								<span class="font-mono text-[11px] text-stone-400">
+									updated {formatMonth(tool.updated)}
+								</span>
+							{/if}
 							{#if tool.test}
 								<span class="rounded bg-stone-100 px-1 py-0.5 font-mono text-[10px] text-stone-400">
 									test

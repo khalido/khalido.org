@@ -1,5 +1,5 @@
 import { getAllEntries, getAllTags } from '#lib/server/content.ts';
-import { TOOLS } from '#lib/tools.ts';
+import { PUBLIC_TOOLS } from '#lib/tools.ts';
 import type { SearchDoc, SearchIndexPayload } from '#lib/search.ts';
 import type { RequestHandler } from './$types';
 
@@ -40,7 +40,7 @@ export const GET: RequestHandler = () => {
 			rating: e.rating,
 			body: stripMarkdownToText(e.bodyMarkdown || e.excerpt || '')
 		})),
-		...TOOLS.filter((t) => !t.test).map((t) => ({
+		...PUBLIC_TOOLS.map((t) => ({
 			id: `tools:${t.slug}`,
 			drawer: 'tools' as const,
 			kind: 'tool',

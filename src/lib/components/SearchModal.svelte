@@ -1,12 +1,11 @@
 <script lang="ts">
-	import { tick } from 'svelte';
+	import { onMount, tick } from 'svelte';
 	import { goto } from '$app/navigation';
 	import { resolve } from '$app/paths';
 	import {
 		loadSearchEngine,
 		runSearch,
-		toggleTagInQuery,
-		type SearchDrawer
+		toggleTagInQuery
 	} from '#lib/search.ts';
 
 	let {
@@ -16,9 +15,9 @@
 	} = $props();
 
 	let query = $state('');
-	let drawerFilter = $state<'all' | SearchDrawer>('all');
 	let selectedIdx = $state(0);
 	let inputEl = $state<HTMLInputElement | null>(null);
+	let listEl = $state<HTMLElement | null>(null);
 	let engine = $state.raw<Awaited<ReturnType<typeof loadSearchEngine>> | null>(null);
 	let loading = $state(false);
 
@@ -40,7 +39,8 @@
 		void ensureEngine();
 	}
 
-	function openPalette() {
+	function openPalette(initialQuery?: string) {
+		if (typeof initialQuery === 'string') query = initialQuery;
 		open = true;
 		selectedIdx = 0;
 		void focusPalette();
@@ -49,8 +49,21 @@
 	function closePalette() {
 		open = false;
 		query = '';
-		drawerFilter = 'all';
 		selectedIdx = 0;
+	}
+
+	onMount(() => {
+		if (window.location.pathname !== '/') return;
+		const initialQ = new URLSearchParams(window.location.search).get('q');
+		if (initialQ) {
+			openPalette(initialQ);
+		}
+	});
+
+	function isTypingTarget(el: Element | null): boolean {
+		if (!el) return false;
+		const tag = el.tagName;
+		return tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || (el as HTMLElement).isContentEditable;
 	}
 
 	function handleWindowKeydown(e: KeyboardEvent) {
@@ -58,6 +71,9 @@
 			e.preventDefault();
 			if (open) closePalette();
 			else openPalette();
+		} else if (e.key === '/' && !open && !e.metaKey && !e.ctrlKey && !e.altKey && !isTypingTarget(document.activeElement)) {
+			e.preventDefault();
+			openPalette();
 		} else if (e.key === 'Escape' && open) {
 			e.preventDefault();
 			closePalette();
@@ -72,21 +88,30 @@
 
 	const results = $derived.by(() => {
 		if (!engine) return { hits: [], suggestedTags: [], parsed: { tagFilters: [], text: '', trailingTagPrefix: null } };
-		return runSearch(engine, query, drawerFilter, 12);
+		return runSearch(engine, query, 'all', 14);
 	});
 
 	const activeIdx = $derived(
 		results.hits.length > 0 ? Math.min(selectedIdx, results.hits.length - 1) : 0
 	);
 
+	function scrollActiveIntoView(idx: number) {
+		const item = listEl?.querySelector<HTMLElement>(`[data-search-idx="${idx}"]`);
+		item?.scrollIntoView({ block: 'nearest' });
+	}
+
 	function handleInputKeydown(e: KeyboardEvent) {
 		const count = results.hits.length;
 		if (e.key === 'ArrowDown' && count > 0) {
 			e.preventDefault();
-			selectedIdx = (activeIdx + 1) % count;
+			const next = (activeIdx + 1) % count;
+			selectedIdx = next;
+			scrollActiveIntoView(next);
 		} else if (e.key === 'ArrowUp' && count > 0) {
 			e.preventDefault();
-			selectedIdx = (activeIdx - 1 + count) % count;
+			const next = (activeIdx - 1 + count) % count;
+			selectedIdx = next;
+			scrollActiveIntoView(next);
 		} else if (e.key === 'Enter' && count > 0) {
 			e.preventDefault();
 			const target = results.hits[activeIdx]?.doc.url;
@@ -102,8 +127,6 @@
 		selectedIdx = 0;
 		inputEl?.focus();
 	}
-
-	const drawerOptions: ('all' | SearchDrawer)[] = ['all', 'posts', 'notes', 'books', 'recipes', 'tools'];
 </script>
 
 <svelte:window onkeydown={handleWindowKeydown} />
@@ -112,7 +135,7 @@
 	<!-- svelte-ignore a11y_click_events_have_key_events -->
 	<!-- svelte-ignore a11y_no_static_element_interactions -->
 	<div
-		class="fixed inset-0 z-50 flex items-start justify-center bg-stone-900/40 px-4 pt-[10vh] backdrop-blur-[1px]"
+		class="fixed inset-0 z-50 flex items-start justify-center bg-stone-900/35 px-3 pt-3 sm:px-4 sm:pt-[10vh] backdrop-blur-[1px]"
 		onclick={(e) => {
 			if (e.target === e.currentTarget) closePalette();
 		}}
@@ -121,53 +144,37 @@
 			role="dialog"
 			aria-modal="true"
 			aria-label="Search khalido.org"
-			class="w-full max-w-xl overflow-hidden rounded-xl border border-stone-200 bg-white shadow-2xl"
+			class="w-full max-w-xl overflow-hidden rounded-lg border border-stone-300 bg-white shadow-xl"
 		>
-			<div class="flex items-center gap-2 border-b border-stone-200 px-3.5 py-2.5">
+			<!-- Warm header strip echoing khalido.org's yellow top bar -->
+			<div class="flex items-center gap-2.5 border-b border-yellow-200/90 bg-yellow-100/80 px-3.5 py-2.5">
+				<span class="shrink-0 font-mono text-xs font-bold text-stone-500" aria-hidden="true">/</span>
 				<input
 					bind:this={inputEl}
 					bind:value={query}
 					oninput={() => (selectedIdx = 0)}
 					onkeydown={handleInputKeydown}
 					type="search"
-					placeholder="Search posts, body text, recipes, tools, or #tag…"
-					class="w-full bg-transparent text-sm text-stone-900 placeholder:text-stone-400 focus:outline-none"
+					placeholder="Search posts, notes, books, tools, or #tag…"
+					class="w-full bg-transparent text-sm text-stone-900 placeholder:text-stone-500 focus:outline-none"
 				/>
 				<button
 					type="button"
 					onclick={closePalette}
-					class="shrink-0 rounded border border-stone-200 px-1.5 py-0.5 font-mono text-[10px] text-stone-400 hover:text-stone-700"
+					class="shrink-0 rounded border border-yellow-300 bg-yellow-50/80 px-1.5 py-0.5 font-mono text-[10px] text-stone-500 hover:border-stone-400 hover:bg-white hover:text-stone-800"
 				>
 					esc
 				</button>
 			</div>
 
-			<!-- Compact drawer filter bar -->
-			<div class="flex flex-wrap items-center gap-1 border-b border-stone-100 bg-stone-50/70 px-3.5 py-1.5">
-				{#each drawerOptions as d (d)}
-					<button
-						type="button"
-						onclick={() => {
-							drawerFilter = d;
-							selectedIdx = 0;
-						}}
-						class="rounded px-2 py-0.5 text-[11px] transition-colors {drawerFilter === d
-							? 'bg-stone-800 font-medium text-white'
-							: 'text-stone-600 hover:bg-stone-200/70 hover:text-stone-900'}"
-					>
-						{d}
-					</button>
-				{/each}
-			</div>
-
 			<!-- Active #tags + suggested #tags -->
 			{#if results.parsed.tagFilters.length > 0 || results.suggestedTags.length > 0}
-				<div class="flex flex-wrap items-center gap-1.5 border-b border-stone-100 px-3.5 py-1.5 text-[11px]">
+				<div class="flex flex-wrap items-center gap-1.5 border-b border-stone-100 bg-stone-50/60 px-3.5 py-2 text-xs">
 					{#each results.parsed.tagFilters as tag (tag)}
 						<button
 							type="button"
 							onclick={() => applyTag(tag)}
-							class="rounded-full bg-pink-600 px-2 py-0.5 font-mono text-[10px] font-medium text-white hover:bg-pink-700"
+							class="rounded-full bg-pink-600 px-2.5 py-0.5 font-mono text-[11px] font-medium text-white hover:bg-pink-700"
 						>
 							#{tag} ×
 						</button>
@@ -176,41 +183,54 @@
 						<button
 							type="button"
 							onclick={() => applyTag(t.tag)}
-							class="rounded-full border border-stone-200 bg-white px-2 py-0.5 font-mono text-[10px] text-stone-600 hover:border-pink-300 hover:bg-pink-50 hover:text-pink-700"
+							class="rounded-full border border-stone-200 bg-white px-2.5 py-0.5 font-mono text-[11px] text-pink-700 hover:border-pink-300 hover:bg-pink-50"
 						>
-							#{t.tag} <span class="text-stone-400">{t.count}</span>
+							#{t.tag}
 						</button>
 					{/each}
 				</div>
 			{/if}
 
-			<div class="max-h-[55vh] overflow-y-auto divide-y divide-stone-100">
+			<div bind:this={listEl} class="max-h-[65vh] sm:max-h-[55vh] overflow-y-auto divide-y divide-stone-100">
 				{#if loading}
 					<div class="px-4 py-8 text-center font-mono text-xs text-stone-400">
 						Loading search index…
 					</div>
 				{:else if results.hits.length === 0}
-					<div class="px-4 py-8 text-center text-xs text-stone-500">
-						No matches for “{query}”. Try a shorter word or <span class="font-mono">#tag</span>.
+					<div class="px-4 py-8 text-center text-sm text-stone-500">
+						No matches for “{query}”. Try a shorter word or <span class="font-mono text-pink-600">#tag</span>.
 					</div>
 				{:else}
 					{#each results.hits as hit, i (hit.doc.id)}
 						<!-- eslint-disable svelte/no-navigation-without-resolve -->
 						<a
 							href={hit.doc.url}
+							data-search-idx={i}
 							onclick={closePalette}
 							onmouseenter={() => (selectedIdx = i)}
-							class="block px-3.5 py-2.5 transition-colors {i === activeIdx ? 'bg-stone-100/90' : 'hover:bg-stone-50'}"
+							class="block border-l-2 px-3.5 py-2.5 transition-colors {i === activeIdx
+								? 'border-pink-500 bg-yellow-50/90'
+								: 'border-transparent hover:bg-stone-50'}"
 						>
 							<div class="flex items-baseline gap-2">
-								<span class="rounded bg-stone-200/70 px-1.5 py-0.5 font-mono text-[10px] text-stone-600">
-									{hit.doc.drawer}
-								</span>
 								<span class="truncate text-sm font-semibold text-stone-900">
 									{hit.doc.title}
 								</span>
+								{#if hit.doc.drawer === 'tools'}
+									<span class="shrink-0 rounded bg-indigo-50 px-1.5 py-0.5 font-mono text-[10px] text-indigo-700">
+										tool
+									</span>
+								{:else if hit.doc.drawer === 'notes'}
+									<span class="shrink-0 rounded bg-amber-50 px-1.5 py-0.5 font-mono text-[10px] text-amber-700">
+										{hit.doc.kind}
+									</span>
+								{:else if hit.doc.drawer !== 'posts'}
+									<span class="shrink-0 rounded bg-stone-100 px-1.5 py-0.5 font-mono text-[10px] text-stone-500">
+										{hit.doc.drawer.slice(0, -1)}
+									</span>
+								{/if}
 								{#if hit.doc.date}
-									<span class="ml-auto shrink-0 font-mono text-[10px] text-stone-400">
+									<span class="ml-auto shrink-0 font-mono text-[11px] text-stone-400">
 										{hit.doc.date.slice(0, 7)}
 									</span>
 								{/if}
@@ -219,7 +239,7 @@
 								<p class="mt-0.5 line-clamp-2 text-xs leading-snug text-stone-600">
 									{#each hit.snippet as part, idx (idx)}
 										{#if part.mark}
-											<mark class="rounded-xs bg-yellow-200/85 px-0.5 text-stone-950">{part.text}</mark>
+											<mark class="rounded-xs bg-yellow-200/90 px-0.5 text-stone-950">{part.text}</mark>
 										{:else}
 											{part.text}
 										{/if}
@@ -234,9 +254,10 @@
 				{/if}
 			</div>
 
-			<div class="flex items-center justify-between border-t border-stone-100 bg-stone-50/70 px-3.5 py-1.5 font-mono text-[10px] text-stone-400">
-				<span>↑↓ navigate · ↵ open · #tag to filter</span>
-				<a href={resolve('/tags')} onclick={closePalette} class="hover:text-stone-700">all tags →</a>
+			<div class="flex items-center justify-between border-t border-stone-200/80 bg-stone-50/80 px-3.5 py-1.5 font-mono text-[11px] text-stone-500">
+				<span class="hidden sm:inline">↑↓ select · ↵ open · #tag filter</span>
+				<span class="sm:hidden">#tag to filter</span>
+				<a href={resolve('/tags')} onclick={closePalette} class="text-pink-600 hover:underline">all tags →</a>
 			</div>
 		</div>
 	</div>

@@ -65,10 +65,10 @@
 						type="button"
 						onclick={() => (searchOpen = true)}
 						aria-label="Search site"
-						class="inline-flex items-center gap-1 rounded border border-yellow-300/90 bg-yellow-50/75 px-1.5 py-0.5 font-mono text-[11px] text-gray-600 transition-colors hover:border-gray-400 hover:bg-white hover:text-gray-900"
+						class="inline-flex items-center gap-1.5 rounded border border-yellow-300/90 bg-yellow-50/80 px-2 py-0.5 font-mono text-xs text-gray-700 transition-colors hover:border-gray-400 hover:bg-white hover:text-gray-900"
 					>
-						<span class="hidden sm:inline">search</span>
-						<kbd class="text-[10px] text-gray-400">⌘K</kbd>
+						<span>search</span>
+						<kbd class="hidden text-[10px] text-gray-400 sm:inline">⌘K</kbd>
 					</button>
 				</nav>
 			</header>

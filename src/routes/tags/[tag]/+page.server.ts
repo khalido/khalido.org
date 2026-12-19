@@ -1,23 +1,12 @@
 import { error } from '@sveltejs/kit';
-import { getAllEntries } from '#lib/server/content.ts';
-import { TOOLS } from '#lib/tools.ts';
+import { getAllEntries, getAllTags } from '#lib/server/content.ts';
+import { PUBLIC_TOOLS } from '#lib/tools.ts';
 import type { EntryGenerator, PageServerLoad } from './$types';
 
 export const prerender = true;
 
-function collectAllTagNames(): string[] {
-	const set = new Set<string>();
-	for (const e of getAllEntries()) {
-		for (const t of e.tags) set.add(t);
-	}
-	for (const tool of TOOLS) {
-		for (const t of tool.tags) set.add(t);
-	}
-	return [...set];
-}
-
 export const entries: EntryGenerator = () => {
-	return collectAllTagNames().map((tag) => ({ tag }));
+	return getAllTags().map(({ tag }) => ({ tag }));
 };
 
 export const load: PageServerLoad = ({ params }) => {
@@ -34,7 +23,7 @@ export const load: PageServerLoad = ({ params }) => {
 			tags: e.tags
 		}));
 
-	const matchingTools = TOOLS.filter((t) => t.tags.includes(tag)).map((t) => ({
+	const matchingTools = PUBLIC_TOOLS.filter((t) => t.tags.includes(tag)).map((t) => ({
 		id: `tools:${t.slug}`,
 		drawer: 'tools' as const,
 		title: t.name,

@@ -11,15 +11,19 @@
 	}
 
 	let {
-		articleEl
+		articleEl,
+		compact = true
 	}: {
 		articleEl: HTMLElement | null;
+		compact?: boolean;
 	} = $props();
 
 	let railEl = $state<HTMLElement | null>(null);
 	let notes = $state<SidenoteItem[]>([]);
-	let expandedIds = $state<Record<string, boolean>>({});
-	let activeId = $state<string | null>(null);
+	let pinnedIds = $state<Record<string, boolean>>({});
+	let hoveredId = $state<string | null>(null);
+
+	const clampThreshold = $derived(compact ? 85 : 175);
 
 	function measureAndLayout() {
 		if (!articleEl) return;
@@ -57,7 +61,7 @@
 				id: targetId,
 				label: (ref.textContent ?? '').trim(),
 				html: clone.innerHTML.trim(),
-				isLong: plain.length > 175,
+				isLong: plain.length > clampThreshold,
 				anchorTop: Math.max(0, Math.round(refTop) - 2),
 				top: Math.max(0, Math.round(refTop) - 2)
 			});
@@ -74,9 +78,9 @@
 		let cursorBottom = 0;
 		const next = notes.map((n) => {
 			const card = railEl?.querySelector<HTMLElement>(`[data-sidenote-id="${CSS.escape(n.id)}"]`);
-			const height = card ? card.offsetHeight : 64;
+			const height = card ? card.offsetHeight : 56;
 			const placedTop = Math.max(n.anchorTop, cursorBottom);
-			cursorBottom = placedTop + height + 14;
+			cursorBottom = placedTop + height + 12;
 			return { ...n, top: placedTop };
 		});
 
@@ -84,20 +88,21 @@
 		if (changed) notes = next;
 	}
 
-	function toggleExpand(id: string) {
-		expandedIds = { ...expandedIds, [id]: !expandedIds[id] };
+	function togglePin(id: string) {
+		pinnedIds = { ...pinnedIds, [id]: !pinnedIds[id] };
 		void resolveOverlaps();
 	}
 
 	$effect(() => {
 		const root = articleEl;
-		if (!root || typeof window === 'undefined') return;
+		void compact;
+		if (!root) return;
 
 		measureAndLayout();
 
 		// Wire hover/click on inline footnote refs:
-		// - Desktop (lg+): highlight & expand matching right-margin sidenote without jumping away
-		// - Mobile (<lg): toggle an inline Paper Mono note card right beneath the paragraph
+		// - Desktop (lg+): hover peeks & expands the matching right-margin note in place; click pins it open
+		// - Mobile (<lg): click toggles an inline Paper Mono note card right beneath the paragraph
 		const onClick = (e: MouseEvent) => {
 			const a = (e.target as HTMLElement | null)?.closest<HTMLAnchorElement>('a[data-footnote-ref]');
 			if (!a || !root.contains(a)) return;
@@ -105,12 +110,11 @@
 			const note = notes.find((n) => n.id === targetId);
 			if (!note) return;
 
+			e.preventDefault();
+
 			if (window.matchMedia('(min-width: 1024px)').matches) {
-				e.preventDefault();
-				activeId = activeId === targetId ? null : targetId;
-				if (note.isLong) toggleExpand(targetId);
+				togglePin(targetId);
 			} else {
-				e.preventDefault();
 				const block = a.closest('p, li, blockquote') ?? a.parentElement;
 				if (!block) return;
 				const existing = block.nextElementSibling;
@@ -130,12 +134,12 @@
 		const onMouseOver = (e: MouseEvent) => {
 			const a = (e.target as HTMLElement | null)?.closest<HTMLAnchorElement>('a[data-footnote-ref]');
 			if (!a || !root.contains(a)) return;
-			activeId = (a.getAttribute('href') ?? '').replace(/^#/, '');
+			hoveredId = (a.getAttribute('href') ?? '').replace(/^#/, '');
 		};
 
 		const onMouseOut = (e: MouseEvent) => {
 			const a = (e.target as HTMLElement | null)?.closest<HTMLAnchorElement>('a[data-footnote-ref]');
-			if (a) activeId = null;
+			if (a) hoveredId = null;
 		};
 
 		root.addEventListener('click', onClick);
@@ -164,19 +168,25 @@
 		class="relative hidden lg:block"
 	>
 		{#each notes as note (note.id)}
-			{@const isExpanded = Boolean(expandedIds[note.id])}
-			{@const isActive = activeId === note.id}
+			{@const isPinned = Boolean(pinnedIds[note.id])}
+			{@const isHovered = hoveredId === note.id}
+			{@const isExpanded = isPinned || isHovered}
+			{@const clampClass = compact ? 'line-clamp-2' : 'line-clamp-4'}
 			<div
 				role="note"
 				data-sidenote-id={note.id}
 				style:top="{note.top}px"
-				onmouseenter={() => (activeId = note.id)}
-				onmouseleave={() => (activeId = null)}
-				class="absolute right-0 left-0 border-l-2 pl-2.5 font-mono text-[11px] leading-[1.55] transition-colors {isActive
-					? 'border-pink-500 text-stone-800'
-					: 'border-stone-200 text-stone-500 hover:border-stone-400 hover:text-stone-700'}"
+				onmouseenter={() => (hoveredId = note.id)}
+				onmouseleave={() => {
+					if (hoveredId === note.id) hoveredId = null;
+				}}
+				class="absolute right-0 left-0 border-l-2 pl-2.5 font-mono text-[11px] leading-[1.55] transition-all duration-150 {isHovered
+					? 'z-20 -mr-2 rounded-r-md border-pink-500 bg-white/95 py-1.5 pr-2.5 text-stone-800 shadow-md ring-1 ring-stone-200/80'
+					: isPinned
+						? 'z-10 border-pink-500 text-stone-800'
+						: 'border-stone-200 text-stone-500 hover:border-stone-400 hover:text-stone-700'}"
 			>
-				<div class="sidenote-content {note.isLong && !isExpanded ? 'line-clamp-4' : ''}">
+				<div class="sidenote-content {note.isLong && !isExpanded ? clampClass : ''}">
 					<span class="mr-1 font-semibold text-pink-600">{note.label}.</span>
 					<!-- eslint-disable-next-line svelte/no-at-html-tags -->
 					{@html note.html}
@@ -184,10 +194,10 @@
 				{#if note.isLong}
 					<button
 						type="button"
-						onclick={() => toggleExpand(note.id)}
+						onclick={() => togglePin(note.id)}
 						class="mt-1 text-[10px] font-medium text-stone-400 underline decoration-stone-300 underline-offset-2 hover:text-stone-700"
 					>
-						{isExpanded ? 'less ↑' : 'more ↓'}
+						{isPinned ? 'collapse ↑' : 'pin ↓'}
 					</button>
 				{/if}
 			</div>

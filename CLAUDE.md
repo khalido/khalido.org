@@ -133,11 +133,12 @@ grep -rl 'keema\|kebab' content/
 
 - `/search-index.json` (`src/routes/search-index.json/+server.ts`, prerendered) emits `{ docs, tags }` with markdown-stripped full body text across published posts, notes, books, recipes, and non-test tools.
 - `src/lib/search.ts` runs lazy-loaded `Fuse` (`useTokenSearch: true`, `tokenMatch: 'all'`, Myers bit-vector fuzzy matching, `includeMatches: true`) with inline `#tag` filters, partial `#prefix` autocomplete, and XSS-safe highlighted snippets.
-- Used both on the homepage (`src/routes/+page.svelte` with `?q=` URL sync) and globally via `⌘K` / `Ctrl+K` (`src/lib/components/SearchModal.svelte`, mounted in `src/routes/+layout.svelte`).
+- Mounted globally via `⌘K` / `Ctrl+K` / `/` (`src/lib/components/SearchModal.svelte`, mounted in `src/routes/+layout.svelte`, with initial `/?q=` support scoped strictly to `/`).
 
-## Agent-facing site (`llms.txt` + markdown twins)
+## Agent-facing site (`llms.txt` + `/feed.json` + markdown twins)
 
 - `/llms.txt` — llmstxt.org-format index of all published entries (title, date, summary, tags), built by `src/routes/llms.txt/+server.ts`. Excludes drafts.
+- `/feed.json` — prerendered public JSON index (`src/routes/feed.json/+server.ts`) of the whole published site (`post`, `link`, `aside`, `book`, `recipe`, `tool`) for `khalido.dev` and other consumers (kebab-case tags, `<= 240` char plain-text `note`). Excludes `draft: true` and `unlisted: true`.
 - Every markdown entry has a clean `.md` twin (`/posts/<slug>.md`, `/notes/<slug>.md`, `/books/<slug>.md`, `/recipes/<slug>.md`). Point an agent at the `.md` URL for clean text.
 - **URL stability is a non-goal**: this blog is written for the author's own thinking; broken inbound links are acceptable. Don't add redirects when posts move.
 
@@ -150,7 +151,7 @@ grep -rl 'keema\|kebab' content/
 - Follow Svelte 5 runes (`$state`, `$derived`, `$effect`, `$props`) and SvelteKit 3 conventions (`#lib/...` subpath imports, `resolve()` from `$app/paths`, `page` from `$app/state`, `cloudflare.config.ts`)
 - Run `svelte-autofixer` on edited Svelte components and `npm run check && npm run build` before committing
 - Keep `khalido.org` DNS / `main` cutover gated on explicit human approval
-- For migration and architecture notes, see `docs/sveltekit-cloudflare-migration.md` and `docs/architecture.md`
+- For migration and architecture notes, see `docs/sveltekit-migration.md` and `docs/architecture.md`
 
 ## Key Learnings
 

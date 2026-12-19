@@ -51,13 +51,13 @@
 
 	const gridClass = $derived.by(() => {
 		if (hasFootnotes && hasToc) {
-			return 'lg:grid lg:grid-cols-[minmax(0,1fr)_14rem] lg:gap-8 xl:w-[calc(100%+12rem)] xl:-ml-24 xl:grid-cols-[10.5rem_minmax(0,1fr)_14.5rem] xl:gap-8';
+			return 'lg:grid lg:grid-cols-[minmax(0,42rem)_15.5rem] lg:justify-between lg:gap-10 xl:w-[calc(100%+10rem)] xl:-ml-24 xl:grid-cols-[10rem_minmax(0,42rem)_15.5rem] xl:gap-8 2xl:w-[calc(100%+12rem)] 2xl:-ml-48 2xl:grid-cols-[10rem_minmax(0,42rem)_15.5rem] 2xl:gap-8';
 		}
 		if (hasFootnotes) {
-			return 'lg:grid lg:grid-cols-[minmax(0,1fr)_14.5rem] lg:gap-9';
+			return 'lg:grid lg:grid-cols-[minmax(0,42rem)_15.5rem] lg:justify-between lg:gap-10';
 		}
 		if (hasToc) {
-			return 'lg:grid lg:grid-cols-[minmax(0,1fr)_13rem] lg:gap-10';
+			return 'lg:grid lg:grid-cols-[minmax(0,42rem)_15.5rem] lg:justify-between lg:gap-10';
 		}
 		return '';
 	});
@@ -151,7 +151,7 @@
 		<TOC {headings} mode="desktop" breakpoint="xl" />
 	{/if}
 
-	<article bind:this={articleEl} class="min-w-0 max-w-3xl {hasFootnotes ? 'has-sidenotes' : ''}">
+	<article bind:this={articleEl} class="min-w-0 max-w-2xl {hasFootnotes ? 'has-sidenotes' : ''}">
 		{#if hasToc}
 			<TOC {headings} mode="mobile" breakpoint={hasFootnotes ? 'xl' : 'lg'} />
 		{/if}

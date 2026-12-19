@@ -1,5 +1,5 @@
 import { getDrawerEntries, type Drawer } from '#lib/server/content.ts';
-import { TOOLS } from '#lib/tools.ts';
+import { PUBLIC_TOOLS } from '#lib/tools.ts';
 import type { RequestHandler } from './$types';
 
 export const prerender = true;
@@ -19,7 +19,7 @@ export const GET: RequestHandler = () => {
 		'',
 		"> Khalid's personal blog — posts, notes, book reviews, recipes, data stories, and interactive browser tools. Written by hand.",
 		'',
-		'Every markdown entry has a clean `.md` twin at `<url>.md` (e.g. `/posts/uv-python.md`, `/recipes/aloo-keema.md`).',
+		'Every markdown entry has a clean `.md` twin at `<url>.md` (e.g. `/notes/uv-python.md`, `/recipes/aloo-keema.md`).',
 		''
 	];
 
@@ -37,7 +37,7 @@ export const GET: RequestHandler = () => {
 	}
 
 	lines.push('## Tools', '');
-	for (const tool of TOOLS.filter((t) => !t.test)) {
+	for (const tool of PUBLIC_TOOLS) {
 		lines.push(`- [${tool.name}](${SITE}/tools/${tool.slug}): ${tool.desc}`);
 	}
 	lines.push('');

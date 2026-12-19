@@ -7,7 +7,7 @@ export const prerender = true;
 export const GET: RequestHandler = () => {
 	const xml = buildRssXml(
 		'khalido.org',
-		"Khalid's personal blog — posts, notes, books, recipes, and tools.",
+		"Khalid's personal blog — posts, notes, books, and recipes.",
 		'/rss.xml',
 		getAllEntries()
 	);
