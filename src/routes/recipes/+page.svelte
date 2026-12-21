@@ -9,7 +9,7 @@
 	<title>Recipes — khalido.org</title>
 </svelte:head>
 
-<div class="max-w-3xl">
+<div class="max-w-2xl">
 	<header class="mb-6">
 		<h1 class="text-2xl font-bold tracking-tight text-stone-900">Recipes</h1>
 		<p class="mt-1 text-sm text-stone-500">
@@ -30,7 +30,7 @@
 					<div class="flex flex-wrap gap-1.5 sm:ml-auto">
 						{#each recipe.tags as tag (tag)}
 							<a href={resolve('/tags/[tag]', { tag })} class="text-xs text-pink-600/80 hover:underline">
-								#{tag}
+								{tag}
 							</a>
 						{/each}
 					</div>

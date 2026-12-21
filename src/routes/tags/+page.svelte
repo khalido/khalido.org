@@ -9,7 +9,7 @@
 	<title>Tags — khalido.org</title>
 </svelte:head>
 
-<div class="max-w-3xl">
+<div class="max-w-2xl">
 	<header class="mb-6">
 		<h1 class="text-2xl font-bold tracking-tight text-stone-900">Tags</h1>
 		<p class="mt-1 text-sm text-stone-500">
@@ -23,7 +23,7 @@
 				href={resolve('/tags/[tag]', { tag: item.tag })}
 				class="inline-flex items-baseline gap-1.5 rounded-md border border-stone-200 px-2.5 py-1 text-sm text-stone-700 transition-colors hover:border-pink-300 hover:bg-pink-50 hover:text-pink-700"
 			>
-				<span>#{item.tag}</span>
+				<span>{item.tag}</span>
 				<span class="font-mono text-xs text-stone-400">{item.count}</span>
 			</a>
 		{/each}

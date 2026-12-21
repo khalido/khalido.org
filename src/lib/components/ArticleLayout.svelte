@@ -209,9 +209,9 @@
 						{#each meta.tags as tag (tag)}
 							<a
 								href={resolve('/tags/[tag]', { tag })}
-								class="font-medium text-pink-600 hover:underline"
+								class="font-medium text-pink-600/90 hover:underline"
 							>
-								#{tag}
+								{tag}
 							</a>
 						{/each}
 					</div>

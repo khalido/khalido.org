@@ -68,11 +68,23 @@
 										</a>
 										<!-- eslint-enable -->
 									{/if}
+									{#if item.link && item.linkHost}
+										<!-- eslint-disable svelte/no-navigation-without-resolve -->
+										<a
+											href={item.link}
+											target="_blank"
+											rel="noopener noreferrer"
+											class="font-mono text-[11px] text-stone-500 hover:text-blue-700 hover:underline"
+										>
+											{item.linkHost} ↗
+										</a>
+										<!-- eslint-enable -->
+									{/if}
 									{#if item.tags.length}
-										<span class="inline-flex flex-wrap gap-1.5">
+										<span class="inline-flex flex-wrap gap-2">
 											{#each item.tags as tag (tag)}
-												<a href={resolve('/tags/[tag]', { tag })} class="text-pink-600/90 hover:underline">
-													#{tag}
+												<a href={resolve('/tags/[tag]', { tag })} class="text-pink-600/85 hover:underline">
+													{tag}
 												</a>
 											{/each}
 										</span>
@@ -111,13 +123,13 @@
 										<span class="font-mono text-xs text-amber-600">★{item.rating}</span>
 									{/if}
 									{#if item.tags.length}
-										<span class="inline-flex flex-wrap gap-1.5 text-xs">
+										<span class="inline-flex flex-wrap gap-2 text-xs">
 											{#each item.tags.slice(0, 3) as tag (tag)}
 												<a
 													href={resolve('/tags/[tag]', { tag })}
-													class="text-pink-600/85 hover:underline"
+													class="text-pink-600/80 hover:underline"
 												>
-													#{tag}
+													{tag}
 												</a>
 											{/each}
 										</span>
@@ -152,7 +164,7 @@
 						href={resolve('/tags/[tag]', { tag: t.tag })}
 						class="text-stone-600 hover:text-pink-600 hover:underline"
 					>
-						#{t.tag}
+						{t.tag}
 					</a>
 				{/each}
 			</div>

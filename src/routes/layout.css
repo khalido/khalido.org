@@ -89,20 +89,27 @@
 	}
 }
 
-/* Clean, tighter prose typography */
+/* Clean, readable prose typography (17px on full articles; .prose-sm overrides cleanly) */
 .prose {
 	--tw-prose-body: #374151;
 	--tw-prose-headings: #1c1917;
-	--tw-prose-links: #1c1917;
-	line-height: 1.65;
+	--tw-prose-links: #1d4ed8;
+	font-size: 1.0625rem;
+	line-height: 1.68;
 	overflow-wrap: break-word;
 }
 
+.prose.prose-sm {
+	font-size: 0.875rem;
+	line-height: 1.6;
+}
+
 .prose a {
-	text-decoration-color: #d6d3d1;
+	color: #1d4ed8;
+	text-decoration-color: rgba(29, 78, 216, 0.35);
 	text-underline-offset: 3px;
 	overflow-wrap: anywhere;
-	transition: text-decoration-color 120ms ease;
+	transition: color 120ms ease, text-decoration-color 120ms ease;
 }
 
 .prose :not(pre) > code {
@@ -110,7 +117,8 @@
 }
 
 .prose a:hover {
-	text-decoration-color: #db2777;
+	color: #1e40af;
+	text-decoration-color: #1d4ed8;
 }
 
 .prose p {

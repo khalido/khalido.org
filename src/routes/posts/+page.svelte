@@ -9,7 +9,7 @@
 	<title>Posts — khalido.org</title>
 </svelte:head>
 
-<div class="max-w-3xl">
+<div class="max-w-2xl">
 	<header class="mb-6">
 		<h1 class="text-2xl font-bold tracking-tight text-stone-900">Posts</h1>
 		<p class="mt-1 text-sm text-stone-500">
@@ -35,7 +35,7 @@
 								href={resolve('/tags/[tag]', { tag })}
 								class="text-xs text-pink-600/80 hover:underline"
 							>
-								#{tag}
+								{tag}
 							</a>
 						{/each}
 					</div>
