@@ -12,7 +12,8 @@ export const GLOBAL_EMBEDS: Record<string, EmbedLoader> = {
 	CodeRunner: () => import('./CodeRunner.svelte'),
 	Chart: () => import('./QuickChart.svelte'),
 	QuickChart: () => import('./QuickChart.svelte'),
-	YouTube: () => import('./YouTube.svelte')
+	YouTube: () => import('./YouTube.svelte'),
+	DatasetteLite: () => import('./DatasetteLite.svelte')
 };
 
 /**
@@ -26,7 +27,11 @@ export const GLOBAL_EMBEDS: Record<string, EmbedLoader> = {
 const colocatedModules = (
 	import.meta.env.DEV
 		? import.meta.glob('/content/**/*.svelte')
-		: import.meta.glob(['/content/**/*.svelte', '!/content/posts/aus-housing-income/*.svelte'])
+		: import.meta.glob([
+				'/content/**/*.svelte',
+				'!/content/posts/aus-housing-income/*.svelte',
+				'!/content/posts/global-ai-compute-datasette/*.svelte'
+			])
 ) as Record<string, EmbedLoader>;
 
 /**

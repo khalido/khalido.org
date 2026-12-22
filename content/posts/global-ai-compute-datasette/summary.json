@@ -1,0 +1,444 @@
+{
+  "generated": "2026-12-22",
+  "source": "Epoch AI (CC BY 4.0)",
+  "dbPath": "/data/epoch-ai-compute.db",
+  "dbSizeKb": 744.0,
+  "latestModelDate": "2026-12-17",
+  "totals": {
+    "trackedCampusPowerMw": 16442.0,
+    "trackedCampusH100eMillions": 17.49
+  },
+  "counts": {
+    "data_centers": 101,
+    "timelines": 625,
+    "gpu_clusters": 482,
+    "ml_hardware": 183,
+    "notable_ai_models": 1119
+  },
+  "topCampuses": [
+    {
+      "name": "Colossus 2",
+      "owner": "SpaceXAI",
+      "country": "United States",
+      "power_mw": 1246.0,
+      "h100e_k": 1475.5,
+      "capex_b": 47.2,
+      "chips": "B200,B300"
+    },
+    {
+      "name": "Anthropic-Amazon New Carlisle",
+      "owner": "Amazon",
+      "country": "United States",
+      "power_mw": 1037.0,
+      "h100e_k": 818.4,
+      "capex_b": 39.3,
+      "chips": "Trainium2"
+    },
+    {
+      "name": "Meta Prometheus",
+      "owner": "Meta",
+      "country": "United States",
+      "power_mw": 833.0,
+      "h100e_k": 962.0,
+      "capex_b": 31.6,
+      "chips": "B200,B300"
+    },
+    {
+      "name": "OpenAI Stargate Abilene",
+      "owner": "Oracle",
+      "country": "United States",
+      "power_mw": 824.0,
+      "h100e_k": 1018.7,
+      "capex_b": 31.2,
+      "chips": "B200,B300"
+    },
+    {
+      "name": "Microsoft Fairwater Atlanta",
+      "owner": "Microsoft",
+      "country": "United States",
+      "power_mw": 636.0,
+      "h100e_k": 768.8,
+      "capex_b": 24.1,
+      "chips": "B200"
+    },
+    {
+      "name": "DayOne Nusajaya",
+      "owner": "",
+      "country": "Malaysia",
+      "power_mw": 473.0,
+      "h100e_k": 583.8,
+      "capex_b": 17.9,
+      "chips": "H100,B300"
+    },
+    {
+      "name": "DayOne Kempas",
+      "owner": "",
+      "country": "Malaysia",
+      "power_mw": 421.7,
+      "h100e_k": 480.6,
+      "capex_b": 16.0,
+      "chips": "B300"
+    },
+    {
+      "name": "Microsoft Fairwater Wisconsin",
+      "owner": "Microsoft",
+      "country": "United States",
+      "power_mw": 369.0,
+      "h100e_k": 445.7,
+      "capex_b": 14.0,
+      "chips": "B200"
+    },
+    {
+      "name": "Google Pryor (North)",
+      "owner": "Google",
+      "country": "United States",
+      "power_mw": 368.0,
+      "h100e_k": 636.7,
+      "capex_b": 13.9,
+      "chips": "TPU v5p,TPU v5e"
+    },
+    {
+      "name": "Colossus 1",
+      "owner": "SpaceXAI",
+      "country": "United States",
+      "power_mw": 340.0,
+      "h100e_k": 275.8,
+      "capex_b": 12.9,
+      "chips": "H100,H200,B200"
+    },
+    {
+      "name": "Google New Albany",
+      "owner": "Google",
+      "country": "United States",
+      "power_mw": 333.0,
+      "h100e_k": 323.9,
+      "capex_b": 12.6,
+      "chips": "TPU v5e,TPU v5p,TPU v6e"
+    },
+    {
+      "name": "Google Columbus",
+      "owner": "Google",
+      "country": "United States",
+      "power_mw": 303.0,
+      "h100e_k": 332.0,
+      "capex_b": 11.5,
+      "chips": "TPU v5e,TPU v5p,TPU v6e,TPU v7"
+    },
+    {
+      "name": "Amazon Madison Mega Site",
+      "owner": "Amazon",
+      "country": "United States",
+      "power_mw": 284.0,
+      "h100e_k": 214.3,
+      "capex_b": 10.8,
+      "chips": "Trainium2"
+    },
+    {
+      "name": "CoreWeave Denton TX",
+      "owner": "CoreWeave",
+      "country": "United States",
+      "power_mw": 262.0,
+      "h100e_k": 252.7,
+      "capex_b": 9.9,
+      "chips": "B200"
+    }
+  ],
+  "byCountry": [
+    {
+      "country": "United States",
+      "campuses": 79,
+      "power_mw": 13552.3,
+      "h100e_m": 14.95,
+      "capex_b": 513.4
+    },
+    {
+      "country": "Malaysia",
+      "campuses": 4,
+      "power_mw": 1250.7,
+      "h100e_m": 1.44,
+      "capex_b": 47.4
+    },
+    {
+      "country": "China",
+      "campuses": 7,
+      "power_mw": 1051.9,
+      "h100e_m": 0.43,
+      "capex_b": 39.8
+    },
+    {
+      "country": "United Arab Emirates",
+      "campuses": 1,
+      "power_mw": 200.0,
+      "h100e_m": 0.25,
+      "capex_b": 7.6
+    },
+    {
+      "country": "United Kingdom",
+      "campuses": 1,
+      "power_mw": 88.0,
+      "h100e_m": 0.12,
+      "capex_b": 3.3
+    },
+    {
+      "country": "Finland",
+      "campuses": 1,
+      "power_mw": 75.0,
+      "h100e_m": 0.05,
+      "capex_b": 2.8
+    },
+    {
+      "country": "Indonesia",
+      "campuses": 1,
+      "power_mw": 72.0,
+      "h100e_m": 0.08,
+      "capex_b": 2.7
+    },
+    {
+      "country": "Norway",
+      "campuses": 2,
+      "power_mw": 42.0,
+      "h100e_m": 0.05,
+      "capex_b": 1.6
+    },
+    {
+      "country": "Australia",
+      "campuses": 1,
+      "power_mw": 41.0,
+      "h100e_m": 0.05,
+      "capex_b": 1.6
+    },
+    {
+      "country": "Portugal",
+      "campuses": 1,
+      "power_mw": 33.0,
+      "h100e_m": 0.03,
+      "capex_b": 1.3
+    },
+    {
+      "country": "France",
+      "campuses": 1,
+      "power_mw": 31.0,
+      "h100e_m": 0.03,
+      "capex_b": 1.2
+    },
+    {
+      "country": "Iceland",
+      "campuses": 1,
+      "power_mw": 5.1,
+      "h100e_m": 0.01,
+      "capex_b": 0.2
+    }
+  ],
+  "powerTimeline": [
+    {
+      "quarter": "2024-Q1",
+      "cutoff": "2024-03-31",
+      "projected": false,
+      "power_mw": 682.0,
+      "h100e_m": 0.26,
+      "active_campuses": 9
+    },
+    {
+      "quarter": "2024-Q2",
+      "cutoff": "2024-06-30",
+      "projected": false,
+      "power_mw": 1184.0,
+      "h100e_m": 0.49,
+      "active_campuses": 14
+    },
+    {
+      "quarter": "2024-Q3",
+      "cutoff": "2024-09-30",
+      "projected": false,
+      "power_mw": 1736.0,
+      "h100e_m": 0.74,
+      "active_campuses": 17
+    },
+    {
+      "quarter": "2024-Q4",
+      "cutoff": "2024-12-31",
+      "projected": false,
+      "power_mw": 2554.0,
+      "h100e_m": 1.21,
+      "active_campuses": 23
+    },
+    {
+      "quarter": "2025-Q1",
+      "cutoff": "2025-03-31",
+      "projected": false,
+      "power_mw": 3416.0,
+      "h100e_m": 1.52,
+      "active_campuses": 27
+    },
+    {
+      "quarter": "2025-Q2",
+      "cutoff": "2025-06-30",
+      "projected": false,
+      "power_mw": 4976.0,
+      "h100e_m": 2.69,
+      "active_campuses": 32
+    },
+    {
+      "quarter": "2025-Q3",
+      "cutoff": "2025-09-30",
+      "projected": false,
+      "power_mw": 6192.0,
+      "h100e_m": 3.91,
+      "active_campuses": 41
+    },
+    {
+      "quarter": "2025-Q4",
+      "cutoff": "2025-12-31",
+      "projected": false,
+      "power_mw": 8936.0,
+      "h100e_m": 6.21,
+      "active_campuses": 48
+    },
+    {
+      "quarter": "2026-Q1",
+      "cutoff": "2026-03-31",
+      "projected": false,
+      "power_mw": 11041.0,
+      "h100e_m": 7.86,
+      "active_campuses": 56
+    },
+    {
+      "quarter": "2026-Q2",
+      "cutoff": "2026-06-30",
+      "projected": false,
+      "power_mw": 16022.0,
+      "h100e_m": 12.36,
+      "active_campuses": 71
+    },
+    {
+      "quarter": "2026-Q3",
+      "cutoff": "2026-09-30",
+      "projected": false,
+      "power_mw": 18778.0,
+      "h100e_m": 15.11,
+      "active_campuses": 78
+    },
+    {
+      "quarter": "2026-Q4",
+      "cutoff": "2026-12-31",
+      "projected": false,
+      "power_mw": 23328.0,
+      "h100e_m": 19.7,
+      "active_campuses": 88
+    },
+    {
+      "quarter": "2027-Q2",
+      "cutoff": "2027-06-30",
+      "projected": true,
+      "power_mw": 27559.0,
+      "h100e_m": 24.39,
+      "active_campuses": 93
+    },
+    {
+      "quarter": "2027-Q4",
+      "cutoff": "2027-12-31",
+      "projected": true,
+      "power_mw": 35029.0,
+      "h100e_m": 35.85,
+      "active_campuses": 96
+    },
+    {
+      "quarter": "2028-Q2",
+      "cutoff": "2028-06-30",
+      "projected": true,
+      "power_mw": 40413.0,
+      "h100e_m": 44.47,
+      "active_campuses": 96
+    },
+    {
+      "quarter": "2028-Q4",
+      "cutoff": "2028-12-31",
+      "projected": true,
+      "power_mw": 50281.0,
+      "h100e_m": 64.43,
+      "active_campuses": 101
+    }
+  ],
+  "topChips": [
+    {
+      "chip": "NVIDIA H100 SXM5 80GB",
+      "manufacturer": "NVIDIA",
+      "clusters": 77,
+      "chips": 948768,
+      "h100e_k": 1076.7,
+      "mw": 1497.7
+    },
+    {
+      "chip": "NVIDIA H200 SXM",
+      "manufacturer": "NVIDIA",
+      "clusters": 7,
+      "chips": 128800,
+      "h100e_k": 128.8,
+      "mw": 182.7
+    },
+    {
+      "chip": "NVIDIA A100",
+      "manufacturer": "NVIDIA",
+      "clusters": 73,
+      "chips": 191782,
+      "h100e_k": 60.5,
+      "mw": 174.5
+    },
+    {
+      "chip": "NVIDIA GH200",
+      "manufacturer": "NVIDIA",
+      "clusters": 11,
+      "chips": 59908,
+      "h100e_k": 59.9,
+      "mw": 64.0
+    },
+    {
+      "chip": "AMD Instinct MI300A",
+      "manufacturer": "AMD",
+      "clusters": 5,
+      "chips": 51696,
+      "h100e_k": 51.2,
+      "mw": 44.1
+    },
+    {
+      "chip": "AMD Instinct MI300X",
+      "manufacturer": "AMD",
+      "clusters": 3,
+      "chips": 20384,
+      "h100e_k": 26.9,
+      "mw": 31.2
+    },
+    {
+      "chip": "AMD Radeon Instinct MI250X",
+      "manufacturer": "AMD",
+      "clusters": 7,
+      "chips": 68672,
+      "h100e_k": 13.3,
+      "mw": 72.0
+    },
+    {
+      "chip": "Google TPU v4",
+      "manufacturer": "Google",
+      "clusters": 4,
+      "chips": 71680,
+      "h100e_k": 10.0,
+      "mw": 51.4
+    },
+    {
+      "chip": "GroqChip LPU v1",
+      "manufacturer": "",
+      "clusters": 1,
+      "chips": 19725,
+      "h100e_k": 7.5,
+      "mw": 8.5
+    },
+    {
+      "chip": "NVIDIA A100 SXM4 80 GB",
+      "manufacturer": "NVIDIA",
+      "clusters": 8,
+      "chips": 18608,
+      "h100e_k": 5.9,
+      "mw": 15.9
+    }
+  ]
+}

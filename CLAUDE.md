@@ -78,7 +78,7 @@ draft: true
 ---
 Commentary goes here.
 ```
-Files go in `content/notes/`. Title is optional (falls back to first sentence). See `docs/obsidian-link-clipper.md` for the capture workflow.
+Files go in `content/notes/` named `YYYY-MM-DD-slug.md` (sorted chronologically on disk; `content.config.ts` strips the date prefix for `/notes/<slug>` URLs and asserts it matches frontmatter `date`). Title is optional (falls back to first sentence). See `docs/obsidian-link-clipper.md` for the capture workflow.
 
 ### Reviewing a blog post
 
@@ -168,7 +168,7 @@ grep -rl 'keema\|kebab' content/
 
 - **Shared static JSON for tools/routes**: `static/data/<topic>/` — served at `/data/<topic>/...`
 - **Post-specific JSON for colocated components**: `content/posts/<slug>/data.json` — imported directly as a Vite JSON module inside `_Chart.svelte` (zero runtime fetch, bundled cleanly)
-- **Fetch scripts**: `scripts/` for shared site data, or `content/posts/<slug>/_scripts/` for post-specific data pipelines. Run manually, not on every build.
+- **Fetch scripts**: `scripts/` for shared site data, or `content/posts/<slug>/_scripts/` for post-specific data pipelines. Run manually, not on every build. For Python post scripts, use PEP 723 `uv` inline scripts (`#!/usr/bin/env -S uv run --script` + `# /// script` header) so dependencies stay self-contained without a repo-level `.venv` or `pyproject.toml`.
 
 ### Typography, Shiki & LayerChart 2
 
