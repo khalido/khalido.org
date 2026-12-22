@@ -19,18 +19,23 @@ In Obsidian Web Clipper settings, create a new template called **"Link Post"**:
 
 **Folder:**
 ```
-src/content/blog/links
+content/notes
 ```
 
 **Template content:**
 ```markdown
 ---
 date: {{date:YYYY-MM-DD}}
+kind: link
 link: {{url}}
 tags: []
+draft: true
 ---
 
-[{{title}}]({{url}}). {{selection|blockquote}}
+TODO: write this
+
+{{selection|blockquote}}
+— [{{title}}]({{url}})
 ```
 
 ## Workflow
@@ -47,7 +52,7 @@ tags: []
 - Title is optional — add one manually if you want a heading on the post
 - Tags are empty by default — add them during the edit step
 - Add `draft: true` only if you want to hold it back from publishing
-- All link posts live in `src/content/blog/links/`
+- All asides/link notes live in `content/notes/`
 
 ## Frontmatter Reference
 

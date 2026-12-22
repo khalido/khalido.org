@@ -1,5 +1,6 @@
 import { error } from '@sveltejs/kit';
 import { getAllEntries, getAllTags } from '#lib/server/content.ts';
+import { buildStreamItems } from '#lib/server/stream.ts';
 import { PUBLIC_TOOLS } from '#lib/tools.ts';
 import type { EntryGenerator, PageServerLoad } from './$types';
 
@@ -9,33 +10,16 @@ export const entries: EntryGenerator = () => {
 	return getAllTags().map(({ tag }) => ({ tag }));
 };
 
-export const load: PageServerLoad = ({ params }) => {
+export const load: PageServerLoad = async ({ params }) => {
 	const tag = params.tag;
-	const matchingEntries = getAllEntries()
-		.filter((e) => e.tags.includes(tag))
-		.map((e) => ({
-			id: `${e.drawer}:${e.slug}`,
-			drawer: e.drawer as 'posts' | 'notes' | 'books' | 'recipes' | 'tools',
-			title: e.title,
-			url: e.url,
-			date: e.date,
-			excerpt: e.excerpt,
-			tags: e.tags
-		}));
+	const matchingEntries = getAllEntries().filter((e) => e.tags.includes(tag));
+	const matchingTools = PUBLIC_TOOLS.filter((t) => t.tags.includes(tag));
 
-	const matchingTools = PUBLIC_TOOLS.filter((t) => t.tags.includes(tag)).map((t) => ({
-		id: `tools:${t.slug}`,
-		drawer: 'tools' as const,
-		title: t.name,
-		url: `/tools/${t.slug}`,
-		date: t.date,
-		excerpt: t.desc,
-		tags: t.tags
-	}));
-
-	const items = [...matchingEntries, ...matchingTools].sort((a, b) =>
-		b.date.localeCompare(a.date)
-	);
+	const items = await buildStreamItems({
+		entries: matchingEntries,
+		tools: matchingTools,
+		inlineLimit: 40
+	});
 
 	if (items.length === 0) error(404, `No items tagged "${tag}"`);
 

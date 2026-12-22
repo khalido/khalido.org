@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { defineCollection, isoDateSchema } from '#lib/content-kit/index.ts';
+import { defineCollection, isoDateSchema, normalizeSlug } from '#lib/content-kit/index.ts';
 
 function normalizeTag(tag: string): string {
 	return tag
@@ -23,6 +23,28 @@ function hostnameLabel(url: string): string {
 	} catch {
 		return url;
 	}
+}
+
+function firstSentenceTitle(text: string, maxLen = 78): string {
+	const clean = text.replace(/\s+/g, ' ').trim();
+	if (!clean) return '';
+	const re = /[.!?](?:\s|$)/g;
+	let m: RegExpExecArray | null;
+	let candidate = clean;
+	while ((m = re.exec(clean)) !== null) {
+		if (m.index < 12) continue;
+		const before = clean.slice(Math.max(0, m.index - 4), m.index + 1);
+		if (/(?:^|\s)(?:e\.g\.|i\.e\.|dr\.|mr\.|ms\.|mrs\.|vs\.|no\.|st\.|etc\.)$/i.test(before)) {
+			continue;
+		}
+		candidate = clean.slice(0, m.index + 1).trim();
+		break;
+	}
+	if (candidate.length <= maxLen) return candidate;
+	const sliced = candidate.slice(0, maxLen - 1);
+	const cut = sliced.lastIndexOf(' ');
+	const trimmed = cut > Math.floor(maxLen * 0.5) ? sliced.slice(0, cut) : sliced;
+	return trimmed.replace(/[,;:\-—–\s]+$/, '') + '…';
 }
 
 const byDateDesc = <T extends { data: { date: string } }>(a: T, b: T) =>
@@ -63,6 +85,7 @@ export const notesCollection = defineCollection({
 		import: 'default',
 		eager: true
 	}),
+	slug: (filePath) => normalizeSlug(filePath).replace(/^\d{4}-\d{2}-\d{2}-/, ''),
 	schema: z.strictObject({
 		title: z.string().trim().min(1).optional(),
 		date: isoDateSchema,
@@ -80,12 +103,20 @@ export const notesCollection = defineCollection({
 		kind: z.enum(['link', 'quote', 'note']).optional()
 	}),
 	transform: (doc) => {
+		const base = doc.sourcePath.split('/').pop() ?? '';
+		const datePrefix = base.match(/^(\d{4}-\d{2}-\d{2})-/);
+		if (datePrefix && datePrefix[1] !== doc.data.date) {
+			throw new Error(
+				`[content-kit:notes] Filename date "${datePrefix[1]}" does not match frontmatter date "${doc.data.date}" in ${doc.sourcePath}`
+			);
+		}
 		const kind =
 			doc.data.kind ??
 			(doc.data.quoteSource ? 'quote' : doc.data.link ? 'link' : ('note' as const));
+		const fallbackTitle = firstSentenceTitle(doc.data.summary ?? doc.data.note ?? doc.excerpt);
 		const displayTitle =
 			doc.data.title ??
-			(doc.data.link ? hostnameLabel(doc.data.link) : doc.excerpt.slice(0, 64) || doc.slug);
+			(fallbackTitle || (doc.data.link ? hostnameLabel(doc.data.link) : doc.slug));
 		return { kind, displayTitle, hasExplicitTitle: Boolean(doc.data.title) };
 	},
 	sort: byDateDesc
