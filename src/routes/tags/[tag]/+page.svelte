@@ -56,5 +56,5 @@
 		</div>
 	{/if}
 
-	<ContentStream items={filtered} richCount={40} hideTag={data.tag} />
+	<ContentStream items={filtered} hideTag={data.tag} />
 </div>

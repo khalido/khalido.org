@@ -2,6 +2,8 @@ import type { ContentEntry } from './content.ts';
 import { renderMarkdown } from './markdown.ts';
 import type { ToolManifestEntry } from '#lib/tools.ts';
 
+export const HOME_PAGE_SIZE = 25;
+
 export interface StreamItem {
 	id: string;
 	drawer: 'posts' | 'notes' | 'books' | 'recipes' | 'tools';
@@ -17,6 +19,13 @@ export interface StreamItem {
 	excerpt: string;
 	html?: string;
 	rating?: number;
+}
+
+export interface StreamPagination {
+	page: number;
+	totalPages: number;
+	totalItems: number;
+	pageSize: number;
 }
 
 function stripAiBlocksFromHtml(html: string): string {
@@ -35,12 +44,14 @@ function linkHostname(url?: string): string | undefined {
 export async function buildStreamItems(options: {
 	entries: ContentEntry[];
 	tools?: ToolManifestEntry[];
+	offset?: number;
+	limit?: number;
 	inlineLimit?: number;
 }): Promise<StreamItem[]> {
-	const { entries, tools = [], inlineLimit = 18 } = options;
+	const { entries, tools = [], offset = 0, limit, inlineLimit } = options;
 
 	const rawById = new Map<string, ContentEntry>();
-	const items: StreamItem[] = [
+	const allItems: StreamItem[] = [
 		...entries.map((e) => {
 			const id = `${e.drawer}:${e.slug}`;
 			rawById.set(id, e);
@@ -73,8 +84,11 @@ export async function buildStreamItems(options: {
 		}))
 	].sort((a, b) => b.date.localeCompare(a.date) || a.id.localeCompare(b.id));
 
-	// Render inline HTML ONLY for short notes inside the visible rich window so unused HTML never bloats payloads
-	const topWindow = items.slice(0, inlineLimit);
+	const items = limit !== undefined ? allItems.slice(offset, offset + limit) : allItems.slice(offset);
+	const renderCap = inlineLimit ?? items.length;
+
+	// Render inline HTML ONLY for short notes inside the visible slice so unused HTML never bloats payloads
+	const topWindow = items.slice(0, renderCap);
 	await Promise.all(
 		topWindow.map(async (item) => {
 			if (item.drawer !== 'notes') return;
@@ -90,4 +104,30 @@ export async function buildStreamItems(options: {
 	);
 
 	return items;
+}
+
+export async function buildPaginatedHomeStream(options: {
+	entries: ContentEntry[];
+	tools: ToolManifestEntry[];
+	page: number;
+	pageSize?: number;
+}): Promise<{ items: StreamItem[]; pagination: StreamPagination } | null> {
+	const { entries, tools, page, pageSize = HOME_PAGE_SIZE } = options;
+	const totalItems = entries.length + tools.length;
+	const totalPages = Math.max(1, Math.ceil(totalItems / pageSize));
+	if (!Number.isInteger(page) || page < 1 || page > totalPages) return null;
+
+	const offset = (page - 1) * pageSize;
+	const items = await buildStreamItems({
+		entries,
+		tools,
+		offset,
+		limit: pageSize,
+		inlineLimit: pageSize
+	});
+
+	return {
+		items,
+		pagination: { page, totalPages, totalItems, pageSize }
+	};
 }

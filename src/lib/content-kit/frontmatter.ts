@@ -49,7 +49,7 @@ export const isoDateSchema = z.preprocess((val) => {
 /**
  * Strip markdown syntax into a plain-text excerpt.
  */
-export function stripMarkdownExcerpt(body: string, maxLen = 190): string {
+export function stripMarkdownExcerpt(body: string, maxLen = 230): string {
 	const cleaned = body
 		.replace(/<!--[\s\S]*?-->/g, '')
 		.replace(/^:::ai[\s\S]*?^:::/gm, '')

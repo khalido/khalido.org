@@ -1,12 +1,26 @@
 <script lang="ts">
-	import { onMount, tick } from 'svelte';
+	import { onMount } from 'svelte';
+	import type { Attachment } from 'svelte/attachments';
 	import { goto } from '$app/navigation';
 	import { resolve } from '$app/paths';
+	import { page } from '$app/state';
 	import {
 		loadSearchEngine,
 		runSearch,
-		toggleTagInQuery
+		toggleTagInQuery,
+		type SearchDrawer
 	} from '#lib/search.ts';
+
+	type Scope = 'all' | SearchDrawer;
+
+	const SCOPES: Array<{ id: Scope; label: string }> = [
+		{ id: 'all', label: 'All' },
+		{ id: 'posts', label: 'Posts' },
+		{ id: 'notes', label: 'Notes' },
+		{ id: 'books', label: 'Books' },
+		{ id: 'recipes', label: 'Recipes' },
+		{ id: 'tools', label: 'Tools' }
+	];
 
 	let {
 		open = $bindable(false)
@@ -15,11 +29,26 @@
 	} = $props();
 
 	let query = $state('');
+	let scopeOverride = $state<Scope | null>(null);
 	let selectedIdx = $state(0);
-	let inputEl = $state<HTMLInputElement | null>(null);
-	let listEl = $state<HTMLElement | null>(null);
+	let inputNode: HTMLInputElement | null = null;
+	let listNode: HTMLElement | null = null;
 	let engine = $state.raw<Awaited<ReturnType<typeof loadSearchEngine>> | null>(null);
 	let loading = $state(false);
+
+	function inferContextFromPath(pathname: string): { scope: Scope; tag: string | null } {
+		if (pathname === '/posts' || pathname.startsWith('/posts/')) return { scope: 'posts', tag: null };
+		if (pathname === '/notes' || pathname.startsWith('/notes/')) return { scope: 'notes', tag: null };
+		if (pathname === '/books' || pathname.startsWith('/books/')) return { scope: 'books', tag: null };
+		if (pathname === '/recipes' || pathname.startsWith('/recipes/')) return { scope: 'recipes', tag: null };
+		if (pathname === '/tools' || pathname.startsWith('/tools/')) return { scope: 'tools', tag: null };
+		const tagMatch = pathname.match(/^\/tags\/([^/]+)$/);
+		if (tagMatch) return { scope: 'all', tag: decodeURIComponent(tagMatch[1]) };
+		return { scope: 'all', tag: null };
+	}
+
+	const routeContext = $derived(inferContextFromPath(page.url.pathname));
+	const scope = $derived<Scope>(scopeOverride ?? routeContext.scope);
 
 	async function ensureEngine() {
 		if (engine || loading) return;
@@ -33,22 +62,37 @@
 		}
 	}
 
-	async function focusPalette() {
-		await tick();
-		inputEl?.focus();
+	const attachInput: Attachment<HTMLInputElement> = (node) => {
+		inputNode = node;
+		node.focus();
 		void ensureEngine();
-	}
+		return () => {
+			if (inputNode === node) inputNode = null;
+		};
+	};
+
+	const attachList: Attachment<HTMLElement> = (node) => {
+		listNode = node;
+		return () => {
+			if (listNode === node) listNode = null;
+		};
+	};
 
 	function openPalette(initialQuery?: string) {
-		if (typeof initialQuery === 'string') query = initialQuery;
+		scopeOverride = null;
+		if (typeof initialQuery === 'string') {
+			query = initialQuery;
+		} else if (!query && routeContext.tag) {
+			query = `#${routeContext.tag} `;
+		}
 		open = true;
 		selectedIdx = 0;
-		void focusPalette();
 	}
 
 	function closePalette() {
 		open = false;
 		query = '';
+		scopeOverride = null;
 		selectedIdx = 0;
 	}
 
@@ -80,15 +124,23 @@
 		}
 	}
 
-	$effect(() => {
-		if (open) {
-			void focusPalette();
-		}
-	});
-
 	const results = $derived.by(() => {
 		if (!engine) return { hits: [], suggestedTags: [], parsed: { tagFilters: [], text: '', trailingTagPrefix: null } };
-		return runSearch(engine, query, 'all', 14);
+		return runSearch(engine, query, scope, 16);
+	});
+
+	const scopeCounts = $derived.by(() => {
+		if (!engine) return null;
+		const counts: Record<Scope, number> = {
+			all: engine.docs.length,
+			posts: 0,
+			notes: 0,
+			books: 0,
+			recipes: 0,
+			tools: 0
+		};
+		for (const d of engine.docs) counts[d.drawer]++;
+		return counts;
 	});
 
 	const activeIdx = $derived(
@@ -96,7 +148,7 @@
 	);
 
 	function scrollActiveIntoView(idx: number) {
-		const item = listEl?.querySelector<HTMLElement>(`[data-search-idx="${idx}"]`);
+		const item = listNode?.querySelector<HTMLElement>(`[data-search-idx="${idx}"]`);
 		item?.scrollIntoView({ block: 'nearest' });
 	}
 
@@ -125,7 +177,13 @@
 	function applyTag(tag: string) {
 		query = toggleTagInQuery(query, tag);
 		selectedIdx = 0;
-		inputEl?.focus();
+		inputNode?.focus();
+	}
+
+	function selectScope(next: Scope) {
+		scopeOverride = next;
+		selectedIdx = 0;
+		inputNode?.focus();
 	}
 </script>
 
@@ -150,12 +208,14 @@
 			<div class="flex items-center gap-2.5 border-b border-yellow-200/90 bg-yellow-100/80 px-3.5 py-2.5">
 				<span class="shrink-0 font-mono text-xs font-bold text-stone-500" aria-hidden="true">/</span>
 				<input
-					bind:this={inputEl}
+					{@attach attachInput}
 					bind:value={query}
 					oninput={() => (selectedIdx = 0)}
 					onkeydown={handleInputKeydown}
 					type="search"
-					placeholder="Search posts, notes, books, tools, or #tag…"
+					placeholder={scope === 'all'
+						? 'Search all posts, notes, books, tools, or #tag…'
+						: `Search all ${scope} (or switch to All)…`}
 					class="w-full bg-transparent text-sm text-stone-900 placeholder:text-stone-500 focus:outline-none"
 				/>
 				<button
@@ -167,9 +227,26 @@
 				</button>
 			</div>
 
+			<!-- Full-corpus scope switcher (auto-selects current drawer, searches every page) -->
+			<div class="flex flex-wrap items-center gap-1 border-b border-stone-100 bg-stone-50/80 px-3.5 py-1.5 text-[11px]">
+				{#each SCOPES as s (s.id)}
+					<button
+						type="button"
+						onclick={() => selectScope(s.id)}
+						class="rounded px-2 py-0.5 font-medium transition-colors {scope === s.id
+							? 'bg-stone-900 text-white'
+							: 'text-stone-500 hover:bg-stone-200/70 hover:text-stone-900'}"
+					>
+						{s.label}{#if scopeCounts}
+							<span class="ml-1 font-mono text-[10px] opacity-65">{scopeCounts[s.id]}</span>
+						{/if}
+					</button>
+				{/each}
+			</div>
+
 			<!-- Active #tags + suggested #tags -->
 			{#if results.parsed.tagFilters.length > 0 || results.suggestedTags.length > 0}
-				<div class="flex flex-wrap items-center gap-1.5 border-b border-stone-100 bg-stone-50/60 px-3.5 py-2 text-xs">
+				<div class="flex flex-wrap items-center gap-1.5 border-b border-stone-100 bg-stone-50/40 px-3.5 py-1.5 text-xs">
 					{#each results.parsed.tagFilters as tag (tag)}
 						<button
 							type="button"
@@ -191,14 +268,25 @@
 				</div>
 			{/if}
 
-			<div bind:this={listEl} class="max-h-[65vh] sm:max-h-[55vh] overflow-y-auto divide-y divide-stone-100">
+			<div {@attach attachList} class="max-h-[65vh] sm:max-h-[55vh] overflow-y-auto divide-y divide-stone-100">
 				{#if loading}
 					<div class="px-4 py-8 text-center font-mono text-xs text-stone-400">
 						Loading search index…
 					</div>
 				{:else if results.hits.length === 0}
 					<div class="px-4 py-8 text-center text-sm text-stone-500">
-						No matches for “{query}”. Try a shorter word or <span class="font-mono text-pink-600">#tag</span>.
+						No matches in {scope === 'all' ? 'the archive' : scope} for “{query}”.
+						{#if scope !== 'all'}
+							<button
+								type="button"
+								onclick={() => selectScope('all')}
+								class="ml-1 font-medium text-blue-700 hover:underline"
+							>
+								Search all →
+							</button>
+						{:else}
+							Try a shorter word or <span class="font-mono text-pink-600">#tag</span>.
+						{/if}
 					</div>
 				{:else}
 					{#each results.hits as hit, i (hit.doc.id)}

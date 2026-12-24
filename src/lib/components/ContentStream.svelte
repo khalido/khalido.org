@@ -4,13 +4,10 @@
 
 	interface Props {
 		items: StreamItem[];
-		richCount?: number;
 		hideTag?: string;
 	}
 
-	let { items, richCount = 18, hideTag }: Props = $props();
-
-	const richIds = $derived(new Set(items.slice(0, richCount).map((item) => item.id)));
+	let { items, hideTag }: Props = $props();
 
 	const yearGroups = $derived.by(() => {
 		const groups: Array<{ year: string; items: StreamItem[] }> = [];
@@ -53,10 +50,9 @@
 			</h2>
 			<div class="divide-y divide-stone-100">
 				{#each group.items as item (item.id)}
-					{@const isRich = richIds.has(item.id)}
-					{@const rowTags = visibleTags(item.tags, isRich && item.drawer === 'notes' ? undefined : 3)}
-					<article class={isRich ? 'py-2.5 first:pt-1' : 'py-1.5 first:pt-1'}>
-						{#if isRich && item.drawer === 'notes' && item.html}
+					{@const rowTags = visibleTags(item.tags, item.drawer === 'notes' && item.html ? undefined : 3)}
+					<article class="py-3 first:pt-1">
+						{#if item.drawer === 'notes' && item.html}
 							<div class="flex flex-wrap items-baseline gap-x-2 text-xs text-stone-400">
 								<span class="rounded bg-amber-50 px-1.5 py-0.5 font-medium text-amber-700">
 									{item.kind}
@@ -123,12 +119,8 @@
 								<a
 									href={item.url}
 									class="{item.drawer === 'posts'
-										? isRich
-											? 'text-[15.5px] font-semibold text-stone-950'
-											: 'text-[14.5px] font-semibold text-stone-900'
-										: isRich
-											? 'text-[15px] font-medium text-stone-900'
-											: 'text-sm font-medium text-stone-800'} hover:underline"
+										? 'text-[15.5px] font-semibold text-stone-950'
+										: 'text-[15px] font-semibold text-stone-900'} hover:underline"
 								>
 									{item.title}
 								</a>
@@ -166,10 +158,8 @@
 									</time>
 								{/if}
 							</div>
-							{#if isRich && item.excerpt && item.drawer !== 'notes'}
-								<p class="mt-0.5 text-sm leading-snug text-stone-600">{item.excerpt}</p>
-							{:else if isRich && item.drawer === 'notes' && item.excerpt && item.hasExplicitTitle}
-								<p class="mt-0.5 text-sm leading-snug text-stone-600">{item.excerpt}</p>
+							{#if item.excerpt && (item.drawer !== 'notes' || item.hasExplicitTitle)}
+								<p class="mt-1 text-sm leading-relaxed text-stone-600">{item.excerpt}</p>
 							{/if}
 						{/if}
 					</article>

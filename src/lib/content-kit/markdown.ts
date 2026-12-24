@@ -1,5 +1,21 @@
 import { defineMdastPlugin, markdownToHtml } from 'satteri';
-import { getSingletonHighlighter } from 'shiki';
+import { createHighlighterCore, type HighlighterCore } from 'shiki/core';
+import { createJavaScriptRegexEngine } from 'shiki/engine/javascript';
+import githubLight from 'shiki/dist/themes/github-light.mjs';
+import langBash from 'shiki/dist/langs/bash.mjs';
+import langCss from 'shiki/dist/langs/css.mjs';
+import langDiff from 'shiki/dist/langs/diff.mjs';
+import langHtml from 'shiki/dist/langs/html.mjs';
+import langJavascript from 'shiki/dist/langs/javascript.mjs';
+import langJson from 'shiki/dist/langs/json.mjs';
+import langJsonc from 'shiki/dist/langs/jsonc.mjs';
+import langMarkdown from 'shiki/dist/langs/markdown.mjs';
+import langPython from 'shiki/dist/langs/python.mjs';
+import langSql from 'shiki/dist/langs/sql.mjs';
+import langSvelte from 'shiki/dist/langs/svelte.mjs';
+import langToml from 'shiki/dist/langs/toml.mjs';
+import langTypescript from 'shiki/dist/langs/typescript.mjs';
+import langYaml from 'shiki/dist/langs/yaml.mjs';
 import type { Heading, MarkdownSegment } from './types.ts';
 
 export interface RenderedMarkdown {
@@ -35,29 +51,49 @@ export interface MarkdownRendererOptions {
 }
 
 const DEFAULT_LANG_ALIAS: Record<string, string> = {
-	ai: 'plaintext',
-	gitignore: 'plaintext',
+	ai: 'text',
+	gitignore: 'text',
+	plaintext: 'text',
+	txt: 'text',
+	js: 'javascript',
+	ts: 'typescript',
 	py: 'python',
 	sh: 'bash',
+	shell: 'bash',
+	zsh: 'bash',
+	md: 'markdown',
 	yml: 'yaml'
 };
 
-const PRELOADED_LANGS = [
-	'plaintext',
-	'javascript',
-	'typescript',
-	'svelte',
-	'html',
-	'css',
-	'json',
-	'jsonc',
-	'bash',
-	'python',
-	'markdown',
-	'yaml',
-	'sql',
-	'diff'
+const BUNDLED_LANGS = [
+	langJavascript,
+	langTypescript,
+	langSvelte,
+	langHtml,
+	langCss,
+	langJson,
+	langJsonc,
+	langBash,
+	langPython,
+	langMarkdown,
+	langYaml,
+	langSql,
+	langDiff,
+	langToml
 ];
+
+let highlighterPromise: Promise<HighlighterCore> | null = null;
+
+function getFineGrainedHighlighter(): Promise<HighlighterCore> {
+	if (!highlighterPromise) {
+		highlighterPromise = createHighlighterCore({
+			themes: [githubLight],
+			langs: BUNDLED_LANGS,
+			engine: createJavaScriptRegexEngine()
+		});
+	}
+	return highlighterPromise;
+}
 
 const EMBED_SENTINEL_RE = /<!--CK_EMBED:(\d+)-->/g;
 
@@ -414,31 +450,18 @@ export function createMarkdownRenderer(options: MarkdownRendererOptions = {}) {
 		if (!codeFenceRe.test(html)) return html;
 		codeFenceRe.lastIndex = 0;
 
-		const highlighter = await getSingletonHighlighter({
-			themes: [theme],
-			langs: PRELOADED_LANGS
-		});
+		const highlighter = await getFineGrainedHighlighter();
+		const loaded = new Set(highlighter.getLoadedLanguages());
 
 		let out = '';
 		let lastIndex = 0;
 		for (const match of html.matchAll(codeFenceRe)) {
 			const index = match.index ?? 0;
 			out += html.slice(lastIndex, index);
-			const rawLang = (match[1] ?? 'plaintext').toLowerCase();
+			const rawLang = (match[1] ?? 'text').toLowerCase();
 			const code = decodeHtmlEntities(match[2]).replace(/\n$/, '');
 			const mappedLang = langAlias[rawLang] ?? rawLang;
-
-			let langToUse = 'plaintext';
-			if (highlighter.getLoadedLanguages().includes(mappedLang)) {
-				langToUse = mappedLang;
-			} else {
-				try {
-					await highlighter.loadLanguage(mappedLang as never);
-					langToUse = mappedLang;
-				} catch {
-					langToUse = 'plaintext';
-				}
-			}
+			const langToUse = loaded.has(mappedLang) ? mappedLang : 'text';
 
 			const rendered = highlighter.codeToHtml(code, {
 				lang: langToUse,
