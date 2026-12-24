@@ -142,6 +142,14 @@ grep -rl 'keema\|kebab' content/
 - Every markdown entry has a clean `.md` twin (`/posts/<slug>.md`, `/notes/<slug>.md`, `/books/<slug>.md`, `/recipes/<slug>.md`). Point an agent at the `.md` URL for clean text.
 - **URL stability is a non-goal**: this blog is written for the author's own thinking; broken inbound links are acceptable. Don't add redirects when posts move.
 
+## Design & Product Principles
+
+- **Quiet, readable typography**: Unified `42rem` (`max-w-2xl`) reading column + `15.5rem` right rail across homepage, articles, `/about`, and archive pages. Full article `.prose` is `17px` (`line-height: 1.68`) with classic ink-blue (`#1d4ed8`) underlined links; `.prose-sm` (`14px`) for inline stream notes. No `#` prefix on visible tags (`#tag` stays keyboard filter syntax in `⌘K` search only).
+- **Browser-first, zero-backend default**: Offload compute, WASM, and ML inference to the user's browser; lazy-load heavy runtimes (Pyodide, Transformers.js, DuckDB) on explicit click so normal reading pages pay zero extra bytes.
+- **Keep the front page in the human's voice**: Strip `:::ai` blocks from homepage inline notes (full `:::ai` stays on `/notes/<slug>`). Prefer one clean global search trigger (`⌘K` / `/`) over duplicate search bars or marketing chrome.
+- **Strict draft isolation**: `draft: true` entries and colocated draft post components must never leak into `/feed.json`, `/llms.txt`, `/rss.xml`, `/search-index.json`, or production `_app/immutable/chunks/`.
+- **Prove it works before calling done**: Run `/verify` (or `npm run check && npm run build`, draft-leak check, and live browser check on affected routes) rather than trusting build output alone.
+
 ## Guidelines
 
 - **Don't install packages** without asking
@@ -149,7 +157,7 @@ grep -rl 'keema\|kebab' content/
 - **Don't write prose** for the human (see Writing Policy above)
 - Prefer editing existing files over creating new ones
 - Follow Svelte 5 runes (`$state`, `$derived`, `$effect`, `$props`) and SvelteKit 3 conventions (`#lib/...` subpath imports, `resolve()` from `$app/paths`, `page` from `$app/state`, `cloudflare.config.ts`)
-- Run `svelte-autofixer` on edited Svelte components and `npm run check && npm run build` before committing
+- Run `svelte-autofixer` on edited Svelte components and `/verify` (`npm run check && npm run build` + leak/browser check) before committing
 - Keep `khalido.org` DNS / `main` cutover gated on explicit human approval
 - For migration and architecture notes, see `docs/sveltekit-migration.md` and `docs/architecture.md`
 

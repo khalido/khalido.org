@@ -1,0 +1,15 @@
+{
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "timeout": 90,
+            "command": "cd \"$CLAUDE_PROJECT_DIR\" && jq -e .stop_hook_active >/dev/null && exit 0; git diff --quiet HEAD -- '*.svelte' '*.ts' '*.js' && [ -z \"$(git ls-files -o --exclude-standard -- '*.svelte' '*.ts' '*.js')\" ] && exit 0; out=$(npm run check 2>&1) || { printf '%s\\n' \"$out\" | tail -40 >&2; exit 2; }"
+          }
+        ]
+      }
+    ]
+  }
+}

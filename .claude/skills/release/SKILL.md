@@ -1,6 +1,6 @@
 ---
 name: release
-description: Cut a CalVer release for khalido.org — roll up commits since the last tag into CHANGELOG.md, tag it, publish a GitHub release, confirm the Pages deploy. Human-in-the-loop; nothing publishes without approval.
+description: Cut a CalVer release for khalido.org — roll up commits since the last tag into CHANGELOG.md, tag it, publish a GitHub release, and confirm the Cloudflare Workers deploy. Human-in-the-loop; nothing publishes without approval.
 ---
 
 # /release
@@ -30,7 +30,7 @@ Range is `<last-tag>..HEAD`. First-ever release: everything since `CHANGELOG.md`
 git log <last-tag>..HEAD --format='%h %ci%n%s%n%b%n---'   # full messages, subject + body
 git diff --stat <last-tag>..HEAD                          # structural hint
 ```
-Full bodies in, never raw diffs. Separate content commits (posts under `src/content/`) from site commits — content gets one rolled-up line at most.
+Full bodies in, never raw diffs. Separate content commits (entries under `content/`) from site commits — content gets one rolled-up line at most.
 
 ### 3. Draft
 Update `CHANGELOG.md`: roll `[Unreleased]` into `## [YYYY.MM.DD] - YYYY-MM-DD`, add anything in the range the Unreleased section missed, account for every site commit (promote or roll up — drop nothing silently). Update the link footer: `[Unreleased]` compare link → `vNEW...HEAD`, add `[YYYY.MM.DD]` compare link (first release: link the tag itself).
@@ -61,9 +61,9 @@ NOTES
 ```
 
 ### 6. Confirm the deploy (inline, a few commands)
-The push triggers the Pages deploy (`.github/workflows/deploy.yml`).
+Run `/verify` first, deploy via Cloudflare Workers (`cf deploy` or `bunx cf@1.1.0 deploy --prebuilt` after `npm run build`), and confirm the live site responds cleanly:
 ```bash
-gh run list --workflow=deploy.yml -L1        # wait for it to go green (gh run watch <id>)
-curl -sS -o /dev/null -w "%{http_code}\n" https://khalido.org/   # want 200
+curl -sS -o /dev/null -w "%{http_code}\n" https://khalido.org/            # want 200
+curl -sS -o /dev/null -w "%{http_code}\n" https://khalido.org/feed.json   # want 200
 ```
 Report the result at wrap-up so "released" means "confirmed live."
