@@ -1,5 +1,7 @@
 # About
 
+Just a reader, attempting to write.
+
 This is an old fashioned blog, written by hand.
 
 AI written stuff is put in its own box:
