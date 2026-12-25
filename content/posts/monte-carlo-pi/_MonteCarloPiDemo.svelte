@@ -2,6 +2,7 @@
 	import type { Attachment } from 'svelte/attachments';
 
 	type ViewMode = 'full' | 'quadrant';
+	type Sampler = 'random' | 'halton';
 
 	interface HistoryPoint {
 		n: number;
@@ -9,9 +10,23 @@
 	}
 
 	const CANVAS_SIZE = 380;
+	const PI_STR = Math.PI.toFixed(5);
 
 	let viewMode = $state<ViewMode>('full');
+	let sampler = $state<Sampler>('random');
 	let speed = $state(40); // darts per frame
+
+	function halton(index: number, base: number): number {
+		let f = 1;
+		let r = 0;
+		let i = index;
+		while (i > 0) {
+			f /= base;
+			r += f * (i % base);
+			i = Math.floor(i / base);
+		}
+		return r;
+	}
 	let running = $state(false);
 	let totalDarts = $state(0);
 	let insideDarts = $state(0);
@@ -116,9 +131,10 @@
 		const nextHistory = history.slice();
 		const stride = Math.max(1, Math.floor(count / 20));
 
+		const useHalton = sampler === 'halton';
 		for (let i = 1; i <= count; i++) {
-			const x = Math.random() * 2;
-			const y = Math.random() * 2;
+			const x = useHalton ? halton(n + 1, 2) * 2 : Math.random() * 2;
+			const y = useHalton ? halton(n + 1, 3) * 2 : Math.random() * 2;
 			const dx = x - 1;
 			const dy = y - 1;
 			const isIn = dx * dx + dy * dy <= 1;
@@ -187,6 +203,19 @@
 		redrawAll();
 	}
 
+	function setSampler(next: Sampler) {
+		if (sampler === next) return;
+		const targetCount = Math.min(Math.max(totalDarts, 1500), 50000);
+		stopAnim();
+		sampler = next;
+		totalDarts = 0;
+		insideDarts = 0;
+		drawnCount = 0;
+		history = [];
+		redrawAll();
+		throwDarts(targetCount);
+	}
+
 	const attachCanvas: Attachment<HTMLCanvasElement> = (node) => {
 		canvasEl = node;
 		redrawAll();
@@ -203,6 +232,14 @@
 	const piEstimate = $derived(totalDarts > 0 ? (insideDarts / totalDarts) * 4 : 0);
 	const piError = $derived(totalDarts > 0 ? Math.abs(piEstimate - Math.PI) : 0);
 	const outsideDarts = $derived(totalDarts - insideDarts);
+	const piDigits = $derived.by(() => {
+		if (totalDarts === 0) return { matched: '', rest: '—' };
+		const s = piEstimate.toFixed(5);
+		let k = 0;
+		while (k < s.length && s[k] === PI_STR[k]) k++;
+		if (k === 2 && s[1] === '.') k = 1;
+		return { matched: s.slice(0, k), rest: s.slice(k) };
+	});
 
 	// Convergence sparkline geometry (y-axis fixed around [2.6, 3.7] for steady visual comparison)
 	const CHART_W = 540;
@@ -266,25 +303,48 @@
 			</button>
 		</div>
 
-		<div class="flex items-center gap-1 rounded border border-stone-200 bg-white p-0.5">
-			<button
-				type="button"
-				onclick={() => setViewMode('full')}
-				class="rounded px-2 py-0.5 transition-colors {viewMode === 'full'
-					? 'bg-stone-900 font-medium text-white'
-					: 'text-stone-600 hover:text-stone-900'}"
-			>
-				Full circle
-			</button>
-			<button
-				type="button"
-				onclick={() => setViewMode('quadrant')}
-				class="rounded px-2 py-0.5 transition-colors {viewMode === 'quadrant'
-					? 'bg-stone-900 font-medium text-white'
-					: 'text-stone-600 hover:text-stone-900'}"
-			>
-				Quadrant
-			</button>
+		<div class="flex flex-wrap items-center gap-1.5">
+			<div class="flex items-center gap-0.5 rounded border border-stone-200 bg-white p-0.5">
+				<button
+					type="button"
+					onclick={() => setSampler('random')}
+					class="rounded px-2 py-0.5 transition-colors {sampler === 'random'
+						? 'bg-stone-900 font-medium text-white'
+						: 'text-stone-600 hover:text-stone-900'}"
+				>
+					Random
+				</button>
+				<button
+					type="button"
+					onclick={() => setSampler('halton')}
+					class="rounded px-2 py-0.5 transition-colors {sampler === 'halton'
+						? 'bg-stone-900 font-medium text-white'
+						: 'text-stone-600 hover:text-stone-900'}"
+				>
+					Halton
+				</button>
+			</div>
+
+			<div class="flex items-center gap-0.5 rounded border border-stone-200 bg-white p-0.5">
+				<button
+					type="button"
+					onclick={() => setViewMode('full')}
+					class="rounded px-2 py-0.5 transition-colors {viewMode === 'full'
+						? 'bg-stone-900 font-medium text-white'
+						: 'text-stone-600 hover:text-stone-900'}"
+				>
+					Full circle
+				</button>
+				<button
+					type="button"
+					onclick={() => setViewMode('quadrant')}
+					class="rounded px-2 py-0.5 transition-colors {viewMode === 'quadrant'
+						? 'bg-stone-900 font-medium text-white'
+						: 'text-stone-600 hover:text-stone-900'}"
+				>
+					Quadrant
+				</button>
+			</div>
 		</div>
 	</div>
 
@@ -299,14 +359,14 @@
 
 		<div class="space-y-4 text-xs">
 			<div class="rounded border border-stone-100 bg-stone-50 p-3">
-				<div class="font-mono text-[10px] uppercase tracking-wider text-stone-400">
-					π estimate
+				<div class="font-mono text-[10px] tracking-wider text-stone-400">
+					π ESTIMATE
 				</div>
-				<div class="mt-0.5 font-mono text-2xl font-bold text-stone-900">
-					{totalDarts > 0 ? piEstimate.toFixed(5) : '—'}
+				<div class="mt-0.5 font-mono text-2xl font-bold tracking-tight">
+					<span class="text-emerald-700">{piDigits.matched}</span><span class="text-stone-900">{piDigits.rest}</span>
 				</div>
 				<div class="mt-1 flex items-center justify-between font-mono text-[10px] text-stone-500">
-					<span>actual {Math.PI.toFixed(5)}</span>
+					<span>actual {PI_STR}</span>
 					<span>err {totalDarts > 0 ? piError.toFixed(5) : '—'}</span>
 				</div>
 			</div>
@@ -356,7 +416,7 @@
 	<div class="border-t border-stone-100 px-4 py-3">
 		<div class="mb-1 flex items-center justify-between font-mono text-[10px] text-stone-400">
 			<span>CONVERGENCE OF π ESTIMATE</span>
-			<span>error shrinks ~ 1/√n</span>
+			<span>{sampler === 'halton' ? 'quasi-random (Halton) ~ log(n)/n' : 'random ~ 1/√n'}</span>
 		</div>
 		<svg
 			viewBox="0 0 {CHART_W} {CHART_H}"
@@ -400,6 +460,6 @@
 	</div>
 
 	<figcaption class="border-t border-stone-100 bg-stone-50/70 px-4 py-2 text-[11px] text-stone-500">
-		Blue darts land inside the unit circle (<em>x² + y² ≤ 1</em>); red darts land outside. Hit <strong>+10,000</strong> a few times to see how slowly Monte Carlo convergence narrows in on <strong>3.14159…</strong>.
+		Green digits match <strong>3.14159</strong>. Toggle <strong>Random</strong> vs. <strong>Halton</strong> (low-discrepancy quasi-random) with the same number of darts to see random clumping vanish and the error drop sharply.
 	</figcaption>
 </figure>

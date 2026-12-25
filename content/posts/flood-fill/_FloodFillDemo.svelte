@@ -16,12 +16,15 @@
 	let regionCount = $state(0);
 	let filledCells = $state(0);
 	let largestRegion = $state(0);
+	let maxDepth = $state(0);
+	let percolates = $state(false);
 	let activeMode = $state<'idle' | 'single' | 'sweep'>('idle');
 	let running = $state(false);
 
 	// 0 = empty, 1 = unfilled land, >= 2 = filled region id
 	let grid = new Int32Array(64 * 64);
 	let frontier = new Uint8Array(64 * 64);
+	let cellDepth = new Int32Array(64 * 64);
 	let queue: number[] = [];
 	let currentRegionId = 2;
 	let currentRegionSize = 0;
@@ -52,13 +55,36 @@
 		running = false;
 	}
 
-	function generateGrid(size = gridSize, fillProb = density) {
-		stopAnim();
-		grid = new Int32Array(size * size);
-		frontier = new Uint8Array(size * size);
-		for (let i = 0; i < grid.length; i++) {
-			grid[i] = Math.random() < fillProb ? 1 : 0;
+	function checkPercolation() {
+		const size = gridSize;
+		const visited = new Uint8Array(size * size);
+		const stack: number[] = [];
+		for (let x = 0; x < size; x++) {
+			if (grid[x] !== 0) {
+				visited[x] = 1;
+				stack.push(x);
+			}
 		}
+		const lastRowStart = (size - 1) * size;
+		while (stack.length > 0) {
+			const idx = stack.pop()!;
+			if (idx >= lastRowStart) {
+				percolates = true;
+				return;
+			}
+			for (const nb of neighbors(idx)) {
+				if (!visited[nb] && grid[nb] !== 0) {
+					visited[nb] = 1;
+					stack.push(nb);
+				}
+			}
+		}
+		percolates = false;
+	}
+
+	function resetStats(size = gridSize) {
+		frontier = new Uint8Array(size * size);
+		cellDepth = new Int32Array(size * size);
 		queue = [];
 		currentRegionId = 2;
 		currentRegionSize = 0;
@@ -66,7 +92,46 @@
 		regionCount = 0;
 		filledCells = 0;
 		largestRegion = 0;
+		maxDepth = 0;
 		activeMode = 'idle';
+	}
+
+	function generateGrid(size = gridSize, fillProb = density) {
+		stopAnim();
+		grid = new Int32Array(size * size);
+		for (let i = 0; i < grid.length; i++) {
+			grid[i] = Math.random() < fillProb ? 1 : 0;
+		}
+		resetStats(size);
+		checkPercolation();
+		drawCanvas();
+	}
+
+	function generateSpiral() {
+		stopAnim();
+		const size = gridSize;
+		grid = new Int32Array(size * size);
+		let left = 1;
+		let right = size - 2;
+		let top = 1;
+		let bottom = size - 2;
+		while (left <= right && top <= bottom) {
+			for (let x = left; x <= right; x++) grid[top * size + x] = 1;
+			for (let y = top; y <= bottom; y++) grid[y * size + right] = 1;
+			if (bottom - top >= 2) {
+				for (let x = right; x >= left; x--) grid[bottom * size + x] = 1;
+			}
+			if (right - left >= 2 && bottom - top >= 3) {
+				for (let y = bottom; y >= top + 2; y--) grid[y * size + left] = 1;
+				if (left + 1 <= right - 2) grid[(top + 2) * size + (left + 1)] = 1;
+			}
+			top += 2;
+			right -= 2;
+			bottom -= 2;
+			left += 2;
+		}
+		resetStats(size);
+		checkPercolation();
 		drawCanvas();
 	}
 
@@ -75,15 +140,7 @@
 		for (let i = 0; i < grid.length; i++) {
 			if (grid[i] >= 2) grid[i] = 1;
 		}
-		frontier.fill(0);
-		queue = [];
-		currentRegionId = 2;
-		currentRegionSize = 0;
-		sweepCursor = 0;
-		regionCount = 0;
-		filledCells = 0;
-		largestRegion = 0;
-		activeMode = 'idle';
+		resetStats(gridSize);
 		drawCanvas();
 	}
 
@@ -154,6 +211,8 @@
 		currentRegionSize = 0;
 		grid[idx] = currentRegionId;
 		frontier[idx] = 1;
+		cellDepth[idx] = 1;
+		if (1 > maxDepth) maxDepth = 1;
 		queue = [idx];
 		regionCount++;
 		filledCells++;
@@ -201,6 +260,9 @@
 				if (grid[nb] === 1) {
 					grid[nb] = currentRegionId;
 					frontier[nb] = 1;
+					const d = cellDepth[idx] + 1;
+					cellDepth[nb] = d;
+					if (d > maxDepth) maxDepth = d;
 					queue.push(nb);
 					filledCells++;
 					currentRegionSize++;
@@ -256,6 +318,7 @@
 			isDrawing = true;
 			drawVal = grid[idx] === 0 ? 1 : 0;
 			grid[idx] = drawVal;
+			checkPercolation();
 			drawCanvas();
 			return;
 		}
@@ -294,6 +357,7 @@
 		if (idx === null) return;
 		if (grid[idx] !== drawVal) {
 			grid[idx] = drawVal;
+			checkPercolation();
 			drawCanvas();
 		}
 	}
@@ -340,6 +404,13 @@
 				class="rounded border border-stone-200 bg-white px-2.5 py-1 text-stone-700 hover:border-stone-400 hover:text-stone-950"
 			>
 				New grid
+			</button>
+			<button
+				type="button"
+				onclick={generateSpiral}
+				class="rounded border border-stone-200 bg-white px-2.5 py-1 text-stone-700 hover:border-stone-400 hover:text-stone-950"
+			>
+				Spiral
 			</button>
 			<button
 				type="button"
@@ -390,18 +461,45 @@
 
 		<div class="space-y-4 text-xs">
 			<!-- Live counters -->
-			<div class="grid grid-cols-3 gap-2 rounded border border-stone-100 bg-stone-50 p-2.5 sm:grid-cols-1">
-				<div>
+			<div class="grid grid-cols-2 gap-2 rounded border border-stone-100 bg-stone-50 p-2.5 sm:grid-cols-1">
+				<div class="flex items-baseline justify-between gap-2 sm:block">
 					<div class="font-mono text-[10px] uppercase tracking-wider text-stone-400">Regions</div>
 					<div class="font-mono text-base font-bold text-stone-900">{regionCount.toLocaleString()}</div>
 				</div>
-				<div>
+				<div class="flex items-baseline justify-between gap-2 sm:block">
 					<div class="font-mono text-[10px] uppercase tracking-wider text-stone-400">Largest</div>
 					<div class="font-mono text-base font-bold text-stone-900">{largestRegion.toLocaleString()}</div>
 				</div>
-				<div>
+				<div class="flex items-baseline justify-between gap-2 sm:block">
 					<div class="font-mono text-[10px] uppercase tracking-wider text-stone-400">Cells filled</div>
 					<div class="font-mono text-base font-bold text-stone-900">{filledCells.toLocaleString()}</div>
+				</div>
+				<div class="flex items-baseline justify-between gap-2 sm:block">
+					<div class="font-mono text-[10px] uppercase tracking-wider text-stone-400">
+						{algo === 'dfs' ? 'Max stack depth' : 'Max wave depth'}
+					</div>
+					<div
+						class="font-mono text-base font-bold {algo === 'dfs' && maxDepth >= 1000
+							? 'text-[#e3120b]'
+							: 'text-stone-900'}"
+					>
+						{maxDepth.toLocaleString()}
+					</div>
+					{#if algo === 'dfs' && maxDepth >= 1000}
+						<div class="font-mono text-[10px] font-medium text-[#e3120b]">
+							&gt; 1,000 Python recursion limit
+						</div>
+					{/if}
+				</div>
+				<div class="col-span-2 flex items-center justify-between border-t border-stone-200/80 pt-2 sm:col-span-1">
+					<span class="font-mono text-[10px] uppercase tracking-wider text-stone-400">Top ↔ Bottom</span>
+					<span
+						class="rounded px-1.5 py-0.5 font-mono text-[10px] font-semibold {percolates
+							? 'bg-emerald-100 text-emerald-800'
+							: 'bg-stone-200/70 text-stone-500'}"
+					>
+						{percolates ? 'Percolates ✓' : 'Blocked'}
+					</span>
 				</div>
 			</div>
 
@@ -442,7 +540,7 @@
 						class="w-full accent-stone-900"
 					/>
 					<span class="block font-mono text-[10px] text-stone-400">
-						~59% = percolation threshold
+						{diagonal ? '~41% = 8-way percolation threshold' : '~59% = 4-way percolation threshold'}
 					</span>
 				</label>
 
@@ -480,7 +578,12 @@
 
 				<div class="space-y-1.5 pt-1 text-stone-600">
 					<label class="flex items-center gap-2">
-						<input type="checkbox" bind:checked={diagonal} class="accent-stone-900" />
+						<input
+							type="checkbox"
+							bind:checked={diagonal}
+							onchange={() => checkPercolation()}
+							class="accent-stone-900"
+						/>
 						<span>8-way (diagonals)</span>
 					</label>
 					<label class="flex items-center gap-2">
@@ -498,6 +601,6 @@
 	</div>
 
 	<figcaption class="border-t border-stone-100 bg-stone-50/70 px-4 py-2 text-[11px] text-stone-500">
-		Click any dark cell to bucket-fill its connected region, or press <strong>Sweep all regions</strong> to watch the algorithm scan the whole grid (yellow = active frontier). Try nudging density across <strong>59%</strong>.
+		Click any dark cell to bucket-fill its region, press <strong>Sweep all regions</strong>, or try <strong>Spiral</strong> in <strong>DFS</strong> mode to watch stack depth blow past Python's default 1,000 recursion limit. Nudge density across <strong>59%</strong> (or <strong>41%</strong> with 8-way) to trigger the <strong>Top ↔ Bottom</strong> percolation jump.
 	</figcaption>
 </figure>
