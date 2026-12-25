@@ -359,3 +359,34 @@ figure svg text {
 		opacity: 0.75;
 	}
 }
+
+/* Collapsible original-code appendix */
+.prose details.appendix {
+	margin-top: 1.75rem;
+	border: 1px solid #e7e5e4;
+	border-radius: 6px;
+	background: #fafaf9;
+	padding: 0.65rem 1rem;
+}
+
+.prose details.appendix > summary {
+	cursor: pointer;
+	font-family: var(--font-mono);
+	font-size: 0.8rem;
+	font-weight: 500;
+	color: #57534e;
+	list-style-position: outside;
+	margin-left: 1rem;
+	user-select: none;
+}
+
+.prose details.appendix > summary:hover {
+	color: #1c1917;
+}
+
+.prose details.appendix[open] > summary {
+	margin-bottom: 0.85rem;
+	padding-bottom: 0.55rem;
+	border-bottom: 1px solid #e7e5e4;
+	color: #1c1917;
+}
