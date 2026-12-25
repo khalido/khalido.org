@@ -124,22 +124,45 @@
 		}
 	}
 
+	const allMatchesForQuery = $derived.by(() => {
+		if (!engine) return null;
+		if (!query.trim()) return null;
+		return runSearch(engine, query, 'all', engine.docs.length);
+	});
+
 	const results = $derived.by(() => {
 		if (!engine) return { hits: [], suggestedTags: [], parsed: { tagFilters: [], text: '', trailingTagPrefix: null } };
+		if (allMatchesForQuery) {
+			const hits =
+				scope === 'all'
+					? allMatchesForQuery.hits.slice(0, 16)
+					: allMatchesForQuery.hits.filter((h) => h.doc.drawer === scope).slice(0, 16);
+			return {
+				hits,
+				suggestedTags: allMatchesForQuery.suggestedTags,
+				parsed: allMatchesForQuery.parsed
+			};
+		}
 		return runSearch(engine, query, scope, 16);
 	});
 
 	const scopeCounts = $derived.by(() => {
 		if (!engine) return null;
 		const counts: Record<Scope, number> = {
-			all: engine.docs.length,
+			all: 0,
 			posts: 0,
 			notes: 0,
 			books: 0,
 			recipes: 0,
 			tools: 0
 		};
-		for (const d of engine.docs) counts[d.drawer]++;
+		if (allMatchesForQuery) {
+			counts.all = allMatchesForQuery.hits.length;
+			for (const h of allMatchesForQuery.hits) counts[h.doc.drawer]++;
+		} else {
+			counts.all = engine.docs.length;
+			for (const d of engine.docs) counts[d.drawer]++;
+		}
 		return counts;
 	});
 
@@ -230,15 +253,18 @@
 			<!-- Full-corpus scope switcher (auto-selects current drawer, searches every page) -->
 			<div class="flex flex-wrap items-center gap-1 border-b border-stone-100 bg-stone-50/80 px-3.5 py-1.5 text-[11px]">
 				{#each SCOPES as s (s.id)}
+					{@const count = scopeCounts ? scopeCounts[s.id] : null}
 					<button
 						type="button"
 						onclick={() => selectScope(s.id)}
 						class="rounded px-2 py-0.5 font-medium transition-colors {scope === s.id
 							? 'bg-stone-900 text-white'
-							: 'text-stone-500 hover:bg-stone-200/70 hover:text-stone-900'}"
+							: count === 0
+								? 'text-stone-300 hover:bg-stone-100 hover:text-stone-600'
+								: 'text-stone-500 hover:bg-stone-200/70 hover:text-stone-900'}"
 					>
-						{s.label}{#if scopeCounts}
-							<span class="ml-1 font-mono text-[10px] opacity-65">{scopeCounts[s.id]}</span>
+						{s.label}{#if count !== null}
+							<span class="ml-1 font-mono text-[10px] opacity-70">{count}</span>
 						{/if}
 					</button>
 				{/each}

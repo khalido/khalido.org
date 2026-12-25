@@ -101,7 +101,34 @@
 
 .prose.prose-sm {
 	font-size: 0.875rem;
-	line-height: 1.6;
+	line-height: 1.58;
+}
+
+.prose.prose-aside {
+	font-size: 0.845rem;
+	line-height: 1.52;
+	color: #44403c;
+}
+
+.prose.prose-aside p {
+	margin-top: 0.35em;
+	margin-bottom: 0.35em;
+}
+
+.prose.prose-aside blockquote {
+	margin-top: 0.45em;
+	margin-bottom: 0.45em;
+	padding-left: 0.75em;
+	border-left-width: 2px;
+	border-left-color: #d6d3d1;
+	color: #57534e;
+}
+
+.prose.prose-aside pre.shiki {
+	margin-top: 0.45em;
+	margin-bottom: 0.45em;
+	padding: 0.55rem 0.75rem;
+	font-size: 0.78rem;
 }
 
 .prose a {
@@ -114,6 +141,17 @@
 
 .prose :not(pre) > code {
 	overflow-wrap: anywhere;
+	background-color: #f5f5f4;
+	color: #1c1917;
+	padding: 0.1rem 0.35rem;
+	border-radius: 0.25rem;
+	font-size: 0.86em;
+	font-weight: 400;
+}
+
+.prose :where(code):not(:where(pre code))::before,
+.prose :where(code):not(:where(pre code))::after {
+	content: none;
 }
 
 .prose a:hover {

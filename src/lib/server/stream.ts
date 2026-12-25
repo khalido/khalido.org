@@ -18,6 +18,7 @@ export interface StreamItem {
 	tags: string[];
 	excerpt: string;
 	html?: string;
+	bookAuthor?: string;
 	rating?: number;
 }
 
@@ -47,8 +48,16 @@ export async function buildStreamItems(options: {
 	offset?: number;
 	limit?: number;
 	inlineLimit?: number;
+	maxInlineChars?: number;
 }): Promise<StreamItem[]> {
-	const { entries, tools = [], offset = 0, limit, inlineLimit } = options;
+	const {
+		entries,
+		tools = [],
+		offset = 0,
+		limit,
+		inlineLimit,
+		maxInlineChars = 950
+	} = options;
 
 	const rawById = new Map<string, ContentEntry>();
 	const allItems: StreamItem[] = [
@@ -68,6 +77,7 @@ export async function buildStreamItems(options: {
 				date: e.date,
 				tags: e.tags,
 				excerpt: e.excerpt,
+				bookAuthor: e.bookAuthor,
 				rating: e.rating
 			};
 		}),
@@ -87,7 +97,8 @@ export async function buildStreamItems(options: {
 	const items = limit !== undefined ? allItems.slice(offset, offset + limit) : allItems.slice(offset);
 	const renderCap = inlineLimit ?? items.length;
 
-	// Render inline HTML ONLY for short notes inside the visible slice so unused HTML never bloats payloads
+	// Render inline HTML ONLY for short notes inside the visible slice so asides stay compact
+	// and never tower over full posts on the homepage.
 	const topWindow = items.slice(0, renderCap);
 	await Promise.all(
 		topWindow.map(async (item) => {
@@ -97,7 +108,8 @@ export async function buildStreamItems(options: {
 			const rendered = await renderMarkdown(entry.bodyMarkdown);
 			if (rendered.headings.length > 0) return;
 			const clean = stripAiBlocksFromHtml(rendered.html);
-			if (clean.length > 0 && clean.length <= 1600) {
+			const hasCodeBlock = clean.includes('<pre');
+			if (clean.length > 0 && clean.length <= maxInlineChars && !hasCodeBlock) {
 				item.html = clean;
 			}
 		})
@@ -123,7 +135,8 @@ export async function buildPaginatedHomeStream(options: {
 		tools,
 		offset,
 		limit: pageSize,
-		inlineLimit: pageSize
+		inlineLimit: pageSize,
+		maxInlineChars: 950
 	});
 
 	return {

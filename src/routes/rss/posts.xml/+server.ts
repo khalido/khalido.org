@@ -4,8 +4,8 @@ import type { RequestHandler } from './$types';
 
 export const prerender = true;
 
-export const GET: RequestHandler = () => {
-	const xml = buildRssXml(
+export const GET: RequestHandler = async () => {
+	const xml = await buildRssXml(
 		'khalido.org — Posts',
 		"Khalid's longer posts and technical writeups.",
 		'/rss/posts.xml',

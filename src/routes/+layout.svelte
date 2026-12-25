@@ -36,7 +36,8 @@
 		crossorigin="anonymous"
 	/>
 	<link rel="canonical" href={canonicalUrl} />
-	<link rel="alternate" type="application/rss+xml" title="khalido.org" href="/rss.xml" />
+	<link rel="alternate" type="application/rss+xml" title="khalido.org (All)" href="/rss.xml" />
+	<link rel="alternate" type="application/rss+xml" title="khalido.org (Posts)" href="/rss/posts.xml" />
 	<meta property="og:site_name" content="khalido.org" />
 	<meta name="twitter:card" content="summary" />
 </svelte:head>

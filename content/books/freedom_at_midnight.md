@@ -1,5 +1,6 @@
 ---
 title: Freedom at Midnight
+author: Dominique Lapierre & Larry Collins
 date: 2013-05-13
 rating: 1
 tags:
