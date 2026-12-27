@@ -78,7 +78,7 @@ draft: true
 ---
 Commentary goes here.
 ```
-Files go in `content/notes/` named `YYYY-MM-DD-slug.md` (sorted chronologically on disk; `content.config.ts` strips the date prefix for `/notes/<slug>` URLs and asserts it matches frontmatter `date`). Title is optional (falls back to first sentence). See `docs/obsidian-link-clipper.md` for the capture workflow.
+Files go in `content/notes/` named `YYYY-MM-DD-slug.md` (sorted chronologically on disk; `content.config.ts` strips the date prefix for `/notes/<slug>` URLs and asserts it matches frontmatter `date`). Title is optional (falls back to first sentence). When drafting a link note (`draft: true`), include 2–3 verbatim candidate blockquotes with source permalinks below `TODO: write this` so the author can pick and trim. See `docs/obsidian-link-clipper.md` for the capture workflow.
 
 ### Reviewing a blog post
 
@@ -155,6 +155,7 @@ grep -rl 'keema\|kebab' content/
 - **Don't install packages** without asking
 - **Don't upgrade packages** without asking
 - **Don't write prose** for the human (see Writing Policy above)
+- **Comment the why in post visualizations**: In colocated `_*.svelte` demos, charts, and data scripts, add brief, pithy comments on non-obvious algorithm choices, trade-offs, and invariants (skip comments that restate the obvious) so the author can read and understand every decision
 - Prefer editing existing files over creating new ones
 - Follow Svelte 5 runes (`$state`, `$derived`, `$effect`, `$props`) and SvelteKit 3 conventions (`#lib/...` subpath imports, `resolve()` from `$app/paths`, `page` from `$app/state`, `cloudflare.config.ts`)
 - Run `svelte-autofixer` on edited Svelte components and `/verify` (`npm run check && npm run build` + leak/browser check) before committing

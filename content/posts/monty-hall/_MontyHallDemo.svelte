@@ -50,12 +50,14 @@
 		pickedDoor = door;
 
 		if (mode === 'classic') {
-			// Host opens all goat doors except one remaining door:
-			// if player picked the car, leave one random goat closed;
-			// if player picked a goat, leave the car door closed.
+			// Knowing host must avoid both your pick and the car:
+			// - If you picked a goat ((n-1)/n of the time), the host is forced to leave the car closed.
+			// - If you picked the car (1/n), the host leaves one random goat closed.
+			// That asymmetry is why switching inherits the full (n-1)/n probability of the unpicked doors.
 			const revealed: number[] = [];
 			let keepClosed: number;
 			if (door === prizeDoor) {
+				// Pick uniformly from [0, n-1) skipping `door` without allocating a filtered array.
 				let candidate = randInt(doorCount - 1);
 				if (candidate >= door) candidate += 1;
 				keepClosed = candidate;
@@ -108,14 +110,15 @@
 			const prize = randInt(nDoors);
 			const guess = randInt(nDoors);
 
-			// Stay wins iff initial guess == prize
+			// Stay wins iff initial guess == prize (1/n).
 			if (guess === prize) st += 1;
 
 			if (isClassic) {
-				// Host opens nDoors - 2 goat doors; switching wins iff initial guess != prize
+				// Eliminating n-2 known goats leaves exactly one door; switching wins iff
+				// your original pick was wrong (probability (n-1)/n) — no need to materialize the door list.
 				if (guess !== prize) sw += 1;
 			} else {
-				// No reveal: switch randomly to one of the other nDoors - 1 doors
+				// Without a reveal, switching just picks uniformly from the other n-1 doors (still 1/n).
 				let alt = randInt(nDoors - 1);
 				if (alt >= guess) alt += 1;
 				if (alt === prize) sw += 1;
@@ -131,7 +134,7 @@
 			}
 		}
 
-		// Downsample history gently if user runs many batches
+		// Cap SVG polyline vertices (~120) so 100k+ simulated games don't bloat DOM path strings.
 		if (nextHistory.length > 180) {
 			const thinned: HistoryPoint[] = [];
 			const step = nextHistory.length / 120;

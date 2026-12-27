@@ -21,9 +21,13 @@
 	let activeMode = $state<'idle' | 'single' | 'sweep'>('idle');
 	let running = $state(false);
 
-	// 0 = empty, 1 = unfilled land, >= 2 = filled region id
+	// Flat 1D typed arrays (index = y * size + x) instead of 2D arrays: faster to scan,
+	// zero GC churn on redraw, and maps 1:1 onto canvas ImageData pixels.
+	// Cell states: 0 = empty, 1 = unfilled land, >= 2 = filled region id.
 	let grid = new Int32Array(64 * 64);
 	let frontier = new Uint8Array(64 * 64);
+	// Tracks distance from region seed; in DFS this mirrors the call-stack depth
+	// Python's recursive flood_fill(x, y) would hit (default limit: 1,000 frames).
 	let cellDepth = new Int32Array(64 * 64);
 	let queue: number[] = [];
 	let currentRegionId = 2;
@@ -55,6 +59,9 @@
 		running = false;
 	}
 
+	// Site percolation check: multi-source DFS seeded with every land cell in row 0,
+	// testing whether any connected path reaches the bottom row under the current
+	// 4-way (p_c ≈ 0.593) or 8-way (p_c ≈ 0.407) neighborhood rule.
 	function checkPercolation() {
 		const size = gridSize;
 		const visited = new Uint8Array(size * size);
@@ -107,6 +114,8 @@
 		drawCanvas();
 	}
 
+	// Single continuous 1-cell-wide corridor (~size²/2 cells): adversarial worst-case
+	// for recursive DFS because every cell adds 1 frame without branching.
 	function generateSpiral() {
 		stopAnim();
 		const size = gridSize;
@@ -253,11 +262,16 @@
 				}
 			}
 
+			// The entire difference between BFS (concentric wave) and DFS (deep snake) is
+			// popping from the front vs. back of the same explicit worklist. Using an explicit
+			// array replaces the JS/Python call stack so huge regions never overflow.
 			const idx = algo === 'bfs' ? queue.shift()! : queue.pop()!;
 			frontier[idx] = 0;
 
 			for (const nb of neighbors(idx)) {
 				if (grid[nb] === 1) {
+					// Mark visited *on enqueue*, not on pop — otherwise shared neighbors get
+					// pushed repeatedly and blow up queue size exponentially on dense grids.
 					grid[nb] = currentRegionId;
 					frontier[nb] = 1;
 					const d = cellDepth[idx] + 1;

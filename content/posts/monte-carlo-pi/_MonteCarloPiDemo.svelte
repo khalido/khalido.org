@@ -16,6 +16,10 @@
 	let sampler = $state<Sampler>('random');
 	let speed = $state(40); // darts per frame
 
+	// Radical-inverse (van der Corput) sequence in `base`: reflects the base-b digits of `index`
+	// across the decimal point (e.g. base 2: 1->0.5, 2->0.25, 3->0.75, 4->0.125...).
+	// Pairing coprime bases (2 for x, 3 for y) gives a 2D Halton low-discrepancy sequence that
+	// fills [0,1]² evenly without random clumps, cutting integration error from ~1/√n to ~log(n)/n.
 	function halton(index: number, base: number): number {
 		let f = 1;
 		let r = 0;
@@ -32,7 +36,8 @@
 	let insideDarts = $state(0);
 	let history = $state<HistoryPoint[]>([]);
 
-	// Store recent coordinates in [0, 2]x[0, 2] so toggling Full <-> Quadrant redraws cleanly
+	// Retain up to 25k coordinates in [0,2]² so Full <-> Quadrant view switches redraw the exact
+	// same darts; beyond 25k we skip canvas draws (visually saturated anyway) while keeping exact counts.
 	const MAX_DRAWN = 25000;
 	let coordsX = new Float32Array(MAX_DRAWN);
 	let coordsY = new Float32Array(MAX_DRAWN);
@@ -137,6 +142,7 @@
 			const y = useHalton ? halton(n + 1, 3) * 2 : Math.random() * 2;
 			const dx = x - 1;
 			const dy = y - 1;
+			// Compare squared distance against r² = 1 to avoid Math.sqrt in the tight loop.
 			const isIn = dx * dx + dy * dy <= 1;
 
 			n += 1;
@@ -203,6 +209,8 @@
 		redrawAll();
 	}
 
+	// Re-run the exact same dart count (clamped to 50k) so Random vs. Halton is a direct
+	// apples-to-apples comparison of clumping and error at the same n.
 	function setSampler(next: Sampler) {
 		if (sampler === next) return;
 		const targetCount = Math.min(Math.max(totalDarts, 1500), 50000);
