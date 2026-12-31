@@ -231,7 +231,37 @@
 			// Seed with 1,500 darts on first mount so the canvas and convergence plot are alive
 			throwDarts(1500);
 		}
+
+		// Pause rAF automatically when scrolled offscreen.
+		const observer = new IntersectionObserver(
+			(entries) => {
+				if (entries[0] && !entries[0].isIntersecting && running) stopAnim();
+			},
+			{ threshold: 0.05 }
+		);
+		observer.observe(node);
+
+		// Re-subscribe when devicePixelRatio changes (page zoom or dragging between displays)
+		// and redraw immediately so resizing the canvas backing store never flashes blank.
+		let dprMql: MediaQueryList | null = null;
+		const watchDpr = () => {
+			dprMql?.removeEventListener('change', onDprChange);
+			dprMql = window.matchMedia(`(resolution: ${window.devicePixelRatio}dppx)`);
+			dprMql.addEventListener('change', onDprChange);
+		};
+		const onDprChange = () => {
+			redrawAll();
+			watchDpr();
+		};
+		watchDpr();
+
+		const resizeObserver = new ResizeObserver(() => redrawAll());
+		resizeObserver.observe(node);
+
 		return () => {
+			observer.disconnect();
+			resizeObserver.disconnect();
+			dprMql?.removeEventListener('change', onDprChange);
 			stopAnim();
 			canvasEl = null;
 		};
@@ -281,8 +311,72 @@
 </script>
 
 <figure class="not-prose my-7 overflow-hidden rounded-lg border border-stone-200 bg-white">
-	<!-- Top controls -->
-	<div class="flex flex-wrap items-center justify-between gap-2 border-b border-stone-200 bg-stone-50/80 px-4 py-2.5 text-xs">
+	<!-- Canvas + telemetry -->
+	<div class="grid gap-4 p-4 sm:grid-cols-[minmax(0,1fr)_13rem] sm:items-start">
+		<div class="overflow-hidden rounded border border-stone-200 bg-stone-50">
+			<canvas
+				{@attach attachCanvas}
+				class="block aspect-square w-full select-none"
+			></canvas>
+		</div>
+
+		<div class="space-y-4 text-xs">
+			<div class="rounded border border-stone-100 bg-stone-50 p-3">
+				<div class="font-mono text-[10px] tracking-wider text-stone-400">
+					π ESTIMATE
+				</div>
+				<div class="mt-0.5 font-mono text-2xl font-bold tracking-tight">
+					<span class="text-emerald-700">{piDigits.matched}</span><span class="text-stone-900">{piDigits.rest}</span>
+				</div>
+				<div class="mt-1 flex items-center justify-between font-mono text-[10px] text-stone-500">
+					<span>actual {PI_STR}</span>
+					<span>err {totalDarts > 0 ? piError.toFixed(5) : '—'}</span>
+				</div>
+			</div>
+
+			<div class="grid grid-cols-3 gap-2 rounded border border-stone-100 bg-stone-50/60 p-2.5 sm:grid-cols-1">
+				<div>
+					<div class="font-mono text-[10px] uppercase tracking-wider text-stone-400">Inside circle</div>
+					<div class="font-mono text-sm font-bold text-[#1d4ed8]">{insideDarts.toLocaleString()}</div>
+				</div>
+				<div>
+					<div class="font-mono text-[10px] uppercase tracking-wider text-stone-400">Outside</div>
+					<div class="font-mono text-sm font-bold text-[#e3120b]">{outsideDarts.toLocaleString()}</div>
+				</div>
+				<div>
+					<div class="font-mono text-[10px] uppercase tracking-wider text-stone-400">Total darts</div>
+					<div class="font-mono text-sm font-bold text-stone-900">{totalDarts.toLocaleString()}</div>
+				</div>
+			</div>
+
+			<label class="block">
+				<span class="mb-1 flex justify-between text-stone-600">
+					<span>Stream speed</span>
+					<span class="font-mono text-stone-900">{speed}/frame</span>
+				</span>
+				<input
+					type="range"
+					min="5"
+					max="300"
+					step="5"
+					bind:value={speed}
+					class="w-full accent-stone-900"
+				/>
+			</label>
+
+			<div class="rounded border border-stone-100 bg-stone-50/40 px-2.5 py-2 font-mono text-[10px] leading-relaxed text-stone-500">
+				4 × (inside / total) → π
+				{#if totalDarts > MAX_DRAWN}
+					<div class="mt-1 text-stone-400">
+						(canvas capped at {MAX_DRAWN.toLocaleString()} dots; counters keep all {totalDarts.toLocaleString()})
+					</div>
+				{/if}
+			</div>
+		</div>
+	</div>
+
+	<!-- Primary controls below the dartboard so mobile thumbs never obscure the canvas -->
+	<div class="flex flex-wrap items-center justify-between gap-2 border-t border-stone-200 bg-stone-50/80 px-4 py-2.5 text-xs">
 		<div class="flex flex-wrap items-center gap-1.5">
 			<button
 				type="button"
@@ -352,70 +446,6 @@
 				>
 					Quadrant
 				</button>
-			</div>
-		</div>
-	</div>
-
-	<!-- Canvas + telemetry -->
-	<div class="grid gap-4 p-4 sm:grid-cols-[minmax(0,1fr)_13rem] sm:items-start">
-		<div class="overflow-hidden rounded border border-stone-200 bg-stone-50">
-			<canvas
-				{@attach attachCanvas}
-				class="block aspect-square w-full select-none"
-			></canvas>
-		</div>
-
-		<div class="space-y-4 text-xs">
-			<div class="rounded border border-stone-100 bg-stone-50 p-3">
-				<div class="font-mono text-[10px] tracking-wider text-stone-400">
-					π ESTIMATE
-				</div>
-				<div class="mt-0.5 font-mono text-2xl font-bold tracking-tight">
-					<span class="text-emerald-700">{piDigits.matched}</span><span class="text-stone-900">{piDigits.rest}</span>
-				</div>
-				<div class="mt-1 flex items-center justify-between font-mono text-[10px] text-stone-500">
-					<span>actual {PI_STR}</span>
-					<span>err {totalDarts > 0 ? piError.toFixed(5) : '—'}</span>
-				</div>
-			</div>
-
-			<div class="grid grid-cols-3 gap-2 rounded border border-stone-100 bg-stone-50/60 p-2.5 sm:grid-cols-1">
-				<div>
-					<div class="font-mono text-[10px] uppercase tracking-wider text-stone-400">Inside circle</div>
-					<div class="font-mono text-sm font-bold text-[#1d4ed8]">{insideDarts.toLocaleString()}</div>
-				</div>
-				<div>
-					<div class="font-mono text-[10px] uppercase tracking-wider text-stone-400">Outside</div>
-					<div class="font-mono text-sm font-bold text-[#e3120b]">{outsideDarts.toLocaleString()}</div>
-				</div>
-				<div>
-					<div class="font-mono text-[10px] uppercase tracking-wider text-stone-400">Total darts</div>
-					<div class="font-mono text-sm font-bold text-stone-900">{totalDarts.toLocaleString()}</div>
-				</div>
-			</div>
-
-			<label class="block">
-				<span class="mb-1 flex justify-between text-stone-600">
-					<span>Stream speed</span>
-					<span class="font-mono text-stone-900">{speed}/frame</span>
-				</span>
-				<input
-					type="range"
-					min="5"
-					max="300"
-					step="5"
-					bind:value={speed}
-					class="w-full accent-stone-900"
-				/>
-			</label>
-
-			<div class="rounded border border-stone-100 bg-stone-50/40 px-2.5 py-2 font-mono text-[10px] leading-relaxed text-stone-500">
-				4 × (inside / total) → π
-				{#if totalDarts > MAX_DRAWN}
-					<div class="mt-1 text-stone-400">
-						(canvas capped at {MAX_DRAWN.toLocaleString()} dots; counters keep all {totalDarts.toLocaleString()})
-					</div>
-				{/if}
 			</div>
 		</div>
 	</div>

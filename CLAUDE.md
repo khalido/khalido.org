@@ -156,6 +156,12 @@ grep -rl 'keema\|kebab' content/
 - **Don't upgrade packages** without asking
 - **Don't write prose** for the human (see Writing Policy above)
 - **Comment the why in post visualizations**: In colocated `_*.svelte` demos, charts, and data scripts, add brief, pithy comments on non-obvious algorithm choices, trade-offs, and invariants (skip comments that restate the obvious) so the author can read and understand every decision
+- **Interactive post & visualization craft**:
+  - **Every viz must earn its space**: a chart or interactive widget must carry the argument and let the author write *less*, never decorate what one sentence already says
+  - **User drives the action**: never auto-play "on rails" — wait for a click/drag (pre-seed statically if needed so initial load isn't blank)
+  - **Mobile-friendly controls**: place primary interactive controls *below* the visual so thumbs don't cover it; set `touch-action: manipulation` on buttons; only apply `touch-none` on a canvas when actively in a draw/drag mode (never trap page scroll); use `setPointerCapture(e.pointerId)` on pointer drags
+  - **Performance & zero layout shift**: prefer CSS/SVG/WAAPI over `requestAnimationFrame` unless painting a canvas; pause rAF offscreen via `IntersectionObserver`; lock widget dimensions with `aspect-ratio` and reserve height for dynamic alerts; scale canvas by `devicePixelRatio`, listen for DPR changes via `matchMedia`, and redraw immediately on resize; check colorblindness/contrast in Chrome DevTools
+- **Fetching X/Twitter posts & threads**: use the local `ko x` CLI (`ko x post <url>` or `ko x search --long "conversation_id:<id> from:<user> to:<user>"`) rather than scraping X HTML
 - Prefer editing existing files over creating new ones
 - Follow Svelte 5 runes (`$state`, `$derived`, `$effect`, `$props`) and SvelteKit 3 conventions (`#lib/...` subpath imports, `resolve()` from `$app/paths`, `page` from `$app/state`, `cloudflare.config.ts`)
 - Run `svelte-autofixer` on edited Svelte components and `/verify` (`npm run check && npm run build` + leak/browser check) before committing

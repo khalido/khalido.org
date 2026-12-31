@@ -76,7 +76,7 @@ PY
 Confirm the Worker server bundle stays well under Cloudflare's 3 MiB compressed free ceiling:
 
 ```bash
-gzip -c .cloudflare/output/v1/workers/default/index.js 2>/dev/null | wc -c || du -sh .cloudflare/output/v1/workers/default/
+gzip -c .cloudflare/output/v1/workers/default/bundle/index.js 2>/dev/null | wc -c && du -sh .cloudflare/output/v1/workers/default/bundle/
 ```
 
 Flag if the total gzipped Worker upload approaches `2.8 MiB` (historically ~2.55 MiB due to Shiki grammars).

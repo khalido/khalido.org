@@ -13,6 +13,7 @@
 		title: 'Live code blocks with CodeRunner',
 		hasExplicitTitle: true,
 		date: '2026-03-09',
+		summary: 'Runnable JavaScript, reactive cells, Observable Plot charts, and CSV parsing inside blog posts.',
 		tags: ['javascript', 'dataviz', 'blogging'],
 		mdUrl: null
 	};

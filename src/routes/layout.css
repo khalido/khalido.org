@@ -87,6 +87,9 @@
 			-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
 		-webkit-font-smoothing: antialiased;
 	}
+	button {
+		touch-action: manipulation;
+	}
 }
 
 /* Clean, readable prose typography (17px on full articles; .prose-sm overrides cleanly) */

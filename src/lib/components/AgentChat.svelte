@@ -332,7 +332,7 @@
         {@render activityBlock(block.items, true)}
       {:else if block.kind === "assistant"}
         <div class="text-gray-300 max-w-none [&_p]:my-1 [&_ul]:my-1 [&_ol]:my-1 [&_li]:py-0.5 [&_h1]:text-lg [&_h2]:text-base [&_h3]:text-sm [&_strong]:text-gray-200 [&_a]:text-blue-400">
-          <Markdown content={block.text ?? ""} controls={streamdownControls} theme={terminalCodeTheme} highlightTheme="github-dark" codeBlockMaxHeight="24rem" tableMaxHeight="24rem" />
+          <Markdown content={block.text ?? ""} remoteImages={false} controls={streamdownControls} theme={terminalCodeTheme} highlightTheme="github-dark" codeBlockMaxHeight="24rem" tableMaxHeight="24rem" />
         </div>
       {/if}
     {/each}
@@ -340,7 +340,7 @@
     {#if isStreaming}
       <div class="text-gray-300 max-w-none [&_p]:my-1 [&_strong]:text-gray-200">
         {#if streamingText}
-          <Markdown content={streamingText} streaming={true} controls={streamdownControls} theme={terminalCodeTheme} highlightTheme="github-dark" codeBlockMaxHeight="24rem" tableMaxHeight="24rem" />
+          <Markdown content={streamingText} streaming={true} remoteImages={false} controls={streamdownControls} theme={terminalCodeTheme} highlightTheme="github-dark" codeBlockMaxHeight="24rem" tableMaxHeight="24rem" />
         {:else}
           <span class="text-gray-600 animate-pulse">{streamStatus}</span>
         {/if}
@@ -394,7 +394,7 @@
           {@render activityBlock(block.items, false)}
         {:else if block.kind === "assistant"}
           <div class="prose prose-sm max-w-none">
-            <Markdown content={block.text ?? ""} controls={streamdownControls} highlightTheme="github-light" codeBlockMaxHeight="24rem" tableMaxHeight="24rem" />
+            <Markdown content={block.text ?? ""} remoteImages={false} controls={streamdownControls} highlightTheme="github-light" codeBlockMaxHeight="24rem" tableMaxHeight="24rem" />
           </div>
         {/if}
       {/each}
@@ -404,7 +404,7 @@
   {#if isStreaming}
     <div class="prose prose-sm max-w-none">
       {#if streamingText}
-        <Markdown content={streamingText} streaming={true} controls={streamdownControls} highlightTheme="github-light" codeBlockMaxHeight="24rem" tableMaxHeight="24rem" />
+        <Markdown content={streamingText} streaming={true} remoteImages={false} controls={streamdownControls} highlightTheme="github-light" codeBlockMaxHeight="24rem" tableMaxHeight="24rem" />
       {:else}
         <p class="text-sm text-gray-400 animate-pulse">{streamStatus}</p>
       {/if}

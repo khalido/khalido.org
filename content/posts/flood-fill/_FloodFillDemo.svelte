@@ -330,6 +330,8 @@
 		if (tool === 'draw') {
 			stopAnim();
 			isDrawing = true;
+			// Lock pointer so dragging off the canvas edge doesn't drop the draw stroke.
+			(e.currentTarget as HTMLCanvasElement).setPointerCapture(e.pointerId);
 			drawVal = grid[idx] === 0 ? 1 : 0;
 			grid[idx] = drawVal;
 			checkPercolation();
@@ -394,7 +396,16 @@
 	const attachCanvas: Attachment<HTMLCanvasElement> = (node) => {
 		canvasEl = node;
 		generateGrid(gridSize, density);
+		// Pause rAF automatically when scrolled offscreen so background loops don't burn battery.
+		const observer = new IntersectionObserver(
+			(entries) => {
+				if (entries[0] && !entries[0].isIntersecting && running) stopAnim();
+			},
+			{ threshold: 0.05 }
+		);
+		observer.observe(node);
 		return () => {
+			observer.disconnect();
 			stopAnim();
 			if (canvasEl === node) canvasEl = null;
 		};
@@ -402,61 +413,6 @@
 </script>
 
 <figure class="not-prose my-7 overflow-hidden rounded-lg border border-stone-200 bg-white">
-	<!-- Top action bar -->
-	<div class="flex flex-wrap items-center justify-between gap-2 border-b border-stone-200 bg-stone-50 px-3.5 py-2.5 text-xs">
-		<div class="flex flex-wrap items-center gap-1.5">
-			<button
-				type="button"
-				onclick={startSweep}
-				class="rounded bg-stone-900 px-3 py-1 font-medium text-white transition-colors hover:bg-stone-700"
-			>
-				{running && activeMode === 'sweep' ? 'Pause sweep' : 'Sweep all regions'}
-			</button>
-			<button
-				type="button"
-				onclick={() => generateGrid()}
-				class="rounded border border-stone-200 bg-white px-2.5 py-1 text-stone-700 hover:border-stone-400 hover:text-stone-950"
-			>
-				New grid
-			</button>
-			<button
-				type="button"
-				onclick={generateSpiral}
-				class="rounded border border-stone-200 bg-white px-2.5 py-1 text-stone-700 hover:border-stone-400 hover:text-stone-950"
-			>
-				Spiral
-			</button>
-			<button
-				type="button"
-				onclick={resetFills}
-				class="rounded border border-stone-200 bg-white px-2.5 py-1 text-stone-600 hover:border-stone-400 hover:text-stone-950"
-			>
-				Clear fill
-			</button>
-		</div>
-
-		<div class="flex items-center gap-1 rounded border border-stone-200 bg-white p-0.5">
-			<button
-				type="button"
-				onclick={() => (tool = 'fill')}
-				class="rounded px-2 py-0.5 transition-colors {tool === 'fill'
-					? 'bg-stone-900 font-medium text-white'
-					: 'text-stone-600 hover:text-stone-900'}"
-			>
-				Click to fill
-			</button>
-			<button
-				type="button"
-				onclick={() => (tool = 'draw')}
-				class="rounded px-2 py-0.5 transition-colors {tool === 'draw'
-					? 'bg-stone-900 font-medium text-white'
-					: 'text-stone-600 hover:text-stone-900'}"
-			>
-				Draw cells
-			</button>
-		</div>
-	</div>
-
 	<!-- Canvas + stats -->
 	<div class="grid gap-4 p-4 sm:grid-cols-[minmax(0,1fr)_13rem] sm:items-start">
 		<div class="overflow-hidden rounded border border-stone-200 bg-stone-50">
@@ -465,9 +421,9 @@
 				onpointerdown={handlePointerDown}
 				onpointermove={handlePointerMove}
 				onpointerup={handlePointerUp}
-				onpointerleave={handlePointerUp}
-				class="block aspect-square w-full touch-none select-none {tool === 'draw'
-					? 'cursor-crosshair'
+				onpointercancel={handlePointerUp}
+				class="block aspect-square w-full select-none {tool === 'draw'
+					? 'cursor-crosshair touch-none'
 					: 'cursor-pointer'}"
 				style="image-rendering: pixelated;"
 			></canvas>
@@ -499,11 +455,10 @@
 					>
 						{maxDepth.toLocaleString()}
 					</div>
-					{#if algo === 'dfs' && maxDepth >= 1000}
-						<div class="font-mono text-[10px] font-medium text-[#e3120b]">
-							&gt; 1,000 Python recursion limit
-						</div>
-					{/if}
+					<!-- Reserve 1 line of height so controls below never jump when the warning appears -->
+					<div class="min-h-[1rem] font-mono text-[10px] font-medium text-[#e3120b]">
+						{algo === 'dfs' && maxDepth >= 1000 ? '> 1,000 Python recursion limit' : ''}
+					</div>
 				</div>
 				<div class="col-span-2 flex items-center justify-between border-t border-stone-200/80 pt-2 sm:col-span-1">
 					<span class="font-mono text-[10px] uppercase tracking-wider text-stone-400">Top ↔ Bottom</span>
@@ -611,6 +566,61 @@
 					</label>
 				</div>
 			</div>
+		</div>
+	</div>
+
+	<!-- Primary action bar below the visual so mobile thumbs don't cover the canvas -->
+	<div class="flex flex-wrap items-center justify-between gap-2 border-t border-stone-200 bg-stone-50 px-3.5 py-2.5 text-xs">
+		<div class="flex flex-wrap items-center gap-1.5">
+			<button
+				type="button"
+				onclick={startSweep}
+				class="rounded bg-stone-900 px-3 py-1 font-medium text-white transition-colors hover:bg-stone-700"
+			>
+				{running && activeMode === 'sweep' ? 'Pause sweep' : 'Sweep all regions'}
+			</button>
+			<button
+				type="button"
+				onclick={() => generateGrid()}
+				class="rounded border border-stone-200 bg-white px-2.5 py-1 text-stone-700 hover:border-stone-400 hover:text-stone-950"
+			>
+				New grid
+			</button>
+			<button
+				type="button"
+				onclick={generateSpiral}
+				class="rounded border border-stone-200 bg-white px-2.5 py-1 text-stone-700 hover:border-stone-400 hover:text-stone-950"
+			>
+				Spiral
+			</button>
+			<button
+				type="button"
+				onclick={resetFills}
+				class="rounded border border-stone-200 bg-white px-2.5 py-1 text-stone-600 hover:border-stone-400 hover:text-stone-950"
+			>
+				Clear fill
+			</button>
+		</div>
+
+		<div class="flex items-center gap-1 rounded border border-stone-200 bg-white p-0.5">
+			<button
+				type="button"
+				onclick={() => (tool = 'fill')}
+				class="rounded px-2 py-0.5 transition-colors {tool === 'fill'
+					? 'bg-stone-900 font-medium text-white'
+					: 'text-stone-600 hover:text-stone-900'}"
+			>
+				Click to fill
+			</button>
+			<button
+				type="button"
+				onclick={() => (tool = 'draw')}
+				class="rounded px-2 py-0.5 transition-colors {tool === 'draw'
+					? 'bg-stone-900 font-medium text-white'
+					: 'text-stone-600 hover:text-stone-900'}"
+			>
+				Draw cells
+			</button>
 		</div>
 	</div>
 
