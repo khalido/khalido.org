@@ -13,7 +13,6 @@
 
 	let { slug, title, servings, parsed }: Props = $props();
 
-	const TTL_MS = 24 * 60 * 60 * 1000;
 	const MIN_SCALE = 0.5;
 	const MAX_SCALE = 4;
 
@@ -81,7 +80,7 @@
 		}
 	}
 
-	// Restore session state after mount (silent 24h expiry prevents stale ticks from last week)
+	// Restore session state after mount (persists across multi-day shop -> cook flows until reset)
 	onMount(() => {
 		try {
 			const raw = localStorage.getItem(storageKey);
@@ -90,17 +89,12 @@
 					scale?: number;
 					checkedIngs?: string[];
 					checkedSteps?: string[];
-					updatedAt?: number;
 				};
-				if (saved.updatedAt && Date.now() - saved.updatedAt <= TTL_MS) {
-					if (typeof saved.scale === 'number' && saved.scale >= MIN_SCALE && saved.scale <= MAX_SCALE) {
-						scale = saved.scale;
-					}
-					for (const id of saved.checkedIngs ?? []) checkedIngs.add(id);
-					for (const id of saved.checkedSteps ?? []) checkedSteps.add(id);
-				} else {
-					localStorage.removeItem(storageKey);
+				if (typeof saved.scale === 'number' && saved.scale >= MIN_SCALE && saved.scale <= MAX_SCALE) {
+					scale = saved.scale;
 				}
+				for (const id of saved.checkedIngs ?? []) checkedIngs.add(id);
+				for (const id of saved.checkedSteps ?? []) checkedSteps.add(id);
 			}
 		} catch {
 			// ignore corrupt/unavailable storage
@@ -114,8 +108,7 @@
 		const payload = {
 			scale,
 			checkedIngs: [...checkedIngs],
-			checkedSteps: [...checkedSteps],
-			updatedAt: Date.now()
+			checkedSteps: [...checkedSteps]
 		};
 		try {
 			if (payload.scale === 1 && payload.checkedIngs.length === 0 && payload.checkedSteps.length === 0) {
@@ -263,7 +256,7 @@
 			<button
 				type="button"
 				onclick={resetSession}
-				class="text-stone-400 underline decoration-stone-300 underline-offset-2 hover:text-stone-800"
+				class="text-stone-600 underline decoration-stone-300 underline-offset-2 hover:text-stone-950"
 			>
 				reset
 			</button>
