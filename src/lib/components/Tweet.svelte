@@ -120,8 +120,7 @@
 					theme: 'light',
 					dnt: true,
 					conversation: 'none',
-					width: 520,
-					align: 'left'
+					width: 520
 				});
 				if (!cancelled) {
 					nativeState = el ? 'ready' : 'fallback';
@@ -218,7 +217,7 @@
 		{/if}
 	</figure>
 {:else}
-	<div class="not-prose my-4 max-w-[520px]">
+	<div class="not-prose flow-root my-4 max-w-[520px]">
 		<div {@attach mountNativeTweet}></div>
 
 		{#if nativeState !== 'ready'}
