@@ -99,6 +99,7 @@
   let containerEl: HTMLDivElement | undefined = $state();
   let displayEl: HTMLDivElement | undefined = $state();
   let inputEl: HTMLTextAreaElement | undefined = $state();
+  let probeEl: HTMLSpanElement | undefined = $state();
   let statusMsg = $state("");
   let statusTimer: ReturnType<typeof setTimeout> | undefined;
 
@@ -384,19 +385,47 @@
     requestAnimationFrame(() => fitText());
   });
 
+  function measureWidthAt100(line: string, activeFont: FontOption, ctx?: CanvasRenderingContext2D | null): number {
+    // Prefer an offscreen DOM probe so CSS font-variation-settings, font-feature-settings,
+    // and letter-spacing (critical for Waltz Works variable axes) are measured verbatim.
+    if (probeEl && !ctx) {
+      probeEl.textContent = line;
+      const w = probeEl.getBoundingClientRect().width;
+      if (w > 0) return w;
+    }
+    const c = ctx ?? getMeasureCtx();
+    if (!c) return line.length * 60;
+    c.font = `${activeFont.weight} 100px ${activeFont.family}`;
+    const factor = activeFont.id === "waltz-beam" ? 1.18 : activeFont.id === "waltz-poster" ? 1.12 : 1.02;
+    return c.measureText(line).width * factor;
+  }
+
   function computeLayout(
-    ctx: CanvasRenderingContext2D,
     rawText: string,
     maxW: number,
     maxH: number,
     activeFont: FontOption,
-    activeSizeMode: SizeMode
+    activeSizeMode: SizeMode,
+    canvasCtx?: CanvasRenderingContext2D | null
   ): { uniformSize: number; uniformLines: string[]; maxLines: { text: string; size: number }[] } {
     const prepared = activeFont.uppercase ? rawText.toUpperCase() : rawText;
     const userLines = prepared.split("\n").filter((l) => l.trim() !== "");
     if (userLines.length === 0) {
       return { uniformSize: 200, uniformLines: [], maxLines: [] };
     }
+
+    const lh = activeFont.lineHeight + 0.06;
+    const fitLines = (lines: string[], boxW: number, boxH: number): number => {
+      let widest100 = 0;
+      for (const line of lines) {
+        const w100 = measureWidthAt100(line, activeFont, canvasCtx);
+        if (w100 > widest100) widest100 = w100;
+      }
+      if (widest100 <= 0) return 100;
+      const byWidth = Math.floor((boxW / widest100) * 100 * 0.96);
+      const byHeight = Math.floor(boxH / (lines.length * lh));
+      return Math.max(12, Math.min(byWidth, byHeight, 800));
+    };
 
     if (activeSizeMode === "maximize") {
       const perLineH = maxH / Math.max(userLines.length, 1);
@@ -405,7 +434,7 @@
         uniformLines: [],
         maxLines: userLines.map((line) => ({
           text: line.trim(),
-          size: Math.min(findMaxSize(ctx, line.trim(), maxW, perLineH, activeFont), 800),
+          size: fitLines([line.trim()], maxW, perLineH),
         })),
       };
     }
@@ -419,7 +448,7 @@
       const sizeByCount: { lines: string[]; size: number }[] = [];
 
       for (const split of splits) {
-        const size = findMaxSizeMulti(ctx, split, maxW, maxH, activeFont);
+        const size = fitLines(split, maxW, maxH);
         const n = split.length;
         const existing = sizeByCount.find((s) => s.lines.length === n);
         if (!existing || size > existing.size) {
@@ -447,10 +476,9 @@
     }
 
     const trimmed = userLines.map((l) => l.trim());
-    const size = findMaxSizeMulti(ctx, trimmed, maxW, maxH, activeFont);
     return {
       uniformLines: trimmed,
-      uniformSize: Math.min(size, 800),
+      uniformSize: fitLines(trimmed, maxW, maxH),
       maxLines: [],
     };
   }
@@ -463,14 +491,11 @@
       return;
     }
 
-    const w = displayEl.clientWidth - 48;
-    const h = displayEl.clientHeight - 28;
+    const w = displayEl.clientWidth - 72;
+    const h = displayEl.clientHeight - 40;
     if (w <= 0 || h <= 0) return;
 
-    const ctx = getMeasureCtx();
-    if (!ctx) return;
-
-    const res = computeLayout(ctx, displayText, w, h, font, sizeMode);
+    const res = computeLayout(displayText, w, h, font, sizeMode);
     uniformSize = res.uniformSize;
     uniformLines = res.uniformLines;
     maxLines = res.maxLines;
@@ -503,59 +528,6 @@
     return results;
   }
 
-  function measureLineWidth(ctx: CanvasRenderingContext2D, line: string, size: number, activeFont: FontOption): number {
-    ctx.font = `${activeFont.weight} ${size}px ${activeFont.family}`;
-    // Add slight breathing room for display fonts / positive tracking
-    const trackingFactor = activeFont.id === "waltz-beam" ? 1.06 : 1.02;
-    return ctx.measureText(line).width * trackingFactor;
-  }
-
-  function findMaxSize(
-    ctx: CanvasRenderingContext2D,
-    line: string,
-    maxW: number,
-    maxH: number,
-    activeFont: FontOption
-  ): number {
-    let lo = 10;
-    let hi = 800;
-    const lh = activeFont.lineHeight + 0.06;
-    while (hi - lo > 1) {
-      const mid = Math.floor((lo + hi) / 2);
-      if (mid * lh <= maxH && measureLineWidth(ctx, line, mid, activeFont) <= maxW) lo = mid;
-      else hi = mid;
-    }
-    return lo;
-  }
-
-  function findMaxSizeMulti(
-    ctx: CanvasRenderingContext2D,
-    lines: string[],
-    maxW: number,
-    maxH: number,
-    activeFont: FontOption
-  ): number {
-    let lo = 10;
-    let hi = 800;
-    const lh = activeFont.lineHeight + 0.06;
-    while (hi - lo > 1) {
-      const mid = Math.floor((lo + hi) / 2);
-      const totalH = lines.length * mid * lh;
-      let fits = totalH <= maxH;
-      if (fits) {
-        for (const line of lines) {
-          if (measureLineWidth(ctx, line, mid, activeFont) > maxW) {
-            fits = false;
-            break;
-          }
-        }
-      }
-      if (fits) lo = mid;
-      else hi = mid;
-    }
-    return lo;
-  }
-
   async function exportPng() {
     if (!displayText.trim()) return;
     if (font.id !== "sans" && "fonts" in document) {
@@ -573,7 +545,7 @@
     ctx.fillStyle = theme.bg;
     ctx.fillRect(0, 0, W, H);
 
-    const layout = computeLayout(ctx, displayText, W - 220, H - 180, font, sizeMode);
+    const layout = computeLayout(displayText, W - 280, H - 200, font, sizeMode, ctx);
     const rows =
       sizeMode === "maximize"
         ? layout.maxLines
@@ -747,6 +719,14 @@
         {statusMsg}
       </div>
     {/if}
+
+    <!-- Hidden measurement probe matching active font-variation-settings & feature-settings -->
+    <span
+      bind:this={probeEl}
+      aria-hidden="true"
+      class="pointer-events-none fixed -top-[9999px] left-0 whitespace-nowrap opacity-0"
+      style="{fontInlineStyle} font-size: 100px;"
+    ></span>
 
     <!-- Invisible textarea covering the display so tapping anywhere focuses natively on mobile -->
     <textarea
