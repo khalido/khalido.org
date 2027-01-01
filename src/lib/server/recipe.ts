@@ -77,6 +77,95 @@ function classifyH2(title: string): SectionRole {
 }
 
 /**
+ * Find top-level `<ul>`/`<ol>` blocks with balanced nesting so an `<li>` containing
+ * a nested sub-list never closes the outer list prematurely.
+ */
+function findTopLevelLists(
+	html: string
+): Array<{ tag: 'ul' | 'ol'; start: number; end: number; innerHtml: string }> {
+	const lists: Array<{ tag: 'ul' | 'ol'; start: number; end: number; innerHtml: string }> = [];
+	const tagRe = /<\/?(ul|ol)\b[^>]*>/gi;
+	let openTag: 'ul' | 'ol' | null = null;
+	let depth = 0;
+	let start = -1;
+	let innerStart = -1;
+
+	for (const match of html.matchAll(tagRe)) {
+		const full = match[0];
+		const tag = match[1].toLowerCase() as 'ul' | 'ol';
+		const isClose = full.startsWith('</');
+		const idx = match.index ?? 0;
+
+		if (depth === 0) {
+			if (!isClose) {
+				openTag = tag;
+				depth = 1;
+				start = idx;
+				innerStart = idx + full.length;
+			}
+		} else if (tag === openTag) {
+			depth += isClose ? -1 : 1;
+			if (depth === 0 && openTag) {
+				lists.push({
+					tag: openTag,
+					start,
+					end: idx + full.length,
+					innerHtml: html.slice(innerStart, idx)
+				});
+				openTag = null;
+			}
+		}
+	}
+
+	return lists;
+}
+
+/**
+ * Find top-level block elements in document order with balanced nesting so nested
+ * lists/paragraphs inside `<li>` or `<blockquote>` stay attached to their parent block.
+ */
+function findTopLevelBlocks(
+	html: string
+): Array<{ tag: string; full: string; innerHtml: string }> {
+	const blocks: Array<{ tag: string; full: string; innerHtml: string }> = [];
+	const tagRe = /<\/?(ol|ul|p|blockquote|table|hr)\b[^>]*\/?>/gi;
+	let openTag: string | null = null;
+	let depth = 0;
+	let start = -1;
+	let innerStart = -1;
+
+	for (const match of html.matchAll(tagRe)) {
+		const full = match[0];
+		const tag = match[1].toLowerCase();
+		const isClose = full.startsWith('</');
+		const idx = match.index ?? 0;
+
+		if (depth === 0) {
+			if (tag === 'hr') {
+				blocks.push({ tag: 'hr', full, innerHtml: '' });
+			} else if (!isClose) {
+				openTag = tag;
+				depth = 1;
+				start = idx;
+				innerStart = idx + full.length;
+			}
+		} else if (tag === openTag) {
+			depth += isClose ? -1 : 1;
+			if (depth === 0 && openTag) {
+				blocks.push({
+					tag: openTag,
+					full: html.slice(start, idx + full.length),
+					innerHtml: html.slice(innerStart, idx)
+				});
+				openTag = null;
+			}
+		}
+	}
+
+	return blocks;
+}
+
+/**
  * Extract top-level `<li>...</li>` contents from a `<ul>` or `<ol>` while preserving
  * any nested `<ul>`/`<ol>` inside an `<li>`.
  */
@@ -106,9 +195,15 @@ function extractTopLevelListItems(listInnerHtml: string): string[] {
 	return items;
 }
 
+function unwrapListItemHtml(rawLiHtml: string): string {
+	return rawLiHtml
+		.replace(/^<p>([\s\S]*?)<\/p>$/i, '$1')
+		.replace(/^<p>([\s\S]*?)<\/p>(\s*<(?:ul|ol)\b)/i, '$1$2')
+		.trim();
+}
+
 function parseIngredientLi(rawLiHtml: string, groupTitle: string): ParsedIngredientItem {
-	// Unwrap single-paragraph loose <li><p>...</p></li> wrappers cleanly
-	const unwrapped = rawLiHtml.replace(/^<p>([\s\S]*?)<\/p>$/i, '$1').trim();
+	const unwrapped = unwrapListItemHtml(rawLiHtml);
 	const plainText = stripTagsToText(unwrapped);
 
 	// Inspect only the leading text node before the first HTML tag so URLs/footnotes are never touched
@@ -210,18 +305,17 @@ export function parseRecipe(recipe: RenderedContent): ParsedRecipe {
 		}
 
 		if (currentRole === 'ingredients') {
-			const listRe = /<(ul|ol)\b[^>]*>([\s\S]*?)<\/\1>/gi;
 			const items: ParsedIngredientItem[] = [];
-			let introPieces: string[] = [];
+			const introPieces: string[] = [];
 			let lastIdx = 0;
 
-			for (const lm of sec.bodyHtml.matchAll(listRe)) {
-				const before = sec.bodyHtml.slice(lastIdx, lm.index ?? 0).trim();
+			for (const list of findTopLevelLists(sec.bodyHtml)) {
+				const before = sec.bodyHtml.slice(lastIdx, list.start).trim();
 				if (before) introPieces.push(before);
-				for (const rawLi of extractTopLevelListItems(lm[2])) {
+				for (const rawLi of extractTopLevelListItems(list.innerHtml)) {
 					items.push(parseIngredientLi(rawLi, sec.title));
 				}
-				lastIdx = (lm.index ?? 0) + lm[0].length;
+				lastIdx = list.end;
 			}
 			const after = sec.bodyHtml.slice(lastIdx).trim();
 			if (after) introPieces.push(after);
@@ -235,20 +329,16 @@ export function parseRecipe(recipe: RenderedContent): ParsedRecipe {
 			});
 		} else if (currentRole === 'steps') {
 			const blocks: ParsedRecipe['stepsSections'][number]['blocks'] = [];
-			// Walk top-level <ol>, <ul>, <p>, <hr>, <table> in order so prose instructions
-			// outside <ol> (like biryani's final bake instruction or mung-sprouts-salad) are never dropped.
-			const blockRe =
-				/<(ol|ul|p|blockquote|table)(?:\s[^>]*)?>[\s\S]*?<\/\1>|<hr\s*\/?>/gi;
-			let hasOrderedSteps = /<ol\b/i.test(sec.bodyHtml);
+			// Walk top-level <ol>, <ul>, <p>, <hr>, <table> in order with balanced nesting
+			// so prose instructions outside <ol> and nested sub-lists inside <li> are never dropped.
+			const topBlocks = findTopLevelBlocks(sec.bodyHtml);
+			const hasOrderedSteps = topBlocks.some((b) => b.tag === 'ol');
 
-			for (const bm of sec.bodyHtml.matchAll(blockRe)) {
-				const tag = (bm[1] ?? 'hr').toLowerCase();
-				const full = bm[0];
+			for (const bm of topBlocks) {
+				const { tag, full, innerHtml } = bm;
 				if (tag === 'ol' || (tag === 'ul' && !hasOrderedSteps)) {
-					const innerMatch = full.match(/^<(?:ol|ul)[^>]*>([\s\S]*)<\/(?:ol|ul)>$/i);
-					const listItems = innerMatch ? extractTopLevelListItems(innerMatch[1]) : [];
-					for (const rawLi of listItems) {
-						const unwrapped = rawLi.replace(/^<p>([\s\S]*?)<\/p>$/i, '$1').trim();
+					for (const rawLi of extractTopLevelListItems(innerHtml)) {
+						const unwrapped = unwrapListItemHtml(rawLi);
 						const plainText = stripTagsToText(unwrapped);
 						if (!plainText) continue;
 						const step: ParsedStepItem = {
@@ -270,7 +360,7 @@ export function parseRecipe(recipe: RenderedContent): ParsedRecipe {
 						plainText
 					);
 					if (plainText && !isLeadIn && !isMeta && (!hasOrderedSteps || /\b(bake|cook|cover|simmer|fry|stir|add|serve|mix|blend|pour|drain|boil|heat)\b/i.test(plainText))) {
-						const inner = full.replace(/^<p[^>]*>([\s\S]*)<\/p>$/i, '$1').trim();
+						const inner = innerHtml.trim();
 						const step: ParsedStepItem = {
 							id: hashId('step', `${sec.title.toLowerCase()}::${plainText.toLowerCase()}`),
 							sectionTitle: sec.title,
