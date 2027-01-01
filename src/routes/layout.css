@@ -132,6 +132,15 @@
 	font-size: 0.78rem;
 }
 
+.prose.prose-aside img {
+	margin-top: 0.65em;
+	margin-bottom: 0.25em;
+	border-radius: 6px;
+	border: 1px solid #e7e5e4;
+	max-width: 100%;
+	height: auto;
+}
+
 .prose a {
 	color: #1d4ed8;
 	text-decoration-color: rgba(29, 78, 216, 0.35);
