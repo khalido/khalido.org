@@ -33,19 +33,22 @@
 		headings = [],
 		html = '',
 		segments = [],
+		sidenotes = false,
 		children
 	}: {
 		meta: ArticleMeta;
 		headings?: TocHeading[];
 		html?: string;
 		segments?: MarkdownSegment[];
+		sidenotes?: boolean;
 		children?: Snippet;
 	} = $props();
 
 	let articleEl = $state<HTMLElement | null>(null);
 	const hasToc = $derived(headings.filter((h) => h.depth === 2 || h.depth === 3).length >= 2);
 	const hasFootnotes = $derived(
-		html.includes('data-footnotes') ||
+		sidenotes ||
+			html.includes('data-footnotes') ||
 			segments.some((s) => s.type === 'html' && s.html.includes('data-footnotes'))
 	);
 

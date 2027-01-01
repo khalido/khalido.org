@@ -19,7 +19,7 @@
 	<title>Oil Prices — khalido.org</title>
 </svelte:head>
 
-<ArticleLayout {meta}>
+<ArticleLayout {meta} sidenotes={true}>
 	<p>
 		Brent crude oil prices adjusted for US inflation<sup><a
 				href="#fn-cpi"
