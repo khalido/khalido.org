@@ -35,6 +35,7 @@
 		html = '',
 		segments = [],
 		sidenotes = false,
+		hideMobileToc = false,
 		children
 	}: {
 		meta: ArticleMeta;
@@ -42,6 +43,7 @@
 		html?: string;
 		segments?: MarkdownSegment[];
 		sidenotes?: boolean;
+		hideMobileToc?: boolean;
 		children?: Snippet;
 	} = $props();
 
@@ -156,7 +158,7 @@
 	{/if}
 
 	<article bind:this={articleEl} class="min-w-0 max-w-2xl {hasFootnotes ? 'has-sidenotes' : ''}">
-		{#if hasToc}
+		{#if hasToc && !hideMobileToc}
 			<TOC {headings} mode="mobile" breakpoint={hasFootnotes ? 'xl' : 'lg'} />
 		{/if}
 

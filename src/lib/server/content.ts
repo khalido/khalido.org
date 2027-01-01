@@ -35,6 +35,7 @@ export interface ContentEntry {
 	quoteSourceUrl?: string;
 	bookAuthor?: string;
 	rating?: number;
+	servings?: string;
 	rawMarkdown: string;
 	bodyMarkdown: string;
 	isInteractiveRoute?: boolean;
@@ -179,6 +180,7 @@ function collectAll(includeDrafts: boolean): ContentEntry[] {
 		tags: doc.tags,
 		draft: doc.data.draft,
 		unlisted: doc.data.unlisted,
+		servings: doc.data.servings !== undefined ? String(doc.data.servings) : undefined,
 		readingMinutes: doc.readingMinutes,
 		rawMarkdown: doc.raw,
 		bodyMarkdown: doc.body

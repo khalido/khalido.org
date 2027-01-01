@@ -1,6 +1,7 @@
 import { dev } from '$app/env';
 import { error } from '@sveltejs/kit';
 import { getDrawerEntries } from '#lib/server/content.ts';
+import { parseRecipe } from '#lib/server/recipe.ts';
 import { getRenderedEntry } from '#lib/server/render.ts';
 import type { EntryGenerator, PageServerLoad } from './$types';
 
@@ -13,5 +14,6 @@ export const entries: EntryGenerator = () => {
 export const load: PageServerLoad = async ({ params }) => {
 	const recipe = await getRenderedEntry('recipes', params.slug, { includeDrafts: dev });
 	if (!recipe) error(404, 'Recipe not found');
-	return { recipe };
+	const parsed = parseRecipe(recipe);
+	return { recipe, parsed };
 };

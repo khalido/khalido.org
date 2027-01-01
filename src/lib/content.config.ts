@@ -120,6 +120,7 @@ export const recipesCollection = defineCollection({
 		title: z.string().trim().min(1),
 		date: isoDateSchema,
 		updated: isoDateSchema.optional(),
+		servings: z.union([z.string().trim().min(1), z.number().positive()]).optional(),
 		summary: z.string().trim().min(1).optional(),
 		note: z.string().trim().min(1).optional(),
 		tags: tagsSchema,
