@@ -43,9 +43,13 @@
 </svelte:head>
 
 <div class="flex min-h-screen flex-col">
-	<div class="bg-yellow-100">
+	<div
+		class={fullWidth
+			? 'border-b border-yellow-200/80 bg-yellow-100'
+			: 'sticky top-0 z-40 border-b border-yellow-200/80 bg-yellow-100/95 backdrop-blur-xs'}
+	>
 		<div class={fullWidth ? 'px-4 sm:px-6' : 'mx-auto max-w-5xl px-4 sm:px-6 lg:px-8'}>
-			<header class="flex items-center justify-between py-3">
+			<header class="flex h-13 items-center justify-between">
 				<a
 					href={resolve('/')}
 					class="font-mono text-xl font-extrabold tracking-wider text-gray-800 hover:text-gray-600"
@@ -54,7 +58,9 @@
 				</a>
 				<nav class="flex items-center gap-4 text-sm text-gray-500">
 					{#each navItems as item (item.prefix)}
-						{@const active = page.url.pathname === item.prefix || page.url.pathname.startsWith(item.prefix + '/')}
+						{const active = $derived(
+							page.url.pathname === item.prefix || page.url.pathname.startsWith(item.prefix + '/')
+						)}
 						<a
 							href={item.href}
 							class={active ? 'font-medium text-gray-900' : 'hover:text-gray-800'}

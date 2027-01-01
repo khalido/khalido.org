@@ -51,6 +51,8 @@ export async function buildStreamItems(options: {
 	limit?: number;
 	inlineLimit?: number;
 	maxInlineChars?: number;
+	includeAiBlocks?: boolean;
+	renderAllInline?: boolean;
 }): Promise<StreamItem[]> {
 	const {
 		entries,
@@ -58,7 +60,9 @@ export async function buildStreamItems(options: {
 		offset = 0,
 		limit,
 		inlineLimit,
-		maxInlineChars = 950
+		maxInlineChars = 950,
+		includeAiBlocks = false,
+		renderAllInline = false
 	} = options;
 
 	const rawById = new Map<string, ContentEntry>();
@@ -92,6 +96,7 @@ export async function buildStreamItems(options: {
 			hasExplicitTitle: true,
 			url: `/tools/${t.slug}`,
 			date: t.date,
+			updated: t.updated,
 			tags: t.tags,
 			excerpt: t.desc
 		}))
@@ -109,10 +114,10 @@ export async function buildStreamItems(options: {
 			const entry = rawById.get(item.id);
 			if (!entry || !entry.bodyMarkdown) return;
 			const rendered = await renderMarkdown(entry.bodyMarkdown);
-			if (rendered.headings.length > 0) return;
-			const clean = stripAiBlocksFromHtml(rendered.html);
+			if (!renderAllInline && rendered.headings.length > 0) return;
+			const clean = includeAiBlocks ? rendered.html.trim() : stripAiBlocksFromHtml(rendered.html);
 			const hasCodeBlock = clean.includes('<pre');
-			if (clean.length > 0 && clean.length <= maxInlineChars && !hasCodeBlock) {
+			if (clean.length > 0 && (renderAllInline || (clean.length <= maxInlineChars && !hasCodeBlock))) {
 				item.html = clean;
 				if (item.link) {
 					const host = item.linkHost ?? '';

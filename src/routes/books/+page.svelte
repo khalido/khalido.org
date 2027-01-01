@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
+	import StreamFilter from '#lib/components/StreamFilter.svelte';
 	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();
@@ -19,8 +20,10 @@
 	<title>Books — khalido.org</title>
 </svelte:head>
 
-<div class="max-w-2xl">
-	<header class="mb-6 flex flex-wrap items-baseline justify-between gap-4">
+<div class="max-w-2xl space-y-6">
+	<StreamFilter active="books" />
+
+	<header class="flex flex-wrap items-baseline justify-between gap-4">
 		<div>
 			<h1 class="text-2xl font-bold tracking-tight text-stone-900">Books</h1>
 			<p class="mt-1 text-sm text-stone-500">{data.books.length} book notes &amp; reviews.</p>

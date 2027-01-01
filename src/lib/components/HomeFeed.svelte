@@ -61,7 +61,7 @@
 	</div>
 
 	<!-- Sticky right rail: all topic tags (primary >= 2 darker, singletons quieter) + sections -->
-	<aside class="mt-8 space-y-5 border-t border-stone-200 pt-5 lg:sticky lg:top-6 lg:mt-0 lg:border-t-0 lg:pt-0">
+	<aside class="mt-8 space-y-5 border-t border-stone-200 pt-5 lg:sticky lg:top-[4.75rem] lg:mt-0 lg:border-t-0 lg:pt-0">
 		<div>
 			<div class="flex items-baseline justify-between">
 				<h2 class="text-xs font-semibold uppercase tracking-wider text-stone-400">Tags</h2>

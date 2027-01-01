@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
+	import StreamFilter from '#lib/components/StreamFilter.svelte';
 	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();
@@ -9,8 +10,10 @@
 	<title>Posts — khalido.org</title>
 </svelte:head>
 
-<div class="max-w-2xl">
-	<header class="mb-6">
+<div class="max-w-2xl space-y-6">
+	<StreamFilter active="posts" />
+
+	<header>
 		<h1 class="text-2xl font-bold tracking-tight text-stone-900">Posts</h1>
 		<p class="mt-1 text-sm text-stone-500">
 			{data.posts.length} posts — single-page archive (Ctrl+F friendly).

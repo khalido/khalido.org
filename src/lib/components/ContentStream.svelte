@@ -1,12 +1,13 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
+	import StreamFilter, { type StreamFilterKey } from '#lib/components/StreamFilter.svelte';
 	import type { StreamItem } from '#lib/server/stream.ts';
 
 	interface Props {
 		items: StreamItem[];
 		hideTag?: string;
 		showFilter?: boolean;
-		activeFilter?: 'all' | 'posts' | 'notes' | 'books' | 'recipes';
+		activeFilter?: StreamFilterKey;
 	}
 
 	let { items, hideTag, showFilter = false, activeFilter = 'all' }: Props = $props();
@@ -49,37 +50,23 @@
 		});
 	}
 
-	function visibleTags(tags: string[], limit?: number): string[] {
-		const list = hideTag ? tags.filter((t) => t !== hideTag) : tags;
+	// Format-mirror tags that are already communicated by the quiet format hint on the meta line
+	const FORMAT_TAG: Partial<Record<StreamItem['drawer'], string>> = {
+		tools: 'tools',
+		books: 'books',
+		recipes: 'recipes'
+	};
+
+	function visibleTags(item: StreamItem, limit?: number): string[] {
+		const mirrorTag = FORMAT_TAG[item.drawer];
+		const list = item.tags.filter((t) => t !== hideTag && t !== mirrorTag);
 		return limit ? list.slice(0, limit) : list;
 	}
-
-	const FILTER_LINKS = [
-		{ key: 'all' as const, label: 'All', href: resolve('/') },
-		{ key: 'posts' as const, label: 'Posts', href: resolve('/posts') },
-		{ key: 'notes' as const, label: 'Notes', href: resolve('/notes') },
-		{ key: 'books' as const, label: 'Books', href: resolve('/books') },
-		{ key: 'recipes' as const, label: 'Recipes', href: resolve('/recipes') }
-	];
 </script>
 
 <div class="min-w-0 space-y-6">
 	{#if showFilter}
-		<nav aria-label="Filter stream" class="flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-xs">
-			{#each FILTER_LINKS as tab (tab.key)}
-				<!-- eslint-disable svelte/no-navigation-without-resolve -->
-				<a
-					href={tab.href}
-					aria-current={activeFilter === tab.key ? 'page' : undefined}
-					class={activeFilter === tab.key
-						? 'font-semibold text-stone-900 underline decoration-stone-400 underline-offset-4'
-						: 'text-stone-400 transition-colors hover:text-stone-800'}
-				>
-					{tab.label}
-				</a>
-				<!-- eslint-enable -->
-			{/each}
-		</nav>
+		<StreamFilter active={activeFilter} />
 	{/if}
 
 	{#each yearGroups as group (group.year)}
@@ -89,7 +76,7 @@
 			</h2>
 			<div class="divide-y divide-stone-100">
 				{#each group.items as item (item.id)}
-					{@const rowTags = visibleTags(item.tags, 4)}
+					{const rowTags = $derived(visibleTags(item, 4))}
 					{#if item.drawer === 'notes' && item.html}
 						<!-- Simon/Kottke inline aside: dark readable prose, single rule on blockquote only -->
 						<article class="py-4 first:pt-2">
@@ -218,6 +205,8 @@
 									<span class="mx-1 text-stone-300">·</span>
 									<span class="text-indigo-700">tool</span>
 								{:else if item.drawer === 'books'}
+									<span class="mx-1 text-stone-300">·</span>
+									<span class="text-stone-600">book</span>
 									{#if item.bookAuthor}
 										<span class="mx-1 text-stone-300">·</span>
 										<span class="text-stone-600">{item.bookAuthor}</span>

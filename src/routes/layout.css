@@ -200,8 +200,9 @@
 	color: #57534e;
 }
 
-.prose :is(h1, h2, h3, h4) {
-	scroll-margin-top: 2rem;
+.prose :is(h1, h2, h3, h4),
+.prose [id^='fn'] {
+	scroll-margin-top: 4.75rem;
 }
 
 /* Heading anchors */

@@ -104,9 +104,9 @@
 
 {#if filtered.length >= 2}
 	{#if mode === 'mobile'}
-		<!-- Slim sticky top bar on mobile/tablet showing current section -->
+		<!-- Slim sticky top bar on mobile/tablet showing current section (below sticky h-13 site header) -->
 		<div
-			class="sticky top-0 z-20 -mx-4 mb-5 border-b border-stone-200 bg-white/95 px-4 py-2 backdrop-blur-xs sm:-mx-6 sm:px-6 {mobileVisibilityClass}"
+			class="sticky top-13 z-20 -mx-4 mb-5 border-b border-stone-200 bg-white/95 px-4 py-2 backdrop-blur-xs sm:-mx-6 sm:px-6 {mobileVisibilityClass}"
 		>
 			<button
 				type="button"
@@ -127,7 +127,7 @@
 			{#if mobileOpen}
 				<ul class="mt-2 max-h-[55vh] space-y-1 overflow-y-auto border-l border-stone-200 pl-3 pb-1 text-xs">
 					{#each filtered as h (h.slug)}
-						{@const isActive = activeSlug === h.slug}
+						{const isActive = $derived(activeSlug === h.slug)}
 						<li style:padding-left={`${(h.depth - minDepth) * 0.75}rem`}>
 							<a
 								href={`#${h.slug}`}
@@ -153,7 +153,7 @@
 			onfocusin={() => (expanded = true)}
 			onfocusout={() => (expanded = false)}
 		>
-			<div class="sticky top-6 max-h-[calc(100vh-3rem)] overflow-y-auto pr-1">
+			<div class="sticky top-[4.75rem] max-h-[calc(100vh-5.5rem)] overflow-y-auto pr-1">
 				<div class="mb-2 flex items-center justify-between gap-2 text-[11px] font-semibold uppercase tracking-wider text-stone-400">
 					<span>On this page</span>
 					{#if isCompact}
@@ -167,7 +167,7 @@
 				{/if}
 				<ul class="space-y-0.5 border-l border-stone-200 text-xs">
 					{#each visibleSlice.items as h (h.slug)}
-						{@const isActive = activeSlug === h.slug}
+						{const isActive = $derived(activeSlug === h.slug)}
 						<li>
 							<a
 								href={`#${h.slug}`}
