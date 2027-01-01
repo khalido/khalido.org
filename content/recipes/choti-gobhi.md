@@ -4,7 +4,8 @@ date: 2024-12-19
 tags:
   - recipes
 ---
-This is a tricky recipe - sometimes it turns out awesome, other times no one wants to eat it. 
+This is a tricky recipe - sometimes it turns out awesome, other times no one wants to eat it.
+
 ## Ingredients
 
 - Brussels sprouts
@@ -13,7 +14,7 @@ This is a tricky recipe - sometimes it turns out awesome, other times no one wan
 - 1 red onion, sliced
 - 2 cloves garlic
 - 1-2 chillis, chopped
-- 50g dessicated coconut
+- 50g desiccated coconut
 - 1 tsp salt
 - 1 lemon (juiced)
 

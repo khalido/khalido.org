@@ -13,7 +13,7 @@ cucumber + mint raita
 - pinch of chilli powder
 - 1 big cucumber or 2 smallish
 - 1-2 cup indian yoghurt (or more, whatever fits in your bowl)
-- half a bunch worth of fresh mint leaves, chopped fine
+- 1/2 bunch fresh mint leaves, chopped fine
 - 1/2 tsp salt
 - 1 chilli, chopped (optional, cause a good raita isn't too spicy, the food is.)
 - Optional: a bit of fresh coriander, chopped 

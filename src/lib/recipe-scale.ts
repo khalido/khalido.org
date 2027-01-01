@@ -69,7 +69,8 @@ function parseNumberToken(token: string): number | null {
 
 const SINGLE_QTY_SRC = '(?:\\d+\\s+\\d+/\\d+|\\d+/\\d+|\\d+\\s*[⅛¼⅓⅜½⅝⅔¾⅞]|[⅛¼⅓⅜½⅝⅔¾⅞]|\\d+(?:\\.\\d+)?)';
 const LEADING_QTY_RE = new RegExp(
-	`^(~\\s*)?(${SINGLE_QTY_SRC})(?:\\s*[-–]\\s*(${SINGLE_QTY_SRC}))?(?=$|\\s|[a-zA-Z])`
+	`^(~\\s*)?(${SINGLE_QTY_SRC})(?:(?:\\s*[-–]\\s*|\\s+to\\s+)(${SINGLE_QTY_SRC}))?(?=$|\\s|[a-zA-Z])`,
+	'i'
 );
 
 /**

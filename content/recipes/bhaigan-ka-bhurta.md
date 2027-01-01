@@ -26,8 +26,8 @@ Recipe from Lahore. Smokey yummy goodness.
 ## Steps
 
 1. Heat eggplants 5-10 minutes on stove, place in bowl of tap water. Then peel skin off and dice.
-2. Blend the tomotoes and onions and fry in oil.
-3. Add spices, fry till oil seperates
+2. Blend the tomatoes and onions and fry in oil.
+3. Add spices, fry till oil separates
 4. Add eggplants, mix well and fry for 5-6 minutes.
 5. Add yoghurt and lemon, mix for 2-3 minutes
 6. lower heat, add coriander and cover for 5 minutes

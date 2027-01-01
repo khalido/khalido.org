@@ -356,7 +356,7 @@ export function parseRecipe(recipe: RenderedContent): ParsedRecipe {
 					// Treat substantive instructional paragraphs (outside meta lines like "feeds 3-4 ppl"
 					// or short lead-ins ending in ":") as cookable steps so nothing gets dropped in Cook Mode.
 					const isLeadIn = plainText.endsWith(':') && plainText.length < 70;
-					const isMeta = /^(this recipe feeds|optional:|serve with|and thats all|and presto|makes good)/i.test(
+					const isMeta = /^(this recipe feeds|optional:|serve with|serves\b|note:|caution:|presto|and thats all|and presto|makes good)/i.test(
 						plainText
 					);
 					if (plainText && !isLeadIn && !isMeta && (!hasOrderedSteps || /\b(bake|cook|cover|simmer|fry|stir|add|serve|mix|blend|pour|drain|boil|heat)\b/i.test(plainText))) {

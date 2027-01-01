@@ -9,37 +9,37 @@ A vegetable biryani. Cooked using a [round cast iron enamelled casserole](https:
 
 ## Ingredients
 
-1. 3 cups basmati rice (500-600g), add 1/2 cup if more ppl - parboiled basmati works great.
-2. 400g sweet potato
-3. 2 medium size beetroots (1.5 if large)
-4. 5-6 tomatoes
-5. Chickpea can 400g, drained and rinsed
-6. 250g [indian paneer](https://sharmaskitchen.com.au/), cut into cubes
-7. 2 large onions, finely sliced
-8. Cashews, small handful
+- 3 cups basmati rice (500-600g), add 1/2 cup if more ppl - parboiled basmati works great.
+- 400g sweet potato
+- 2 medium size beetroots (1.5 if large)
+- 5-6 tomatoes
+- 1 can (400g) chickpeas, drained and rinsed
+- 250g [indian paneer](https://sharmaskitchen.com.au/), cut into cubes
+- 2 large onions, finely sliced
+- Cashews, small handful
 
 ### Oil for pouring over veggies
 
 Mix together well:
 
-1. 6 tbsp oil
-2. 1.5 tsp salt
-3. 1 1/4 tsp chilli powder
-4. 1 1/4 tsp ground cumin
-5. 2 tsp garam masala
-6. 1.5 lemon juice, freshly squeezed
+- 6 tbsp oil
+- 1.5 tsp salt
+- 1 1/4 tsp chilli powder
+- 1 1/4 tsp ground cumin
+- 2 tsp garam masala
+- 1.5 lemon juice, freshly squeezed
 
 ### Coconut coriander sauce
 
 Mix all this in a glass blender:
 
-1. Coconut milk 400g, make sure its not a cheap watered down one
-2. Fresh coriander x 2, roughly chopped
-3. 2-3 green finger chilli, or one thai birdseyes and 1 normal
-4. 6 cloves garlic or ~4 tsp crushed garlica3s
-5. 3cm ginger or ~2 tsp crushed ginger
-6. 1 tsp salt
-7. 1.5 lemon juice, freshly squeezed
+- 400g coconut milk, make sure its not a cheap watered down one
+- 2 bunches fresh coriander, roughly chopped
+- 2-3 green finger chilli, or one thai birdseyes and 1 normal
+- 6 cloves garlic or ~4 tsp crushed garlic
+- 3cm ginger or ~2 tsp crushed ginger
+- 1 tsp salt
+- 1.5 lemon juice, freshly squeezed
 
 ## Steps
 
@@ -53,7 +53,7 @@ Mix all this in a glass blender:
 
 If the cashews are roasted, no need to bake, just add them to the paneer baking tray for the last 5 minutes. If they are raw:
 
-- get a small tray, mix in a tiny bit of the veggie oil and bake for 10-15m minutes.
+- get a small tray, mix in a tiny bit of the veggie oil and bake for 10-15 minutes.
 
 ### The other stuff
 
@@ -68,7 +68,7 @@ Once the veggies are in the oven, start on this:
 
 Now to layer the biryani:
 
-1. put half the tomatoe/paneer/chickpea mix in the bottom of the biryani dish
+1. put half the tomato/paneer/chickpea mix in the bottom of the biryani dish
 2. quarter rice and quarter onions, some of the cashews
 3. half the coconut sauce and half beetroot and sweet potatoes
 4. quarter rice and quarter onions, rest of the cashews

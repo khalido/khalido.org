@@ -1,7 +1,8 @@
 ---
 title: Dhal (lentils)
-summary: A easy cooking dhal receipe.
+summary: An easy cooking dhal recipe.
 date: 2019-08-04
+servings: 4-5
 tags:
   - recipes
 ---
@@ -18,7 +19,7 @@ A simple daal recipe.
 - a decent amount of cumin seeds (more than a tsp, less than a tbsp)
 - lots of garlic (3-5 cloves), or 2 tsp crushed garlic
 - a bit of ginger (or 1 1/2 tsp ginger paste)
-- two fresh chilli's (omit if kids)
+- 2 fresh chillis (omit if kids)
 - 1 cup frozen peas, defrost for a minute in boiling water and drain
 - coriander, chopped
 
@@ -26,7 +27,7 @@ A simple daal recipe.
 
 - 1 tsp chilli (use 1/2 tsp if kids)
 - 2 tsp salt 
-- 1/4 tsp tumeric/haldi
+- 1/4 tsp turmeric/haldi
 - 1/4 tsp garam masala
 
 ## Directions
@@ -42,7 +43,7 @@ A simple daal recipe.
 Start this when the dhal seems to be about 10 minutes from being cooked:
 
 1. Take a non stick saucepan, and a liberal amount of ghee or oil
-2. thrown in cumin seeds into hot oil
+2. throw in cumin seeds into hot oil
 3. after 2-3 minutes add the peas, salt
 
 Add this to the daal once it’s almost fully cooked, stir and leave for a few minutes.

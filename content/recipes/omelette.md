@@ -19,7 +19,7 @@ Omelette, Pakistani style. If made properly, this is the best omelette.
 
 - 1/4 tsp desi chilli (or thai chillis if no desi)
 - 1/4 tsp salt
-- optional, a pinch of tumeric/haldi 
+- optional, a pinch of turmeric/haldi
 
 ## Directions
 
@@ -33,8 +33,4 @@ Serve with toast or paratha.
 
 Note: If you diced a whole onion/coriander/tomato, that will do for 2-3 serves. Obviously you need at least a chilli per serve.
 
-Note: this recipe is as good as it gets, don't add no grama masala or anything.
-
-## Variations
-
-- https://www.theguardian.com/food/2020/feb/29/meera-sodha-vegan-tarka-dal-recipe-maham-anjum
+Note: this recipe is as good as it gets, don't add no garam masala or anything.

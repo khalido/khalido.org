@@ -14,7 +14,7 @@ Makes kebabs for frying or grilling. Goes well in burgers.
 - 1 red onion, finely diced
 - 1 zucchini, grated (around 1-1.5 cups grated)
 - 1 beetroot, grated
-- 2-3 brussel sprouts, finely chopped (optional)
+- 2-3 brussels sprouts, finely chopped (optional)
 - 1 bunch finely chopped coriander
 - 2 spicy chillis finely chopped
 - 3 tbsp red wine vinegar

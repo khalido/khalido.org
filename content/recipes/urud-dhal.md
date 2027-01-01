@@ -22,11 +22,11 @@ Recipe from Lahore. Needs some more tips from the original cook.
 ### Spices
 
 - 1/2-1 tsp salt
-- 1/4 tsp haldi (tumeric)
+- 1/4 tsp haldi (turmeric)
 - 1/4 tsp cumin powder
 - 1/4 tsp coriander powder - check if needed
 - 1/4 tsp zeera (cumin seeds) - make this 1/2 tsp I think
-- 1/4 to 1/2 tsp chilli powder
+- 1/4-1/2 tsp chilli powder
 
 ## Steps
 
@@ -34,7 +34,7 @@ Recipe from Lahore. Needs some more tips from the original cook.
 2. heat oil, fry onions for 5-6 minutes
 3. Add garlic, ginger, 1 chilli, stir, add tamarind paste , fry 2-3 minutes
 4. add spices, stir
-5. Add tomotoes, fry 5-10 minutes until oil seperates, stir frequently
+5. Add tomatoes, fry 5-10 minutes until oil separates, stir frequently
 6. drain water from dhal and add, fry for 2-3 minutes
 7. add enough water (1/2-1 cup) to cover dhal, then put a lid on, lower heat once boiling
 8. check if dhal is soft enough to eat, then serve (boil on high while stirring at end if too much water)
