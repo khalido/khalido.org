@@ -5,9 +5,11 @@
 	interface Props {
 		items: StreamItem[];
 		hideTag?: string;
+		showFilter?: boolean;
+		activeFilter?: 'all' | 'posts' | 'notes' | 'books' | 'recipes';
 	}
 
-	let { items, hideTag }: Props = $props();
+	let { items, hideTag, showFilter = false, activeFilter = 'all' }: Props = $props();
 
 	const yearGroups = $derived.by(() => {
 		const groups: Array<{ year: string; items: StreamItem[] }> = [];
@@ -36,175 +38,207 @@
 		});
 	}
 
+	function formatShortMonthYear(iso: string): string {
+		if (!iso) return '';
+		const d = new Date(iso + 'T00:00:00Z');
+		if (Number.isNaN(d.getTime())) return iso;
+		return d.toLocaleDateString('en-US', {
+			month: 'short',
+			year: 'numeric',
+			timeZone: 'UTC'
+		});
+	}
+
 	function visibleTags(tags: string[], limit?: number): string[] {
 		const list = hideTag ? tags.filter((t) => t !== hideTag) : tags;
 		return limit ? list.slice(0, limit) : list;
 	}
+
+	const FILTER_LINKS = [
+		{ key: 'all' as const, label: 'All', href: resolve('/') },
+		{ key: 'posts' as const, label: 'Posts', href: resolve('/posts') },
+		{ key: 'notes' as const, label: 'Notes', href: resolve('/notes') },
+		{ key: 'books' as const, label: 'Books', href: resolve('/books') },
+		{ key: 'recipes' as const, label: 'Recipes', href: resolve('/recipes') }
+	];
 </script>
 
-<div class="min-w-0 space-y-7">
+<div class="min-w-0 space-y-6">
+	{#if showFilter}
+		<nav aria-label="Filter stream" class="flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-xs">
+			{#each FILTER_LINKS as tab (tab.key)}
+				<!-- eslint-disable svelte/no-navigation-without-resolve -->
+				<a
+					href={tab.href}
+					aria-current={activeFilter === tab.key ? 'page' : undefined}
+					class={activeFilter === tab.key
+						? 'font-semibold text-stone-900 underline decoration-stone-400 underline-offset-4'
+						: 'text-stone-400 transition-colors hover:text-stone-800'}
+				>
+					{tab.label}
+				</a>
+				<!-- eslint-enable -->
+			{/each}
+		</nav>
+	{/if}
+
 	{#each yearGroups as group (group.year)}
 		<section>
-			<h2 class="mb-2 border-b border-stone-200 pb-1 font-mono text-xs font-semibold tracking-wider text-stone-400">
+			<h2 class="mb-1 border-b border-stone-200 pb-1 font-mono text-xs font-semibold tracking-wider text-stone-400">
 				{group.year}
 			</h2>
 			<div class="divide-y divide-stone-100">
 				{#each group.items as item (item.id)}
 					{@const rowTags = visibleTags(item.tags, 4)}
 					{#if item.drawer === 'notes' && item.html}
-						<!-- Compact inline link / aside: quieter than essays, indented with a subtle left rule -->
-						<article class="py-2.5 first:pt-1">
-							<div class="border-l-2 border-stone-200 pl-3">
-								{#if item.hasExplicitTitle}
-									<div class="flex items-baseline justify-between gap-3">
-										<!-- eslint-disable svelte/no-navigation-without-resolve -->
-										<a href={item.url} class="text-sm font-semibold text-stone-900 hover:underline">
-											{item.title}
-										</a>
-										<!-- eslint-enable -->
-										{#if item.date}
-											<time datetime={item.date} class="shrink-0 font-mono text-[11px] text-stone-400">
-												{formatMonthDay(item.date)}
-											</time>
-										{/if}
-									</div>
-								{/if}
-								<div class="prose prose-aside max-w-none">
-									<!-- eslint-disable-next-line svelte/no-at-html-tags -->
-									{@html item.html}
-								</div>
-								<div class="mt-1 flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5 text-[11px] text-stone-400">
-									<span class="font-mono uppercase tracking-wide text-amber-700/85">{item.kind}</span>
-									{#if item.link && item.linkHost}
-										<!-- eslint-disable svelte/no-navigation-without-resolve -->
-										<a
-											href={item.link}
-											target="_blank"
-											rel="noopener noreferrer"
-											class="font-mono text-stone-500 hover:text-blue-700 hover:underline"
-										>
-											{item.linkHost} ↗
-										</a>
-										<!-- eslint-enable -->
-									{/if}
-									{#if rowTags.length}
-										<span class="inline-flex flex-wrap gap-2">
-											{#each rowTags as tag (tag)}
-												<a href={resolve('/tags/[tag]', { tag })} class="text-pink-600/80 hover:underline">
-													{tag}
-												</a>
-											{/each}
-										</span>
-									{/if}
-									<span class="ml-auto flex items-center gap-2 font-mono">
-										{#if !item.hasExplicitTitle && item.date}
-											<time datetime={item.date}>{formatMonthDay(item.date)}</time>
-										{/if}
-										<!-- eslint-disable svelte/no-navigation-without-resolve -->
-										<a href={item.url} class="hover:text-stone-700" title="Permalink">#</a>
-										<!-- eslint-enable -->
-									</span>
-								</div>
-							</div>
-						</article>
-					{:else if item.drawer === 'notes'}
-						<!-- Longer note / code note: compact 2-line card linking to full note -->
-						<article class="py-2.5 first:pt-1">
-							<div class="border-l-2 border-stone-200 pl-3">
-								<div class="flex items-baseline justify-between gap-3">
+						<!-- Simon/Kottke inline aside: dark readable prose, single rule on blockquote only -->
+						<article class="py-4 first:pt-2">
+							{#if item.hasExplicitTitle}
+								<h3 class="mb-1 text-[16px] font-semibold leading-snug text-stone-950">
 									<!-- eslint-disable svelte/no-navigation-without-resolve -->
-									<a href={item.url} class="text-[14.5px] font-medium leading-snug text-stone-900 hover:underline">
+									<a href={item.url} class="hover:text-blue-700 hover:underline">
 										{item.title}
 									</a>
 									<!-- eslint-enable -->
-									{#if item.date}
-										<time datetime={item.date} class="shrink-0 font-mono text-[11px] text-stone-400">
-											{formatMonthDay(item.date)}
-										</time>
-									{/if}
-								</div>
-								{#if item.excerpt && item.hasExplicitTitle}
-									<p class="mt-0.5 line-clamp-2 text-[13.5px] leading-snug text-stone-600">{item.excerpt}</p>
-								{/if}
-								<div class="mt-1 flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5 text-[11px] text-stone-400">
-									<span class="font-mono uppercase tracking-wide text-amber-700/85">{item.kind}</span>
-									{#if item.link && item.linkHost}
-										<!-- eslint-disable svelte/no-navigation-without-resolve -->
-										<a
-											href={item.link}
-											target="_blank"
-											rel="noopener noreferrer"
-											class="font-mono text-stone-500 hover:text-blue-700 hover:underline"
-										>
-											{item.linkHost} ↗
-										</a>
-										<!-- eslint-enable -->
-									{/if}
-									{#if rowTags.length}
-										<span class="inline-flex flex-wrap gap-2">
-											{#each rowTags as tag (tag)}
-												<a href={resolve('/tags/[tag]', { tag })} class="text-pink-600/80 hover:underline">
-													{tag}
-												</a>
-											{/each}
-										</span>
-									{/if}
-								</div>
+								</h3>
+							{/if}
+							<div class="prose prose-aside max-w-none">
+								<!-- eslint-disable-next-line svelte/no-at-html-tags -->
+								{@html item.html}
 							</div>
-						</article>
-					{:else}
-						<!-- Posts, tools, books, recipes: headline breathes cleanly on its own row; meta below -->
-						<article class="py-3.5 first:pt-1">
-							<div class="flex items-baseline justify-between gap-3">
+							<p class="mt-2 font-mono text-[12px] leading-snug text-stone-500">
 								<!-- eslint-disable svelte/no-navigation-without-resolve -->
-								<a
-									href={item.url}
-									class="{item.drawer === 'posts'
-										? 'text-[16.5px] font-semibold leading-snug text-stone-950'
-										: 'text-[15.5px] font-semibold leading-snug text-stone-900'} hover:underline"
-								>
+								<a href={item.url} class="mr-1 text-stone-400 hover:text-stone-900" title="Permalink">#</a>
+								{#if item.date}
+									<a href={item.url} class="hover:text-stone-900 hover:underline">
+										<time datetime={item.date}>{formatMonthDay(item.date)}</time>
+									</a>
+								{/if}
+								{#if item.updated && item.updated !== item.date}
+									<span class="ml-1 text-stone-400">(upd. {formatShortMonthYear(item.updated)})</span>
+								{/if}
+								{#if item.link && item.linkHost && !item.linkInBody}
+									<span class="mx-1 text-stone-300">·</span>
+									<a
+										href={item.link}
+										target="_blank"
+										rel="noopener noreferrer"
+										class="text-stone-600 hover:text-blue-700 hover:underline"
+									>
+										{item.linkHost} ↗
+									</a>
+								{/if}
+								<!-- eslint-enable -->
+								{#if rowTags.length}
+									<span class="mx-1.5 text-stone-300">/</span>
+									{#each rowTags as tag, ti (tag)}
+										{#if ti > 0}<span class="text-stone-300">, </span>{/if}<a
+											href={resolve('/tags/[tag]', { tag })}
+											class="hover:text-pink-600 hover:underline"
+										>{tag}</a>
+									{/each}
+								{/if}
+							</p>
+						</article>
+					{:else if item.drawer === 'notes'}
+						<!-- Longer note / code note: readable summary linking to full note -->
+						<article class="py-4 first:pt-2">
+							<h3 class="text-[16px] font-semibold leading-snug text-stone-950">
+								<!-- eslint-disable svelte/no-navigation-without-resolve -->
+								<a href={item.url} class="hover:text-blue-700 hover:underline">
 									{item.title}
 								</a>
 								<!-- eslint-enable -->
+							</h3>
+							{#if item.excerpt && item.hasExplicitTitle}
+								<p class="mt-1.5 line-clamp-2 text-[15px] leading-[1.6] text-stone-700">{item.excerpt}</p>
+							{/if}
+							<p class="mt-2 font-mono text-[12px] leading-snug text-stone-500">
+								<!-- eslint-disable svelte/no-navigation-without-resolve -->
+								<a href={item.url} class="mr-1 text-stone-400 hover:text-stone-900" title="Permalink">#</a>
 								{#if item.date}
-									<time datetime={item.date} class="shrink-0 font-mono text-[11px] text-stone-400">
-										{formatMonthDay(item.date)}
-									</time>
+									<a href={item.url} class="hover:text-stone-900 hover:underline">
+										<time datetime={item.date}>{formatMonthDay(item.date)}</time>
+									</a>
 								{/if}
-							</div>
+								{#if item.link && item.linkHost}
+									<span class="mx-1 text-stone-300">·</span>
+									<a
+										href={item.link}
+										target="_blank"
+										rel="noopener noreferrer"
+										class="text-stone-600 hover:text-blue-700 hover:underline"
+									>
+										{item.linkHost} ↗
+									</a>
+								{/if}
+								<!-- eslint-enable -->
+								{#if rowTags.length}
+									<span class="mx-1.5 text-stone-300">/</span>
+									{#each rowTags as tag, ti (tag)}
+										{#if ti > 0}<span class="text-stone-300">, </span>{/if}<a
+											href={resolve('/tags/[tag]', { tag })}
+											class="hover:text-pink-600 hover:underline"
+										>{tag}</a>
+									{/each}
+								{/if}
+							</p>
+						</article>
+					{:else}
+						<!-- Posts, tools, books, recipes: headline + dark readable excerpt + single Simon-style meta line -->
+						<article class="py-4 first:pt-2">
+							<h3
+								class="{item.drawer === 'posts'
+									? 'text-[18px]'
+									: 'text-[16.5px]'} font-semibold leading-snug text-stone-950"
+							>
+								<!-- eslint-disable svelte/no-navigation-without-resolve -->
+								<a href={item.url} class="hover:text-blue-700 hover:underline">
+									{item.title}
+								</a>
+								<!-- eslint-enable -->
+							</h3>
 
 							{#if item.excerpt}
-								<p class="mt-1 text-sm leading-relaxed text-stone-600">{item.excerpt}</p>
+								<p class="mt-1.5 text-[15px] leading-[1.6] text-stone-700">{item.excerpt}</p>
 							{/if}
 
-							{#if item.drawer !== 'posts' || rowTags.length > 0 || typeof item.rating === 'number'}
-								<div class="mt-1.5 flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5 text-xs">
-									{#if item.drawer === 'tools'}
-										<span class="font-mono text-[11px] text-indigo-700">tool</span>
-									{:else if item.drawer === 'books'}
-										<span class="font-mono text-[11px] text-stone-500">
-											book{#if item.bookAuthor} · {item.bookAuthor}{/if}
-										</span>
-									{:else if item.drawer === 'recipes'}
-										<span class="font-mono text-[11px] text-stone-500">recipe</span>
+							<p class="mt-2 font-mono text-[12px] leading-snug text-stone-500">
+								{#if item.date}
+									<!-- eslint-disable svelte/no-navigation-without-resolve -->
+									<a href={item.url} class="hover:text-stone-900 hover:underline">
+										<time datetime={item.date}>{formatMonthDay(item.date)}</time>
+									</a>
+									<!-- eslint-enable -->
+								{/if}
+								{#if item.updated && item.updated !== item.date}
+									<span class="ml-1 text-stone-400">(upd. {formatShortMonthYear(item.updated)})</span>
+								{/if}
+								{#if item.drawer === 'tools'}
+									<span class="mx-1 text-stone-300">·</span>
+									<span class="text-indigo-700">tool</span>
+								{:else if item.drawer === 'books'}
+									{#if item.bookAuthor}
+										<span class="mx-1 text-stone-300">·</span>
+										<span class="text-stone-600">{item.bookAuthor}</span>
 									{/if}
 									{#if typeof item.rating === 'number'}
-										<span class="font-mono text-xs text-amber-600">★{item.rating}</span>
+										<span class="ml-1.5 text-amber-600">★{item.rating}</span>
 									{/if}
-									{#if rowTags.length}
-										<span class="inline-flex flex-wrap gap-2">
-											{#each rowTags as tag (tag)}
-												<a
-													href={resolve('/tags/[tag]', { tag })}
-													class="text-pink-600/80 hover:underline"
-												>
-													{tag}
-												</a>
-											{/each}
-										</span>
-									{/if}
-								</div>
-							{/if}
+								{:else if item.drawer === 'recipes'}
+									<span class="mx-1 text-stone-300">·</span>
+									<span class="text-stone-600">recipe</span>
+								{/if}
+								{#if rowTags.length}
+									<span class="mx-1.5 text-stone-300">/</span>
+									{#each rowTags as tag, ti (tag)}
+										{#if ti > 0}<span class="text-stone-300">, </span>{/if}<a
+											href={resolve('/tags/[tag]', { tag })}
+											class="hover:text-pink-600 hover:underline"
+										>{tag}</a>
+									{/each}
+								{/if}
+							</p>
 						</article>
 					{/if}
 				{/each}

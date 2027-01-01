@@ -458,25 +458,18 @@
 		</div>
 
 		<!-- Chart 1: Long-term inflation-adjusted Brent crude (LayerChart 2.16) -->
-		<div class="mb-1 text-base font-semibold text-stone-800">
+		<div class="mb-1 text-base font-semibold text-stone-900">
 			Brent crude — inflation adjusted (2026 USD per barrel)
 		</div>
-		<div class="mb-3 flex flex-wrap items-center justify-between gap-2 text-xs text-stone-400">
+		<div class="mb-3 flex flex-wrap items-center justify-between gap-2 text-xs text-stone-600">
 			<span>
 				Monthly average, {brentMonthly[0]?.date.getUTCFullYear()}–{brentMonthly
 					.at(-1)
 					?.date.getUTCFullYear()}. Adjusted using US CPI.
 			</span>
-			<span class="flex items-center gap-3 text-[11px]">
-				<span class="inline-flex items-center gap-1">
-					<span class="inline-block h-2 w-2 rounded-full bg-rose-600"></span>
-					Major shock
-				</span>
-				<span class="inline-flex items-center gap-1">
-					<span class="inline-block h-2 w-2 rounded-full border-[1.5px] border-amber-600 bg-white"
-					></span>
-					Click dot for event
-				</span>
+			<span class="inline-flex items-center gap-1.5 text-[11px] text-stone-600">
+				<span class="inline-block h-2 w-2 rounded-full bg-rose-600"></span>
+				Major shock
 			</span>
 		</div>
 
@@ -733,12 +726,12 @@
 				dailyStats.change >= 0
 					? `+$${dailyStats.change.toFixed(2)} (+${dailyStats.pct.toFixed(1)}%)`
 					: `-$${Math.abs(dailyStats.change).toFixed(2)} (${dailyStats.pct.toFixed(1)}%)`}
-			<div class="mt-9 mb-1 text-base font-semibold text-stone-800">
+			<div class="mt-9 mb-1 text-base font-semibold text-stone-900">
 				Latest 30 trading days — ${dailyStats.latest.close.toFixed(2)}
 			</div>
-			<div class="mb-3 text-xs text-stone-400">
+			<div class="mb-3 text-xs text-stone-600">
 				{formatShortDay(dailyStats.first.dateStr)} to {formatLongDay(dailyStats.latest.dateStr)}.
-				<span class={dailyStats.change >= 0 ? 'text-emerald-600' : 'text-rose-600'}>
+				<span class={dailyStats.change >= 0 ? 'font-medium text-emerald-700' : 'font-medium text-rose-700'}>
 					{changeStr}
 				</span>
 			</div>
@@ -837,14 +830,14 @@
 			</div>
 		{/if}
 
-		<div class="mt-5 text-[11px] text-stone-400">
+		<div class="mt-5 text-xs leading-relaxed text-stone-600">
 			Sources: monthly Brent &amp; US CPI via FRED, recent daily futures via Yahoo Finance snapshot,
 			auto-checked directly in your browser against
 			<a
 				href="https://www.eia.gov/opendata/"
 				target="_blank"
 				rel="noopener noreferrer"
-				class="underline hover:text-stone-600"
+				class="text-blue-700 underline decoration-blue-700/35 underline-offset-2 hover:text-blue-800"
 			>
 				US EIA Open Data
 			</a>

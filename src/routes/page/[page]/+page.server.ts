@@ -6,8 +6,14 @@ import type { EntryGenerator, PageServerLoad } from './$types';
 
 export const prerender = true;
 
+const DRAWER_MIRROR_TAGS = new Set(['recipes', 'books', 'tools']);
+
+function homeEntries() {
+	return getAllEntries().filter((e) => e.drawer !== 'recipes');
+}
+
 export const entries: EntryGenerator = () => {
-	const totalItems = getAllEntries().length + PUBLIC_TOOLS.length;
+	const totalItems = homeEntries().length + PUBLIC_TOOLS.length;
 	const totalPages = Math.max(1, Math.ceil(totalItems / HOME_PAGE_SIZE));
 	const pages: Array<{ page: string }> = [];
 	for (let p = 2; p <= totalPages; p++) {
@@ -22,7 +28,7 @@ export const load: PageServerLoad = async ({ params }) => {
 	if (pageNum === 1) redirect(301, '/');
 
 	const result = await buildPaginatedHomeStream({
-		entries: getAllEntries(),
+		entries: homeEntries(),
 		tools: PUBLIC_TOOLS,
 		page: pageNum
 	});
@@ -32,6 +38,6 @@ export const load: PageServerLoad = async ({ params }) => {
 	return {
 		items: result.items,
 		pagination: result.pagination,
-		topTags: getAllTags().slice(0, 24)
+		topTags: getAllTags().filter((t) => !DRAWER_MIRROR_TAGS.has(t.tag))
 	};
 };

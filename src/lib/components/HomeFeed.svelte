@@ -18,71 +18,62 @@
 
 <div class="lg:grid lg:grid-cols-[minmax(0,42rem)_15.5rem] lg:items-start lg:justify-between lg:gap-10">
 	<div class="min-w-0">
-		<ContentStream {items} />
+		<ContentStream {items} showFilter={true} activeFilter="all" />
 
 		{#if pagination.totalPages > 1}
 			<nav
 				aria-label="Pagination"
-				class="mt-8 flex items-center justify-between border-t border-stone-200 pt-5 text-sm"
+				class="mt-7 flex items-center justify-between border-t border-stone-200 pt-4 font-mono text-xs text-stone-500"
 			>
 				<div>
 					{#if pagination.page > 1}
 						<!-- eslint-disable svelte/no-navigation-without-resolve -->
 						<a
 							href={pageHref(pagination.page - 1)}
-							class="font-medium text-stone-700 hover:text-stone-950 hover:underline"
+							class="text-stone-700 hover:text-stone-950 hover:underline"
 						>
 							← Newer
 						</a>
 						<!-- eslint-enable -->
+					{:else}
+						<span class="text-stone-300">← Newer</span>
 					{/if}
 				</div>
 
-				<div class="flex items-center gap-1.5 font-mono text-xs text-stone-500">
-					{#each Array.from({ length: pagination.totalPages }, (_, i) => i + 1) as p (p)}
-						{#if p === pagination.page}
-							<span class="rounded bg-stone-900 px-2 py-0.5 font-medium text-white">{p}</span>
-						{:else}
-							<!-- eslint-disable svelte/no-navigation-without-resolve -->
-							<a
-								href={pageHref(p)}
-								class="rounded px-2 py-0.5 text-stone-600 hover:bg-stone-100 hover:text-stone-950"
-							>
-								{p}
-							</a>
-							<!-- eslint-enable -->
-						{/if}
-					{/each}
-				</div>
+				<span>Page {pagination.page} of {pagination.totalPages}</span>
 
 				<div>
 					{#if pagination.page < pagination.totalPages}
 						<!-- eslint-disable svelte/no-navigation-without-resolve -->
 						<a
 							href={pageHref(pagination.page + 1)}
-							class="font-medium text-stone-700 hover:text-stone-950 hover:underline"
+							class="text-stone-700 hover:text-stone-950 hover:underline"
 						>
 							Older →
 						</a>
 						<!-- eslint-enable -->
+					{:else}
+						<span class="text-stone-300">Older →</span>
 					{/if}
 				</div>
 			</nav>
 		{/if}
 	</div>
 
-	<!-- Clean sidebar: readable tags + quiet archive links -->
-	<aside class="mt-8 space-y-6 border-t border-stone-200 pt-5 lg:sticky lg:top-6 lg:mt-0 lg:border-t-0 lg:pt-0">
+	<!-- Sticky right rail: all topic tags (primary >= 2 darker, singletons quieter) + sections -->
+	<aside class="mt-8 space-y-5 border-t border-stone-200 pt-5 lg:sticky lg:top-6 lg:mt-0 lg:border-t-0 lg:pt-0">
 		<div>
 			<div class="flex items-baseline justify-between">
 				<h2 class="text-xs font-semibold uppercase tracking-wider text-stone-400">Tags</h2>
-				<a href={resolve('/tags')} class="text-xs text-stone-400 hover:text-stone-700">all →</a>
+				<a href={resolve('/tags')} class="font-mono text-[11px] text-stone-400 hover:text-stone-700">
+					index →
+				</a>
 			</div>
-			<div class="mt-2.5 flex flex-wrap gap-x-3 gap-y-1.5 text-sm">
+			<div class="mt-2.5 flex flex-wrap gap-x-2.5 gap-y-1 text-[13px] leading-snug">
 				{#each topTags as t (t.tag)}
 					<a
 						href={resolve('/tags/[tag]', { tag: t.tag })}
-						class="text-stone-600 hover:text-pink-600 hover:underline"
+						class="{t.count >= 2 ? 'text-stone-700' : 'text-stone-400'} hover:text-pink-600 hover:underline"
 					>
 						{t.tag}
 					</a>
@@ -90,14 +81,15 @@
 			</div>
 		</div>
 
-		<div class="border-t border-stone-100 pt-4 text-sm text-stone-500">
-			<div class="mb-2 text-xs font-semibold uppercase tracking-wider text-stone-400">Archive</div>
+		<div class="border-t border-stone-100 pt-4 text-sm text-stone-600">
+			<div class="mb-1.5 text-xs font-semibold uppercase tracking-wider text-stone-400">Sections</div>
 			<div class="flex flex-wrap gap-x-3 gap-y-1">
-				<a href={resolve('/posts')} class="hover:text-stone-900 hover:underline">posts</a>
-				<a href={resolve('/notes')} class="hover:text-stone-900 hover:underline">notes</a>
-				<a href={resolve('/books')} class="hover:text-stone-900 hover:underline">books</a>
-				<a href={resolve('/recipes')} class="hover:text-stone-900 hover:underline">recipes</a>
-				<a href={resolve('/tools')} class="hover:text-stone-900 hover:underline">tools</a>
+				<a href={resolve('/recipes')} class="hover:text-stone-950 hover:underline">recipes</a>
+				<a href={resolve('/tools')} class="hover:text-stone-950 hover:underline">tools</a>
+				<a href={resolve('/books')} class="hover:text-stone-950 hover:underline">books</a>
+				<!-- eslint-disable svelte/no-navigation-without-resolve -->
+				<a href="/rss.xml" class="hover:text-stone-950 hover:underline">rss</a>
+				<!-- eslint-enable -->
 			</div>
 		</div>
 	</aside>

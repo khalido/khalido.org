@@ -108,23 +108,31 @@
 }
 
 .prose.prose-aside {
-	font-size: 0.845rem;
-	line-height: 1.52;
-	color: #44403c;
+	font-size: 0.96875rem; /* 15.5px — dark and readable, not fine print */
+	line-height: 1.6;
+	color: #1c1917;
 }
 
 .prose.prose-aside p {
-	margin-top: 0.35em;
-	margin-bottom: 0.35em;
+	margin-top: 0.4em;
+	margin-bottom: 0.4em;
+}
+
+.prose.prose-aside p:first-child {
+	margin-top: 0;
+}
+
+.prose.prose-aside p:last-child {
+	margin-bottom: 0;
 }
 
 .prose.prose-aside blockquote {
-	margin-top: 0.45em;
-	margin-bottom: 0.45em;
-	padding-left: 0.75em;
+	margin-top: 0.55em;
+	margin-bottom: 0.55em;
+	padding-left: 0.85em;
 	border-left-width: 2px;
 	border-left-color: #d6d3d1;
-	color: #57534e;
+	color: #292524;
 }
 
 .prose.prose-aside pre.shiki {

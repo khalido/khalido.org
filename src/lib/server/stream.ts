@@ -13,8 +13,10 @@ export interface StreamItem {
 	url: string;
 	link?: string;
 	linkHost?: string;
+	linkInBody?: boolean;
 	quoteSource?: string;
 	date: string;
+	updated?: string;
 	tags: string[];
 	excerpt: string;
 	html?: string;
@@ -75,6 +77,7 @@ export async function buildStreamItems(options: {
 				linkHost: linkHostname(e.link),
 				quoteSource: e.quoteSource,
 				date: e.date,
+				updated: e.updated,
 				tags: e.tags,
 				excerpt: e.excerpt,
 				bookAuthor: e.bookAuthor,
@@ -111,6 +114,12 @@ export async function buildStreamItems(options: {
 			const hasCodeBlock = clean.includes('<pre');
 			if (clean.length > 0 && clean.length <= maxInlineChars && !hasCodeBlock) {
 				item.html = clean;
+				if (item.link) {
+					const host = item.linkHost ?? '';
+					item.linkInBody =
+						clean.includes(item.link) ||
+						(host.length > 0 && new RegExp(`<a\\s[^>]*href="https?:\\/\\/(?:www\\.)?${host.replace(/\./g, '\\.')}`, 'i').test(clean));
+				}
 			}
 		})
 	);
