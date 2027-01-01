@@ -168,10 +168,12 @@ export async function buildStreamItems(options: {
 			const rendered = await renderMarkdown(sourceMarkdown);
 			const clean = rendered.html.trim();
 			if (!clean) return;
+			const hasEmbeds = rendered.segments.some((s) => s.type === 'embed');
 
 			const fitsWhole =
 				renderAllInline ||
 				(!hasMoreMarker &&
+					!hasEmbeds &&
 					rendered.headings.length === 0 &&
 					clean.length <= maxInlineChars &&
 					!clean.includes('<pre'));
@@ -186,7 +188,7 @@ export async function buildStreamItems(options: {
 				const preview = extractPreviewBlocks(clean);
 				if (preview) {
 					item.html = preview;
-					item.truncated = preview.length < clean.length;
+					item.truncated = hasEmbeds || preview.length < clean.length;
 				}
 			}
 

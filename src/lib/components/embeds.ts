@@ -13,6 +13,7 @@ export const GLOBAL_EMBEDS: Record<string, EmbedLoader> = {
 	Chart: () => import('./QuickChart.svelte'),
 	QuickChart: () => import('./QuickChart.svelte'),
 	YouTube: () => import('./YouTube.svelte'),
+	Tweet: () => import('./Tweet.svelte'),
 	DatasetteLite: () => import('./DatasetteLite.svelte')
 };
 

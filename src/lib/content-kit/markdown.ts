@@ -49,6 +49,11 @@ export interface MarkdownRendererOptions {
 	 * embeds while keeping clean URLs in raw Markdown / Obsidian. Default: true
 	 */
 	autoYouTubeEmbeds?: boolean;
+	/**
+	 * Auto-convert standalone bare X/Twitter status URLs on their own line into compact `<Tweet />`
+	 * embeds (`max-w-[520px]`, fallback link if blocked). Default: true
+	 */
+	autoTweetEmbeds?: boolean;
 }
 
 const DEFAULT_LANG_ALIAS: Record<string, string> = {
@@ -372,7 +377,8 @@ function extractEmbeds(
 	markdown: string,
 	runnableCodeBlocks: boolean,
 	jsxComponents: boolean,
-	autoYouTubeEmbeds: boolean
+	autoYouTubeEmbeds: boolean,
+	autoTweetEmbeds: boolean
 ): {
 	markdown: string;
 	embeds: Array<{ name: string; props: Record<string, unknown> }>;
@@ -396,6 +402,19 @@ function extractEmbeds(
 				embeds.push({
 					name: 'YouTube',
 					props: yt.start > 0 ? { id: yt.id, start: yt.start } : { id: yt.id }
+				});
+				return `\n\n<!--CK_EMBED:${idx}-->\n\n`;
+			});
+		}
+
+		if (autoTweetEmbeds) {
+			const bareTweetRe =
+				/^[ \t]*(https?:\/\/(?:(?:www\.|mobile\.)?(?:x\.com|twitter\.com))\/[A-Za-z0-9_]+\/status\/\d+(?:\?[^\s]*)?)[ \t]*$/gm;
+			replaced = replaced.replace(bareTweetRe, (_full, rawUrl: string) => {
+				const idx = embeds.length;
+				embeds.push({
+					name: 'Tweet',
+					props: { url: rawUrl.trim() }
 				});
 				return `\n\n<!--CK_EMBED:${idx}-->\n\n`;
 			});
@@ -536,6 +555,7 @@ export function createMarkdownRenderer(options: MarkdownRendererOptions = {}) {
 	const runnableCodeBlocks = options.runnableCodeBlocks ?? true;
 	const jsxComponents = options.jsxComponents ?? true;
 	const autoYouTubeEmbeds = options.autoYouTubeEmbeds ?? true;
+	const autoTweetEmbeds = options.autoTweetEmbeds ?? true;
 	const langAlias = { ...DEFAULT_LANG_ALIAS, ...options.langAlias };
 
 	const mdastPlugins = [
@@ -584,7 +604,8 @@ export function createMarkdownRenderer(options: MarkdownRendererOptions = {}) {
 			bodyMarkdown,
 			runnableCodeBlocks,
 			jsxComponents,
-			autoYouTubeEmbeds
+			autoYouTubeEmbeds,
+			autoTweetEmbeds
 		);
 
 		const result = markdownToHtml(preprocessed, {

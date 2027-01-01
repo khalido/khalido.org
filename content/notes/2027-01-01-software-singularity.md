@@ -11,3 +11,4 @@ tags: [ai, dev, agentic]
 > ...We are entering the software singularity: the point at which software becomes faster to build than to plan.
 
 ![Characters per program (log scale) across programming languages from Machine code to Prompting, by Boris Cherny](/img/notes/2027-01-01-software-singularity.webp)
+
