@@ -49,7 +49,7 @@ Spices vary a lot in different home style recipes. So long as you have real cumi
 
 Optional: Add chopped fresh ginger and chilli as garnish, serve with lemon or lime wedges. Goes well with basmati rice, paratha or roti. 
 
-This recipe feeds 3-4 ppl. Makes good cold sandwiches the next day.
+Makes good cold sandwiches the next day.
 
 ## Notes:
 

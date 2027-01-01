@@ -22,15 +22,26 @@
 	const checkedSteps = new SvelteSet<string>();
 	let hydrated = $state(false);
 
-	// Cook Mode state (full-screen 100dvh overlay + Wake Lock + Ingredients peek)
+	// Cook Mode state: 2–3 full section cards (Ingredients, Steps, optional Notes)
+	// with horizontal snap-scroll physics + bottom thumb switcher + Screen Wake Lock.
 	let cookOpen = $state(false);
-	let peekIngredients = $state(false);
 	let activeCard = $state(0);
 	let deckEl = $state<HTMLElement | null>(null);
 	let wakeLockActive = $state(false);
 
 	const storageKey = $derived(`khalido:recipe:v1:${slug}`);
-	const totalCards = $derived(1 + parsed.steps.length);
+	const totalIngredients = $derived(
+		parsed.ingredientGroups.reduce((sum, g) => sum + g.items.length, 0)
+	);
+	const hasNotesCard = $derived(Boolean(parsed.notesHtml.trim()));
+	const cards = $derived.by(() => {
+		const list: Array<{ id: 'ingredients' | 'steps' | 'notes'; label: string }> = [
+			{ id: 'ingredients', label: 'Ingredients' },
+			{ id: 'steps', label: 'Steps' }
+		];
+		if (hasNotesCard) list.push({ id: 'notes', label: 'Notes' });
+		return list;
+	});
 	const scaledServings = $derived(servings ? formatScaledServings(servings, scale) : null);
 	const hasSessionState = $derived(
 		scale !== 1 || checkedIngs.size > 0 || checkedSteps.size > 0
@@ -151,11 +162,10 @@
 
 		const onKeydown = (e: KeyboardEvent) => {
 			if (e.key === 'Escape') {
-				if (peekIngredients) peekIngredients = false;
-				else cookOpen = false;
-			} else if (!peekIngredients && e.key === 'ArrowRight') {
+				cookOpen = false;
+			} else if (e.key === 'ArrowRight') {
 				goToCard(activeCard + 1);
-			} else if (!peekIngredients && e.key === 'ArrowLeft') {
+			} else if (e.key === 'ArrowLeft') {
 				goToCard(activeCard - 1);
 			}
 		};
@@ -178,12 +188,11 @@
 
 	function openCookMode() {
 		activeCard = 0;
-		peekIngredients = false;
 		cookOpen = true;
 	}
 
 	function goToCard(idx: number) {
-		const clamped = Math.max(0, Math.min(totalCards - 1, idx));
+		const clamped = Math.max(0, Math.min(cards.length - 1, idx));
 		activeCard = clamped;
 		if (deckEl) {
 			deckEl.scrollTo({
@@ -196,7 +205,7 @@
 	function handleDeckScroll() {
 		if (!deckEl || deckEl.clientWidth === 0) return;
 		const idx = Math.round(deckEl.scrollLeft / deckEl.clientWidth);
-		if (idx !== activeCard && idx >= 0 && idx < totalCards) {
+		if (idx !== activeCard && idx >= 0 && idx < cards.length) {
 			activeCard = idx;
 		}
 	}
@@ -209,11 +218,11 @@
 
 <!-- Compact kitchen toolbar: 0.5x scaler, live servings, reset, and Cook Mode trigger -->
 <div
-	class="not-prose my-5 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-y border-stone-200 py-2.5 font-mono text-xs text-stone-600"
+	class="not-prose my-3.5 flex flex-wrap items-center justify-between gap-x-3 gap-y-2 border-y border-stone-200 py-2 font-mono text-xs text-stone-600 sm:my-4 sm:py-2.5"
 >
-	<div class="flex flex-wrap items-center gap-x-3 gap-y-1.5">
+	<div class="flex flex-wrap items-center gap-x-2.5 gap-y-1">
 		<div class="inline-flex items-center gap-1">
-			<span class="mr-1 text-stone-400">scale</span>
+			<span class="mr-0.5 text-stone-400">scale</span>
 			<button
 				type="button"
 				onclick={() => stepScale(-0.5)}
@@ -224,7 +233,7 @@
 				−
 			</button>
 			<span
-				class="min-w-[2.5rem] text-center {scale !== 1
+				class="min-w-[2.25rem] text-center {scale !== 1
 					? 'font-semibold text-blue-700'
 					: 'text-stone-900'}"
 			>
@@ -249,7 +258,7 @@
 		{/if}
 	</div>
 
-	<div class="flex items-center gap-3">
+	<div class="flex items-center gap-2.5">
 		{#if hasSessionState}
 			<button
 				type="button"
@@ -273,13 +282,16 @@
 </div>
 
 <!-- Ingredient & Spice groups with tap-to-check and live leading-quantity scaling -->
-{#each parsed.ingredientGroups as group (group.id)}
+{#each parsed.ingredientGroups as group, gi (group.id)}
 	{#if group.level === 2}
-		<h2 id={group.id}>
+		<h2
+			id={group.id}
+			class={gi === 0 ? '!mt-3 !mb-1.5 sm:!mt-4 sm:!mb-2' : '!mt-5 !mb-1.5 sm:!mt-6 sm:!mb-2'}
+		>
 			{group.title}<a class="heading-anchor" href={`#${group.id}`} aria-label={`Link to ${group.title}`}>#</a>
 		</h2>
 	{:else}
-		<h3 id={group.id}>
+		<h3 id={group.id} class="!mt-4 !mb-1.5 sm:!mt-5 sm:!mb-2">
 			{group.title}<a class="heading-anchor" href={`#${group.id}`} aria-label={`Link to ${group.title}`}>#</a>
 		</h3>
 	{/if}
@@ -290,18 +302,18 @@
 	{/if}
 
 	{#if group.items.length > 0}
-		<ul class="not-prose my-3 space-y-1.5">
+		<ul class="not-prose my-1.5 space-y-1 sm:my-2 sm:space-y-1.5">
 			{#each group.items as item (item.id)}
 				{const checked = $derived(checkedIngs.has(item.id))}
 				{const scaledQty = $derived(item.quantity ? formatScaledQuantity(item.quantity, scale) : null)}
-				<li class="flex items-start gap-2.5 text-[17px] leading-[1.6] text-stone-800">
+				<li class="flex items-start gap-2.5 text-[16px] leading-[1.52] text-stone-800 sm:text-[17px] sm:leading-[1.6]">
 					<button
 						type="button"
 						role="checkbox"
 						aria-checked={checked}
 						aria-label={`Mark ${item.plainText}`}
 						onclick={() => toggleIng(item.id)}
-						class="mt-[5px] flex h-4.5 w-4.5 shrink-0 items-center justify-center rounded border transition-colors {checked
+						class="mt-[4px] flex h-4.5 w-4.5 shrink-0 items-center justify-center rounded border transition-colors sm:mt-[5px] {checked
 							? 'border-stone-500 bg-stone-500 text-white'
 							: 'border-stone-300 bg-white hover:border-stone-500'}"
 					>
@@ -333,11 +345,11 @@
 <!-- Steps sections with quiet tap-to-mark-done on each step number -->
 {#each parsed.stepsSections as sec (sec.id)}
 	{#if sec.level === 2}
-		<h2 id={sec.id}>
+		<h2 id={sec.id} class="!mt-5 !mb-1.5 sm:!mt-6 sm:!mb-2">
 			{sec.title}<a class="heading-anchor" href={`#${sec.id}`} aria-label={`Link to ${sec.title}`}>#</a>
 		</h2>
 	{:else}
-		<h3 id={sec.id}>
+		<h3 id={sec.id} class="!mt-4 !mb-1.5 sm:!mt-5 sm:!mb-2">
 			{sec.title}<a class="heading-anchor" href={`#${sec.id}`} aria-label={`Link to ${sec.title}`}>#</a>
 		</h3>
 	{/if}
@@ -346,14 +358,14 @@
 		{#if block.type === 'step'}
 			{const step = $derived(block.step)}
 			{const done = $derived(checkedSteps.has(step.id))}
-			<div class="not-prose my-2.5 flex items-start gap-3 text-[17px] leading-[1.65] text-stone-800">
+			<div class="not-prose my-2 flex items-start gap-2.5 text-[16px] leading-[1.58] text-stone-800 sm:my-2.5 sm:gap-3 sm:text-[17px] sm:leading-[1.65]">
 				<button
 					type="button"
 					role="checkbox"
 					aria-checked={done}
 					aria-label={`Mark step ${step.index} done`}
 					onclick={() => toggleStep(step.id)}
-					class="mt-[3px] flex h-6 min-w-6 shrink-0 items-center justify-center rounded-full border font-mono text-xs transition-colors {done
+					class="mt-[2px] flex h-6 min-w-6 shrink-0 items-center justify-center rounded-full border font-mono text-xs transition-colors sm:mt-[3px] {done
 						? 'border-stone-500 bg-stone-500 text-white'
 						: 'border-stone-300 bg-stone-50 text-stone-600 hover:border-stone-500 hover:text-stone-900'}"
 				>
@@ -372,8 +384,10 @@
 {/each}
 
 {#if parsed.notesHtml}
-	<!-- eslint-disable-next-line svelte/no-at-html-tags -->
-	{@html parsed.notesHtml}
+	<div class="recipe-notes">
+		<!-- eslint-disable-next-line svelte/no-at-html-tags -->
+		{@html parsed.notesHtml}
+	</div>
 {/if}
 
 {#if parsed.footnotesHtml}
@@ -381,7 +395,7 @@
 	{@html parsed.footnotesHtml}
 {/if}
 
-<!-- Full-screen phone-friendly Cook Mode (100dvh, Wake Lock, swipeable cards, Ingredients peek) -->
+<!-- Full-screen phone-friendly Cook Mode (100dvh, Wake Lock, 2-3 swipeable section cards) -->
 {#if cookOpen}
 	<div
 		role="dialog"
@@ -389,10 +403,10 @@
 		aria-label={`Cook mode: ${title}`}
 		class="not-prose fixed inset-0 z-50 flex h-dvh flex-col bg-white text-stone-900"
 	>
-		<!-- Top bar -->
-		<div class="flex shrink-0 items-center justify-between gap-2 border-b border-yellow-200/90 bg-yellow-100 px-4 py-2.5">
+		<!-- Compact top bar -->
+		<div class="flex shrink-0 items-center justify-between gap-2 border-b border-yellow-200/90 bg-yellow-100 px-4 py-2">
 			<div class="flex min-w-0 items-center gap-2">
-				<span class="truncate font-semibold text-stone-950">{title}</span>
+				<span class="truncate text-sm font-semibold text-stone-950">{title}</span>
 				{#if wakeLockActive}
 					<span class="inline-flex shrink-0 items-center gap-1 font-mono text-[10px] text-emerald-700">
 						<span class="h-1.5 w-1.5 rounded-full bg-emerald-600"></span>
@@ -402,13 +416,13 @@
 			</div>
 
 			<div class="flex shrink-0 items-center gap-2 font-mono text-xs">
-				{#if activeCard > 0}
+				{#if hasSessionState}
 					<button
 						type="button"
-						onclick={() => (peekIngredients = !peekIngredients)}
-						class="rounded border border-yellow-300 bg-yellow-50 px-2.5 py-1 text-stone-800 hover:bg-white"
+						onclick={resetSession}
+						class="px-1.5 py-1 text-stone-500 underline decoration-stone-400/60 underline-offset-2 hover:text-stone-900"
 					>
-						{peekIngredients ? 'hide list' : 'ingredients'}
+						reset
 					</button>
 				{/if}
 				<button
@@ -421,108 +435,56 @@
 			</div>
 		</div>
 
-		<!-- Optional Ingredients peek overlay while on a step card -->
-		{#if peekIngredients && activeCard > 0}
-			<div class="flex-1 overflow-y-auto bg-stone-50/80 px-5 py-5">
-				<div class="mx-auto max-w-xl space-y-5">
-					<div class="flex items-center justify-between border-b border-stone-200 pb-2 font-mono text-xs text-stone-500">
-						<span>
-							Ingredients · {formatScaleLabel(scale)}{scaledServings ? ` (serves ${scaledServings})` : ''}
-						</span>
-						<button
-							type="button"
-							onclick={() => (peekIngredients = false)}
-							class="text-blue-700 hover:underline"
-						>
-							back to step {activeCard} →
-						</button>
+		<!-- Horizontal snap-scroll section deck: Ingredients | Steps | (Notes) -->
+		<div
+			bind:this={deckEl}
+			onscroll={handleDeckScroll}
+			class="flex flex-1 snap-x snap-mandatory overflow-x-auto overscroll-x-contain"
+		>
+			<!-- Card 1: Ingredients & Spices (shopping & prep checklist) -->
+			<section class="w-full shrink-0 snap-start overflow-y-auto px-4 py-3.5 sm:px-6 sm:py-5">
+				<div class="mx-auto max-w-xl">
+					<div class="flex items-center justify-between gap-2 border-b border-stone-200 pb-2.5">
+						<div>
+							<h2 class="text-base font-bold text-stone-950">
+								Ingredients &amp; Spices
+							</h2>
+							{#if scaledServings}
+								<div class="font-mono text-[11px] text-stone-500">
+									serves {scaledServings}
+								</div>
+							{/if}
+						</div>
+						<div class="inline-flex items-center gap-1 font-mono text-xs">
+							<button
+								type="button"
+								onclick={() => stepScale(-0.5)}
+								disabled={scale <= MIN_SCALE}
+								aria-label="Decrease scale"
+								class="flex h-8 w-8 items-center justify-center rounded border border-stone-200 bg-white text-stone-700 disabled:opacity-35"
+							>
+								−
+							</button>
+							<span class="min-w-[2.4rem] text-center font-semibold {scale !== 1 ? 'text-blue-700' : 'text-stone-900'}">
+								{formatScaleLabel(scale)}
+							</span>
+							<button
+								type="button"
+								onclick={() => stepScale(0.5)}
+								disabled={scale >= MAX_SCALE}
+								aria-label="Increase scale"
+								class="flex h-8 w-8 items-center justify-center rounded border border-stone-200 bg-white text-stone-700 disabled:opacity-35"
+							>
+								+
+							</button>
+						</div>
 					</div>
 
-					{#each parsed.ingredientGroups as group (group.id)}
-						<div>
-							<h3 class="mb-2 font-mono text-xs font-semibold uppercase tracking-wider text-stone-500">
-								{group.title}
-							</h3>
-							<ul class="space-y-2">
-								{#each group.items as item (item.id)}
-									{const checked = $derived(checkedIngs.has(item.id))}
-									{const scaledQty = $derived(item.quantity ? formatScaledQuantity(item.quantity, scale) : null)}
-									<li>
-										<button
-											type="button"
-											role="checkbox"
-											aria-checked={checked}
-											onclick={() => toggleIng(item.id)}
-											class="flex min-h-10 w-full items-start gap-3 rounded-md px-1 py-1 text-left text-[17px] leading-snug"
-										>
-											<span
-												class="mt-1 flex h-5 w-5 shrink-0 items-center justify-center rounded border {checked
-													? 'border-stone-500 bg-stone-500 text-white'
-													: 'border-stone-300 bg-white'}"
-											>
-												{#if checked}✓{/if}
-											</span>
-											<span class="recipe-inline flex-1 {checked ? 'text-stone-400 line-through' : 'text-stone-900'}">
-												{#if scaledQty !== null}
-													<span class={scale !== 1 && !checked ? 'rounded bg-yellow-100 px-1 font-mono font-semibold' : ''}>
-														{scaledQty}
-													</span>
-												{/if}
-												<!-- eslint-disable-next-line svelte/no-at-html-tags -->
-												{@html item.htmlRest}
-											</span>
-										</button>
-									</li>
-								{/each}
-							</ul>
-						</div>
-					{/each}
-				</div>
-			</div>
-		{:else}
-			<!-- Horizontal snap-scroll card deck: Card 0 = Ingredients & Spices, Cards 1..N = Steps -->
-			<div
-				bind:this={deckEl}
-				onscroll={handleDeckScroll}
-				class="flex flex-1 snap-x snap-mandatory overflow-x-auto"
-			>
-				<!-- Card 0: Ingredients & Spices checklist -->
-				<section class="w-full shrink-0 snap-start overflow-y-auto px-5 py-6 sm:px-8">
-					<div class="mx-auto max-w-xl space-y-5">
-						<div class="flex flex-wrap items-center justify-between gap-2 border-b border-stone-200 pb-3">
-							<div>
-								<div class="font-mono text-xs uppercase tracking-wider text-stone-400">Prep &amp; Shopping</div>
-								<h2 class="mt-0.5 text-xl font-bold text-stone-950">Ingredients &amp; Spices</h2>
-							</div>
-							<div class="inline-flex items-center gap-1 font-mono text-xs">
-								<button
-									type="button"
-									onclick={() => stepScale(-0.5)}
-									disabled={scale <= MIN_SCALE}
-									aria-label="Decrease scale"
-									class="flex h-8 w-8 items-center justify-center rounded border border-stone-200 bg-white text-stone-700 disabled:opacity-35"
-								>
-									−
-								</button>
-								<span class="min-w-[2.5rem] text-center font-semibold {scale !== 1 ? 'text-blue-700' : 'text-stone-900'}">
-									{formatScaleLabel(scale)}
-								</span>
-								<button
-									type="button"
-									onclick={() => stepScale(0.5)}
-									disabled={scale >= MAX_SCALE}
-									aria-label="Increase scale"
-									class="flex h-8 w-8 items-center justify-center rounded border border-stone-200 bg-white text-stone-700 disabled:opacity-35"
-								>
-									+
-								</button>
-							</div>
-						</div>
-
+					<div class="mt-2.5 space-y-4">
 						{#each parsed.ingredientGroups as group (group.id)}
 							<div>
 								{#if parsed.ingredientGroups.length > 1}
-									<h3 class="mb-2 font-mono text-xs font-semibold uppercase tracking-wider text-stone-500">
+									<h3 class="mb-1 font-mono text-[11px] font-semibold uppercase tracking-wider text-stone-500">
 										{group.title}
 									</h3>
 								{/if}
@@ -530,108 +492,149 @@
 									{#each group.items as item (item.id)}
 										{const checked = $derived(checkedIngs.has(item.id))}
 										{const scaledQty = $derived(item.quantity ? formatScaledQuantity(item.quantity, scale) : null)}
-										<li class="flex min-h-11 items-start gap-3 py-2 text-[18px] leading-snug">
-											<button
-												type="button"
-												role="checkbox"
-												aria-checked={checked}
-												aria-label={`Mark ${item.plainText}`}
-												onclick={() => toggleIng(item.id)}
-												class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded border text-xs {checked
-													? 'border-stone-500 bg-stone-500 text-white'
-													: 'border-stone-300 bg-white'}"
-											>
-												{#if checked}✓{/if}
-											</button>
-											<span class="recipe-inline flex-1 {checked ? 'text-stone-400 line-through' : 'text-stone-900'}">
-												{#if scaledQty !== null}
-													<span class={scale !== 1 && !checked ? 'rounded bg-yellow-100 px-1 font-mono font-semibold' : ''}>
-														{scaledQty}
-													</span>
-												{/if}
-												<!-- eslint-disable-next-line svelte/no-at-html-tags -->
-												{@html item.htmlRest}
-											</span>
+										<li>
+											<label class="flex cursor-pointer items-start gap-2.5 py-2 text-[16px] leading-snug sm:text-[17px]">
+												<input
+													type="checkbox"
+													checked={checked}
+													onchange={() => toggleIng(item.id)}
+													aria-label={`Mark ${item.plainText}`}
+													class="peer sr-only"
+												/>
+												<span
+													aria-hidden="true"
+													class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded border text-[11px] peer-focus-visible:ring-2 peer-focus-visible:ring-stone-400 {checked
+														? 'border-stone-500 bg-stone-500 text-white'
+														: 'border-stone-300 bg-white'}"
+												>
+													{#if checked}✓{/if}
+												</span>
+												<span class="recipe-inline min-w-0 flex-1 {checked ? 'text-stone-400 line-through' : 'text-stone-900'}">
+													{#if scaledQty !== null}
+														<span class={scale !== 1 && !checked ? 'rounded bg-yellow-100 px-1 font-mono text-[0.92em] font-semibold text-stone-950' : ''}>
+															{scaledQty}
+														</span>
+													{/if}
+													<!-- eslint-disable-next-line svelte/no-at-html-tags -->
+													{@html item.htmlRest}
+												</span>
+											</label>
 										</li>
 									{/each}
 								</ul>
 							</div>
 						{/each}
 					</div>
-				</section>
+				</div>
+			</section>
 
-				<!-- Cards 1..N: Individual steps -->
-				{#each parsed.steps as step (step.id)}
-					{const done = $derived(checkedSteps.has(step.id))}
-					<section class="flex w-full shrink-0 snap-start flex-col overflow-y-auto px-5 py-8 sm:px-8">
-						<div class="mx-auto my-auto w-full max-w-xl space-y-5">
-							<div class="flex items-center justify-between font-mono text-xs text-stone-400">
-								<span class="uppercase tracking-wider">{step.sectionTitle}</span>
-								<span>Step {step.index} of {parsed.steps.length}</span>
-							</div>
+			<!-- Card 2: All Cooking Steps in one scrollable card -->
+			<section class="w-full shrink-0 snap-start overflow-y-auto px-4 py-3.5 sm:px-6 sm:py-5">
+				<div class="mx-auto max-w-xl">
+					<div class="flex items-baseline justify-between gap-2 border-b border-stone-200 pb-2">
+						<h2 class="text-base font-bold text-stone-950">Steps</h2>
+						<span class="font-mono text-[11px] text-stone-400">
+							{checkedSteps.size}/{parsed.steps.length} done
+						</span>
+					</div>
 
-							<div
-								class="recipe-inline text-[22px] leading-[1.55] font-normal sm:text-[26px] {done
-									? 'text-stone-400 line-through'
-									: 'text-stone-950'}"
-							>
-								<!-- eslint-disable-next-line svelte/no-at-html-tags -->
-								{@html step.html}
+					<div class="mt-2 space-y-3">
+						{#each parsed.stepsSections as sec, si (sec.id)}
+							<div>
+								{#if parsed.stepsSections.length > 1 || si > 0}
+									<h3 class="mb-1.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-stone-500">
+										{sec.title}
+									</h3>
+								{/if}
+								<div class="divide-y divide-stone-100">
+									{#each sec.blocks as block, bi (bi)}
+										{#if block.type === 'step'}
+											{const step = $derived(block.step)}
+											{const done = $derived(checkedSteps.has(step.id))}
+											<label class="flex cursor-pointer items-start gap-3 py-2.5 text-[17px] leading-[1.55] sm:text-[18px]">
+												<input
+													type="checkbox"
+													checked={done}
+													onchange={() => toggleStep(step.id)}
+													aria-label={`Mark step ${step.index} done`}
+													class="peer sr-only"
+												/>
+												<span
+													aria-hidden="true"
+													class="mt-0.5 flex h-6 min-w-6 shrink-0 items-center justify-center rounded-full border font-mono text-xs transition-colors peer-focus-visible:ring-2 peer-focus-visible:ring-stone-400 {done
+														? 'border-stone-500 bg-stone-500 text-white'
+														: 'border-stone-300 bg-stone-50 text-stone-700'}"
+												>
+													{done ? '✓' : step.index}
+												</span>
+												<span class="recipe-inline min-w-0 flex-1 {done ? 'text-stone-400 line-through' : 'text-stone-900'}">
+													<!-- eslint-disable-next-line svelte/no-at-html-tags -->
+													{@html step.html}
+												</span>
+											</label>
+										{:else}
+											<div class="recipe-inline py-2 text-[15px] leading-relaxed text-stone-600">
+												<!-- eslint-disable-next-line svelte/no-at-html-tags -->
+												{@html block.html}
+											</div>
+										{/if}
+									{/each}
+								</div>
 							</div>
+						{/each}
+					</div>
+				</div>
+			</section>
 
-							<div class="pt-2">
-								<button
-									type="button"
-									onclick={() => toggleStep(step.id)}
-									class="inline-flex min-h-11 items-center gap-2 rounded-md border px-3.5 py-2 font-mono text-xs transition-colors {done
-										? 'border-stone-400 bg-stone-100 text-stone-600'
-										: 'border-stone-200 bg-white text-stone-700 hover:border-stone-400'}"
-								>
-									<span>{done ? '✓ Marked done' : 'Mark step done'}</span>
-								</button>
-							</div>
+			<!-- Optional Card 3: Notes & tips -->
+			{#if hasNotesCard}
+				<section class="w-full shrink-0 snap-start overflow-y-auto px-4 py-3.5 sm:px-6 sm:py-5">
+					<div class="mx-auto max-w-xl">
+						<div class="cook-notes text-[16px] leading-[1.58] text-stone-800">
+							<!-- eslint-disable-next-line svelte/no-at-html-tags -->
+							{@html parsed.notesHtml}
+							{#if parsed.footnotesHtml}
+								<div class="mt-5 border-t border-stone-200 pt-3 text-sm text-stone-600">
+									<!-- eslint-disable-next-line svelte/no-at-html-tags -->
+									{@html parsed.footnotesHtml}
+								</div>
+							{/if}
 						</div>
-					</section>
+					</div>
+				</section>
+			{/if}
+		</div>
+
+		<!-- Bottom thumb section switcher (1-tap jump or swipe between section cards) -->
+		<nav
+			aria-label="Recipe sections"
+			class="shrink-0 border-t border-stone-200 bg-stone-50/95 px-3 py-2 pb-[max(0.6rem,env(safe-area-inset-bottom))]"
+		>
+			<div class="mx-auto flex max-w-xl items-center gap-1.5">
+				{#each cards as card, idx (card.id)}
+					{const active = $derived(activeCard === idx)}
+					<button
+						type="button"
+						onclick={() => goToCard(idx)}
+						aria-current={active ? 'page' : undefined}
+						class="flex min-h-11 flex-1 items-center justify-center gap-1.5 rounded-md px-2.5 font-mono text-xs font-medium transition-colors {active
+							? 'bg-stone-900 text-white'
+							: 'border border-stone-200 bg-white text-stone-600 hover:border-stone-400 hover:text-stone-900'}"
+					>
+						<span>{card.label}</span>
+						{#if card.id === 'ingredients' && checkedIngs.size > 0}
+							<span class={active ? 'text-stone-300' : 'text-stone-400'}>
+								{checkedIngs.size}/{totalIngredients}
+							</span>
+						{:else if card.id === 'steps' && checkedSteps.size > 0}
+							<span class={active ? 'text-stone-300' : 'text-stone-400'}>
+								{checkedSteps.size}/{parsed.steps.length}
+							</span>
+						{/if}
+					</button>
 				{/each}
 			</div>
-		{/if}
-
-		<!-- Bottom thumb navigation bar (safe-area friendly) -->
-		<div
-			class="flex shrink-0 items-center justify-between gap-3 border-t border-stone-200 bg-stone-50/90 px-4 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]"
-		>
-			<button
-				type="button"
-				onclick={() => {
-					peekIngredients = false;
-					goToCard(activeCard - 1);
-				}}
-				disabled={activeCard === 0}
-				class="min-h-12 min-w-[5.5rem] rounded-md border border-stone-300 bg-white px-4 font-mono text-sm font-medium text-stone-800 hover:border-stone-500 disabled:opacity-35"
-			>
-				← Back
-			</button>
-
-			<div class="text-center font-mono text-xs text-stone-500">
-				{#if activeCard === 0}
-					Ingredients
-				{:else}
-					{activeCard} / {parsed.steps.length}
-				{/if}
-			</div>
-
-			<button
-				type="button"
-				onclick={() => {
-					peekIngredients = false;
-					goToCard(activeCard + 1);
-				}}
-				disabled={activeCard >= totalCards - 1}
-				class="min-h-12 min-w-[5.5rem] rounded-md bg-stone-900 px-4 font-mono text-sm font-medium text-white hover:bg-stone-700 disabled:opacity-35"
-			>
-				Next →
-			</button>
-		</div>
+		</nav>
 	</div>
 {/if}
 
@@ -647,13 +650,62 @@
 	}
 	.recipe-inline :global(ul),
 	.recipe-inline :global(ol) {
-		margin-top: 0.35rem;
-		padding-left: 1.25rem;
+		margin-top: 0.25rem;
+		padding-left: 1.15rem;
 		list-style-type: disc;
 		font-size: 0.94em;
 		color: #57534e;
 	}
 	.recipe-inline :global(li) {
-		margin-top: 0.15rem;
+		margin-top: 0.12rem;
+	}
+	.recipe-notes :global(h2) {
+		margin-top: 1.25rem;
+		margin-bottom: 0.4rem;
+	}
+	.cook-notes :global(h2) {
+		font-size: 1rem;
+		font-weight: 700;
+		color: #0c0a09;
+		padding-bottom: 0.5rem;
+		border-bottom: 1px solid #e7e5e4;
+		margin-bottom: 0.75rem;
+	}
+	.cook-notes :global(.heading-anchor) {
+		display: none;
+	}
+	.cook-notes :global(ul) {
+		list-style-type: disc;
+		padding-left: 1.15rem;
+		display: flex;
+		flex-direction: column;
+		gap: 0.45rem;
+	}
+	.cook-notes :global(ul ul) {
+		margin-top: 0.35rem;
+		color: #57534e;
+		font-size: 0.95em;
+	}
+	.cook-notes :global(a) {
+		color: #1d4ed8;
+		text-decoration: underline;
+		text-decoration-color: rgba(29, 78, 216, 0.35);
+		text-underline-offset: 3px;
+	}
+	.cook-notes :global(section[data-footnotes] h2) {
+		font-size: 0.75rem;
+		text-transform: uppercase;
+		letter-spacing: 0.05em;
+		color: #78716c;
+		border: 0;
+		padding-bottom: 0;
+		margin-bottom: 0.35rem;
+	}
+	.cook-notes :global(section[data-footnotes] ol) {
+		list-style-type: decimal;
+		padding-left: 1.25rem;
+		display: flex;
+		flex-direction: column;
+		gap: 0.35rem;
 	}
 </style>
