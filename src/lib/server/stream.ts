@@ -32,6 +32,7 @@ export interface StreamItem {
 	tags: string[];
 	excerpt: string;
 	html?: string;
+	truncated?: boolean;
 	bookAuthor?: string;
 	rating?: number;
 }
@@ -45,6 +46,37 @@ export interface StreamPagination {
 
 function stripAiDirectives(markdown: string): string {
 	return markdown.replace(/^:::ai[ \t]*\r?\n[\s\S]*?^:::[ \t]*$/gm, '').trim();
+}
+
+const MORE_MARKER_RE = /<!--\s*more\s*-->/i;
+
+/**
+ * Extract the first 2–3 top-level readable HTML blocks (paragraphs, blockquotes, lists)
+ * for longer asides on `/` so they keep real links and quote styling without towering over the feed.
+ * Stops before headings or code blocks.
+ */
+function extractPreviewBlocks(html: string, maxBlocks = 3, maxChars = 760): string | null {
+	const blockRe =
+		/<(p|blockquote|ul|ol|h[1-6]|pre|div|hr|table)(?:\s[^>]*)?>[\s\S]*?<\/\1>|<hr\s*\/?>/gi;
+	const chosen: string[] = [];
+	let totalLen = 0;
+
+	for (const match of html.matchAll(blockRe)) {
+		const tag = (match[1] ?? 'hr').toLowerCase();
+		const block = match[0];
+		// Stop before section headings, code blocks, or tables
+		if (tag.startsWith('h') || tag === 'pre' || tag === 'table') break;
+		if (tag === 'p' || tag === 'blockquote' || tag === 'ul' || tag === 'ol') {
+			const plainLen = block.replace(/<[^>]+>/g, '').length;
+			if (chosen.length > 0 && (chosen.length >= maxBlocks || totalLen + plainLen > maxChars)) {
+				break;
+			}
+			chosen.push(block);
+			totalLen += plainLen;
+		}
+	}
+
+	return chosen.length > 0 ? chosen.join('\n') : null;
 }
 
 function linkHostname(url?: string): string | undefined {
@@ -122,22 +154,51 @@ export async function buildStreamItems(options: {
 			if (item.drawer !== 'notes') return;
 			const entry = rawById.get(item.id);
 			if (!entry || !entry.bodyMarkdown) return;
-			const sourceMarkdown = includeAiBlocks
+			const rawSource = includeAiBlocks
 				? entry.bodyMarkdown
 				: stripAiDirectives(entry.bodyMarkdown);
+			if (!rawSource) return;
+
+			const hasMoreMarker = !renderAllInline && MORE_MARKER_RE.test(rawSource);
+			const sourceMarkdown = hasMoreMarker
+				? rawSource.split(MORE_MARKER_RE)[0].trim()
+				: rawSource;
 			if (!sourceMarkdown) return;
+
 			const rendered = await renderMarkdown(sourceMarkdown);
-			if (!renderAllInline && rendered.headings.length > 0) return;
 			const clean = rendered.html.trim();
-			const hasCodeBlock = clean.includes('<pre');
-			if (clean.length > 0 && (renderAllInline || (clean.length <= maxInlineChars && !hasCodeBlock))) {
+			if (!clean) return;
+
+			const fitsWhole =
+				renderAllInline ||
+				(!hasMoreMarker &&
+					rendered.headings.length === 0 &&
+					clean.length <= maxInlineChars &&
+					!clean.includes('<pre'));
+
+			if (fitsWhole) {
 				item.html = clean;
-				if (item.link) {
-					const host = item.linkHost ?? '';
-					item.linkInBody =
-						clean.includes(item.link) ||
-						(host.length > 0 && new RegExp(`<a\\s[^>]*href="https?:\\/\\/(?:www\\.)?${host.replace(/\./g, '\\.')}`, 'i').test(clean));
+				item.truncated = false;
+			} else if (hasMoreMarker) {
+				item.html = clean;
+				item.truncated = true;
+			} else {
+				const preview = extractPreviewBlocks(clean);
+				if (preview) {
+					item.html = preview;
+					item.truncated = preview.length < clean.length;
 				}
+			}
+
+			if (item.html && item.link) {
+				const host = item.linkHost ?? '';
+				item.linkInBody =
+					item.html.includes(item.link) ||
+					(host.length > 0 &&
+						new RegExp(
+							`<a\\s[^>]*href="https?:\\/\\/(?:www\\.)?${host.replace(/\./g, '\\.')}`,
+							'i'
+						).test(item.html));
 			}
 		})
 	);

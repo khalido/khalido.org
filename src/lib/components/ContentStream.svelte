@@ -93,6 +93,15 @@
 								<!-- eslint-disable-next-line svelte/no-at-html-tags -->
 								{@html item.html}
 							</div>
+							{#if item.truncated}
+								<p class="mt-2 font-mono text-[12px]">
+									<!-- eslint-disable svelte/no-navigation-without-resolve -->
+									<a href={item.url} class="text-stone-600 hover:text-blue-700 hover:underline">
+										Continue reading →
+									</a>
+									<!-- eslint-enable -->
+								</p>
+							{/if}
 							<p class="mt-2 font-mono text-[12px] leading-snug text-stone-500">
 								<!-- eslint-disable svelte/no-navigation-without-resolve -->
 								<a href={item.url} class="mr-1 text-stone-400 hover:text-stone-900" title="Permalink">#</a>
