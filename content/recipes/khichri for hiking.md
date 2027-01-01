@@ -31,10 +31,10 @@ This khichri recipe is modified for backpacking, at home this would include a bh
 
 ### In the pot
 
-- rinse lentils + rice to a few times, then leave to soak for at least 30 minutes.
-- Put on low heat and start boiling. You want the water level just above the rice + lentils
-- Add half the onion, 1/2 the garlic and all the tomato, stir through
-- turn the heat up until close to boiling, then put it on low heat to simmer/cook. Optionally, cover with a lid.
+1. rinse lentils + rice to a few times, then leave to soak for at least 30 minutes.
+2. Put on low heat and start boiling. You want the water level just above the rice + lentils
+3. Add half the onion, 1/2 the garlic and all the tomato, stir through
+4. turn the heat up until close to boiling, then put it on low heat to simmer/cook. Optionally, cover with a lid.
 
 The total cooking time... depends. Anywhere from 20-35 minutes.
 
@@ -42,10 +42,10 @@ The total cooking time... depends. Anywhere from 20-35 minutes.
 
 Do this step about 20-30 minutes into the khichri being cooked.
 
-- Fry onion on low to heat.
-- Add garlic, fry for 20-30 seconds,
-- turn down heat and add 1/2 the chilli and all the spices, stir for 20 seconds.
-- Add this to the pot and stir away
+1. Fry onion on low to heat.
+2. Add garlic, fry for 20-30 seconds,
+3. turn down heat and add 1/2 the chilli and all the spices, stir for 20 seconds.
+4. Add this to the pot and stir away
 
 Final step:
 

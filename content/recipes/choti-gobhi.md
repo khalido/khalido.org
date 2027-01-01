@@ -19,9 +19,9 @@ This is a tricky recipe - sometimes it turns out awesome, other times no one wan
 
 ## Directions
 
-- thinly slice or food process the sprouts
-- Heat oil, fry mustard seeds and curry leaves a tiny bit
-- Add onions, once soft add garlic, chilli and coconut. Stir for 2 minutes
-- Add Sprouts, cook 4-5 minutes while tossing, then add salt and lemon juice, stir through for 2 minutes.
+1. thinly slice or food process the sprouts
+2. Heat oil, fry mustard seeds and curry leaves a tiny bit
+3. Add onions, once soft add garlic, chilli and coconut. Stir for 2 minutes
+4. Add Sprouts, cook 4-5 minutes while tossing, then add salt and lemon juice, stir through for 2 minutes.
 
 And presto, done! Eaten as a side dish.

@@ -31,19 +31,19 @@ A simple daal recipe.
 
 ## Directions
 
-- rinse lentils a few times, then soak for at least 30 minutes
-- put lentils on low heat
-- add onions, tomatoes, garlic and ginger and then all the spices and salt. mix well.
-- slice a chilli down the middle and toss it into the dhal
-- turn the heat up until close to boiling, then put it on low heat to cook.
+1. rinse lentils a few times, then soak for at least 30 minutes
+2. put lentils on low heat
+3. add onions, tomatoes, garlic and ginger and then all the spices and salt. mix well.
+4. slice a chilli down the middle and toss it into the dhal
+5. turn the heat up until close to boiling, then put it on low heat to cook.
 
 ## bhaagar
 
 Start this when the dhal seems to be about 10 minutes from being cooked:
 
-- Take a non stick saucepan, and a liberal amount of ghee or oil
-- thrown in cumin seeds into hot oil
-- after 2-3 minutes add the peas, salt
+1. Take a non stick saucepan, and a liberal amount of ghee or oil
+2. thrown in cumin seeds into hot oil
+3. after 2-3 minutes add the peas, salt
 
 Add this to the daal once it’s almost fully cooked, stir and leave for a few minutes.
 

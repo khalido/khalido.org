@@ -26,11 +26,11 @@ Shamsad ki recipe, punjabi style. This is what she makes at home for her family.
 
 ## Directions
 
-- blend onion, tomato and green chillis and add to hot oil
-- Add all the spices and fry till the oil seperates
-- Add potatoes and mix for 5-6 minutes
-- Crack in the eggs eggs and keep mixing for 3-4 minutes till eggs are cooked enough to not stick.
-- Add enough water to cover potatoes a little bit, once it starts boiling, then lower heat, cover with a lid for 10-15 minutes.
+1. blend onion, tomato and green chillis and add to hot oil
+2. Add all the spices and fry till the oil seperates
+3. Add potatoes and mix for 5-6 minutes
+4. Crack in the eggs eggs and keep mixing for 3-4 minutes till eggs are cooked enough to not stick.
+5. Add enough water to cover potatoes a little bit, once it starts boiling, then lower heat, cover with a lid for 10-15 minutes.
 
 Serve with a bit of coriander and a pinch of garama masala on top.
 

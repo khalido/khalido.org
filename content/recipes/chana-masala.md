@@ -26,11 +26,11 @@ aka spicy chickpeas with a ton of ginger.
 
 ## Preparation:
 
-- Place a saucepan on medium-high heat and add oil and garlic. When the garlic begins to smell fragrant (make sure it doesn’t start to brown), add spices. Saute for 1-2 minutes.
-- Add chickpeas with the liquid in the can and stir.
-- Add diced tomatoes, turn flame to medium-low and cover with lid for 10 minutes and simmer.
-- Remove lid, add more salt if needed, and the ginger, then chillies and stir a bit. The dish is done, maybe cook for 1-2 more minutes, take of heat and add coriander.
-- Serve with the lime or lemon wedges.
+1. Place a saucepan on medium-high heat and add oil and garlic. When the garlic begins to smell fragrant (make sure it doesn’t start to brown), add spices. Saute for 1-2 minutes.
+2. Add chickpeas with the liquid in the can and stir.
+3. Add diced tomatoes, turn flame to medium-low and cover with lid for 10 minutes and simmer.
+4. Remove lid, add more salt if needed, and the ginger, then chillies and stir a bit. The dish is done, maybe cook for 1-2 more minutes, take of heat and add coriander.
+5. Serve with the lime or lemon wedges.
 
 Slice up a cucumber, maybe some yogurt, and serve with one of:
 

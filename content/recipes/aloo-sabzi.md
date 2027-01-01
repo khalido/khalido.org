@@ -23,12 +23,12 @@ The basic aloo sabzi. If made right, its awesome. This is the staple breakfast/l
 
 ## Directions
 
-- heat some oil, fry cumin seeds till sizzling and turning brown
-- optional: slice a chilli down the middle and toss it in
-- add potatoes, stir, add spices and stir throughly
-- toss in tomatoes, stir, then add a tbsp or two of water, lower heat, cover and leave to simmer
-- dish is done once potatoes are nice and soft but not falling apart. anywhere from 15-25 minutes.
-- once done, take of heat and sprinkle coriander
+1. heat some oil, fry cumin seeds till sizzling and turning brown
+2. optional: slice a chilli down the middle and toss it in
+3. add potatoes, stir, add spices and stir throughly
+4. toss in tomatoes, stir, then add a tbsp or two of water, lower heat, cover and leave to simmer
+5. dish is done once potatoes are nice and soft but not falling apart. anywhere from 15-25 minutes.
+6. once done, take of heat and sprinkle coriander
 
 ## Variations
 

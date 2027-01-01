@@ -23,11 +23,11 @@ Omelette, Pakistani style. If made properly, this is the best omelette.
 
 ## Directions
 
-- break eggs into a bowl, add all the veggies as you see fit
-- add spices
-- whisk a bit
-- optional: add a small splash of milk and a bit of cheese
-- fry on a preheated flat pan, flip and don't fold over
+1. break eggs into a bowl, add all the veggies as you see fit
+2. add spices
+3. whisk a bit
+4. optional: add a small splash of milk and a bit of cheese
+5. fry on a preheated flat pan, flip and don't fold over
 
 Serve with toast or paratha.
 

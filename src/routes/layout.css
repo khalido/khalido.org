@@ -85,6 +85,8 @@
 	--tw-prose-body: #374151;
 	--tw-prose-headings: #1c1917;
 	--tw-prose-links: #1d4ed8;
+	--tw-prose-bullets: #78716c;
+	--tw-prose-counters: #57534e;
 	font-size: 1.0625rem;
 	line-height: 1.68;
 	overflow-wrap: break-word;
@@ -159,18 +161,42 @@
 }
 
 .prose p {
-	margin-top: 0.75em;
-	margin-bottom: 0.75em;
+	margin-top: 0.7em;
+	margin-bottom: 0.7em;
+}
+
+.prose h2 {
+	margin-top: 1.35em;
+	margin-bottom: 0.45em;
+}
+
+.prose h3 {
+	margin-top: 1.15em;
+	margin-bottom: 0.35em;
+}
+
+.prose h4 {
+	margin-top: 1em;
+	margin-bottom: 0.3em;
+}
+
+.prose :is(h2, h3, h4) + :is(p, ul, ol) {
+	margin-top: 0.25em;
 }
 
 .prose li {
-	margin-top: 0.25em;
-	margin-bottom: 0.25em;
+	margin-top: 0.12em;
+	margin-bottom: 0.12em;
+}
+
+.prose li > p {
+	margin-top: 0.2em;
+	margin-bottom: 0.2em;
 }
 
 .prose ul,
 .prose ol {
-	margin-top: 0.5em;
+	margin-top: 0.35em;
 	margin-bottom: 0.75em;
 }
 
