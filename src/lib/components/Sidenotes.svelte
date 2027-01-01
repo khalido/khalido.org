@@ -44,12 +44,14 @@
 			: articleEl.getBoundingClientRect().top + window.scrollY;
 
 		const parsed: SidenoteItem[] = [];
+		const seenIds = new Set<string>();
 		for (const ref of refs) {
 			const href = ref.getAttribute('href') ?? '';
 			const targetId = href.replace(/^#/, '');
-			if (!targetId) continue;
+			if (!targetId || seenIds.has(targetId)) continue;
 			const li = fnSection.querySelector<HTMLElement>(`#${CSS.escape(targetId)}`);
 			if (!li) continue;
+			seenIds.add(targetId);
 
 			const clone = li.cloneNode(true) as HTMLElement;
 			for (const back of clone.querySelectorAll('a[data-footnote-backref]')) {

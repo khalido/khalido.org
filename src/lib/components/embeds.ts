@@ -31,6 +31,7 @@ const colocatedModules = (
 		: import.meta.glob([
 				'/content/**/*.svelte',
 				'!/content/posts/aus-housing-income/*.svelte',
+				'!/content/posts/blogging-in-2027/*.svelte',
 				'!/content/posts/global-ai-compute-datasette/*.svelte'
 			])
 ) as Record<string, EmbedLoader>;
