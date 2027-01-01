@@ -4,11 +4,11 @@ import {
 	postsCollection,
 	recipesCollection
 } from '#lib/content.config.ts';
+import { SITE_URL } from '#lib/text-utils.ts';
 import { PUBLIC_TOOLS } from '#lib/tools.ts';
-import { renderMarkdown, type Heading, type MarkdownSegment } from './markdown.ts';
 
 export type Drawer = 'posts' | 'notes' | 'books' | 'recipes';
-export type ContentKind = 'post' | 'link' | 'quote' | 'note' | 'book' | 'recipe' | 'data';
+export type ContentKind = 'post' | 'link' | 'quote' | 'note' | 'book' | 'recipe';
 
 export interface ContentEntry {
 	slug: string;
@@ -38,12 +38,6 @@ export interface ContentEntry {
 	rawMarkdown: string;
 	bodyMarkdown: string;
 	isInteractiveRoute?: boolean;
-}
-
-export interface RenderedContent extends Omit<ContentEntry, 'rawMarkdown' | 'bodyMarkdown'> {
-	html: string;
-	headings: Heading[];
-	segments: MarkdownSegment[];
 }
 
 // Interactive SvelteKit routes registered alongside markdown posts so they appear in indexes, tags, RSS, and llms.txt
@@ -213,41 +207,6 @@ export function getDrawerEntries(
 	});
 }
 
-function stripRawMarkdown(entry: ContentEntry): Omit<ContentEntry, 'rawMarkdown' | 'bodyMarkdown'> {
-	const { rawMarkdown: _raw, bodyMarkdown: _body, ...rest } = entry;
-	return rest;
-}
-
-export async function getRenderedEntry(
-	drawer: Drawer,
-	slug: string,
-	opts?: { includeDrafts?: boolean; includeUnlisted?: boolean }
-): Promise<RenderedContent | null> {
-	const entry = getDrawerEntries(drawer, {
-		includeDrafts: opts?.includeDrafts,
-		includeUnlisted: opts?.includeUnlisted ?? true
-	}).find((e) => e.slug === slug && !e.isInteractiveRoute);
-	if (!entry) return null;
-	const { html, headings, segments } = await renderMarkdown(entry.bodyMarkdown);
-	const hasEmbeds = segments.some((s) => s.type === 'embed');
-	return {
-		...stripRawMarkdown(entry),
-		html: hasEmbeds ? '' : html,
-		headings,
-		segments: hasEmbeds ? segments : []
-	};
-}
-
-export async function getRenderedNotes(): Promise<RenderedContent[]> {
-	const notes = getDrawerEntries('notes');
-	return Promise.all(
-		notes.map(async (entry) => {
-			const { html, headings } = await renderMarkdown(entry.bodyMarkdown);
-			return { ...stripRawMarkdown(entry), html, headings, segments: [] };
-		})
-	);
-}
-
 export function getAllTags(): Array<{ tag: string; count: number }> {
 	const counts = new Map<string, number>();
 	for (const entry of getAllEntries()) {
@@ -276,7 +235,7 @@ export function formatMarkdownTwin(entry: ContentEntry): string {
 	if (typeof entry.rating === 'number') meta.push(`Rating: ${entry.rating}/5`);
 	if (entry.link) meta.push(`Link: ${entry.link}`);
 	if (entry.tags.length) meta.push(`Tags: ${entry.tags.join(', ')}`);
-	meta.push(`Source: https://khalido.org${entry.url}`);
+	meta.push(`Source: ${SITE_URL}${entry.url}`);
 	lines.push(meta.join(' | '));
 	lines.push('');
 	lines.push(entry.bodyMarkdown);

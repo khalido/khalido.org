@@ -9,7 +9,6 @@ export const load: PageServerLoad = () => {
 		title: r.title,
 		date: r.date,
 		url: r.url,
-		excerpt: r.excerpt,
 		tags: r.tags.filter((t) => t !== 'recipes')
 	}));
 	return { recipes };

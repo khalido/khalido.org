@@ -421,28 +421,23 @@
 			Loading chart data…
 		</div>
 	{:else}
-		<!-- Status & browser-direct EIA sync bar -->
+		<!-- Status & browser-direct EIA sync line -->
 		<div
-			class="mb-5 flex flex-wrap items-center justify-between gap-2 rounded-lg border border-stone-200 bg-stone-50/70 px-3 py-2 text-xs text-stone-600"
+			class="mb-4 flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 border-b border-stone-100 pb-2.5 font-mono text-xs text-stone-500"
 		>
-			<div class="flex flex-wrap items-center gap-2">
-				<span
-					class="rounded px-1.5 py-0.5 font-mono text-[10px] font-medium uppercase tracking-wide {dataSource ===
-					'eia'
-						? 'bg-emerald-100 text-emerald-800'
-						: 'bg-stone-200/80 text-stone-600'}"
-				>
+			<div class="flex flex-wrap items-baseline gap-x-2">
+				<span class={dataSource === 'eia' ? 'font-medium text-emerald-700' : 'text-stone-600'}>
 					{dataSource === 'eia' ? 'EIA synced' : 'Snapshot'}
 				</span>
 				{#if dailyStats}
-					<span>Through {formatLongDay(dailyStats.latest.dateStr)}</span>
+					<span>through {formatLongDay(dailyStats.latest.dateStr)}</span>
 				{/if}
 				{#if syncing}
-					<span class="text-stone-400">· Checking EIA in browser…</span>
+					<span class="text-stone-400">· checking EIA…</span>
 				{:else if syncNote}
 					<span class="text-stone-400">· {syncNote}</span>
 				{:else if lastCheckedAt}
-					<span class="text-stone-400">· Checked EIA {formatCheckedTime(lastCheckedAt)}</span>
+					<span class="text-stone-400">· checked {formatCheckedTime(lastCheckedAt)}</span>
 				{/if}
 			</div>
 
@@ -451,29 +446,35 @@
 				onclick={() => syncFromEia(true)}
 				disabled={syncing}
 				title="Fetch latest Brent spot prices directly from EIA in your browser"
-				class="rounded border border-stone-300 bg-white px-2.5 py-1 text-xs font-medium text-stone-700 transition-colors hover:border-stone-400 hover:bg-stone-50 disabled:cursor-wait disabled:opacity-50"
+				class="text-stone-600 underline decoration-stone-300 underline-offset-2 transition-colors hover:text-blue-700 hover:decoration-blue-700 disabled:cursor-wait disabled:opacity-50"
 			>
-				{syncing ? 'Checking…' : '↻ Check EIA'}
+				{syncing ? 'checking…' : '↻ refresh'}
 			</button>
 		</div>
 
-		<!-- Chart 1: Long-term inflation-adjusted Brent crude (LayerChart 2.16) -->
-		<div class="mb-1 text-base font-semibold text-stone-900">
+		<!-- Chart 1: Long-term inflation-adjusted Brent crude -->
+		<div class="mb-0.5 text-base font-semibold text-stone-900">
 			Brent crude — inflation adjusted (2026 USD per barrel)
 		</div>
-		<div class="mb-3 flex flex-wrap items-center justify-between gap-2 text-xs text-stone-600">
+		<div class="mb-2 flex flex-wrap items-center justify-between gap-2 text-xs text-stone-600">
 			<span>
 				Monthly average, {brentMonthly[0]?.date.getUTCFullYear()}–{brentMonthly
 					.at(-1)
 					?.date.getUTCFullYear()}. Adjusted using US CPI.
 			</span>
-			<span class="inline-flex items-center gap-1.5 text-[11px] text-stone-600">
-				<span class="inline-block h-2 w-2 rounded-full bg-rose-600"></span>
-				Major shock
+			<span class="inline-flex items-center gap-3 text-[11px] text-stone-600">
+				<span class="inline-flex items-center gap-1.5">
+					<span class="inline-block h-2 w-2 rounded-full bg-rose-600"></span>
+					Major shock
+				</span>
+				<span class="inline-flex items-center gap-1.5">
+					<span class="inline-block h-2 w-2 rounded-full border-[1.5px] border-amber-600 bg-white"></span>
+					Other event
+				</span>
 			</span>
 		</div>
 
-		<div class="relative h-[340px] w-full min-w-0 overflow-x-clip select-none">
+		<div class="relative h-[300px] w-full min-w-0 overflow-x-clip select-none">
 			<AreaChart
 				data={brentMonthly}
 				x="date"
@@ -488,7 +489,7 @@
 				]}
 				seriesLayout="overlap"
 				yDomain={[0, longMaxY]}
-				padding={defaultChartPadding({ left: 46, right: 20, top: 36, bottom: 26 })}
+				padding={defaultChartPadding({ left: 46, right: 20, top: 20, bottom: 24 })}
 				props={{
 					area: {
 						fillOpacity: 0.1,
@@ -519,21 +520,23 @@
 
 						<!-- Interactive event dots + primary pill labels -->
 						{#each plottedEvents as ev (ev.id)}
-							{@const px = Number(context.xScale(ev.plotDate))}
-							{@const py = Number(context.yScale(ev.value))}
-							{@const isSelected = selectedEventId === ev.id}
-							{@const isPrimary = ev.tier === 'primary'}
+							{const px = $derived(Number(context.xScale(ev.plotDate)))}
+							{const py = $derived(Number(context.yScale(ev.value)))}
+							{const isSelected = $derived(selectedEventId === ev.id)}
+							{const isPrimary = $derived(ev.tier === 'primary')}
 							{#if Number.isFinite(px) && Number.isFinite(py)}
 								<!-- Primary always-visible compact label pill (clamped so it never clips) -->
 								{#if isPrimary}
-									{@const isNarrow = context.width < 480}
-									{@const rawLx = px + (ev.labelOffset?.x ?? 0)}
-									{@const clampedLx = Math.max(38, Math.min(context.width - 38, rawLx))}
-									{@const ly = Math.max(
-										10,
-										Math.min(
-											context.height - 16,
-											py + (ev.labelOffset?.y ?? -24) + (isNarrow && ev.id === 'ukraine-war' ? -10 : 0)
+									{const isNarrow = $derived(context.width < 480)}
+									{const rawLx = $derived(px + (ev.labelOffset?.x ?? 0))}
+									{const clampedLx = $derived(Math.max(38, Math.min(context.width - 38, rawLx)))}
+									{const ly = $derived(
+										Math.max(
+											10,
+											Math.min(
+												context.height - 16,
+												py + (ev.labelOffset?.y ?? -24) + (isNarrow && ev.id === 'ukraine-war' ? -10 : 0)
+											)
 										)
 									)}
 									<!-- Subtle vertical connector line -->
@@ -589,20 +592,24 @@
 
 						<!-- Animated click-to-open event callout card -->
 						{#if selectedEvent}
-							{@const sx = Number(context.xScale(selectedEvent.plotDate))}
-							{@const sy = Number(context.yScale(selectedEvent.value))}
-							{@const cardW = Math.min(272, Math.max(210, context.width - 16))}
-							{@const cardLeft = Math.max(
-								8,
-								Math.min(
-									context.width - cardW - 8,
-									sx > context.width * 0.55 ? sx - cardW - 14 : sx + 14
+							{const sx = $derived(Number(context.xScale(selectedEvent.plotDate)))}
+							{const sy = $derived(Number(context.yScale(selectedEvent.value)))}
+							{const cardW = $derived(Math.min(272, Math.max(210, context.width - 16)))}
+							{const cardLeft = $derived(
+								Math.max(
+									8,
+									Math.min(
+										context.width - cardW - 8,
+										sx > context.width * 0.55 ? sx - cardW - 14 : sx + 14
+									)
 								)
 							)}
-							{@const placeAbove = sy > context.height * 0.52}
-							{@const cardTop = placeAbove
-								? Math.max(6, sy - 138)
-								: Math.min(Math.max(6, context.height - 140), sy + 14)}
+							{const placeAbove = $derived(sy > context.height * 0.52)}
+							{const cardTop = $derived(
+								placeAbove
+									? Math.max(6, sy - 138)
+									: Math.min(Math.max(6, context.height - 140), sy + 14)
+							)}
 							{#key selectedEvent.id}
 								<div
 									role="dialog"
@@ -653,7 +660,7 @@
 										{#if selectedEvent.href}
 											<a
 												href={selectedEvent.href}
-												class="font-medium text-pink-600 hover:underline"
+												class="font-medium text-blue-700 hover:underline"
 											>
 												{selectedEvent.hrefLabel ?? 'Related post'} →
 											</a>
@@ -720,13 +727,14 @@
 			</AreaChart>
 		</div>
 
-		<!-- Chart 2: Latest 30 trading days (LayerChart 2.16 candlesticks + EIA spot extension) -->
+		<!-- Chart 2: Latest 30 trading days (candlesticks + EIA spot extension) -->
 		{#if recent30.length > 0 && dailyStats}
-			{@const changeStr =
+			{const changeStr = $derived(
 				dailyStats.change >= 0
 					? `+$${dailyStats.change.toFixed(2)} (+${dailyStats.pct.toFixed(1)}%)`
-					: `-$${Math.abs(dailyStats.change).toFixed(2)} (${dailyStats.pct.toFixed(1)}%)`}
-			<div class="mt-9 mb-1 text-base font-semibold text-stone-900">
+					: `-$${Math.abs(dailyStats.change).toFixed(2)} (${dailyStats.pct.toFixed(1)}%)`
+			)}
+			<div class="mt-7 mb-0.5 text-base font-semibold text-stone-900">
 				Latest 30 trading days — ${dailyStats.latest.close.toFixed(2)}
 			</div>
 			<div class="mb-3 text-xs text-stone-600">
@@ -758,17 +766,18 @@
 							<Highlight area={{ class: 'fill-stone-200/40' }} />
 
 							{#each recent30 as bar (bar.dateStr)}
-								{@const bandX = Number(context.xScale(bar.dateStr))}
-								{@const bw =
+								{const bandX = $derived(Number(context.xScale(bar.dateStr)))}
+								{const bw = $derived(
 									typeof context.xScale.bandwidth === 'function'
 										? context.xScale.bandwidth()
-										: 8}
-								{@const cx = bandX + bw / 2}
-								{@const yHigh = Number(context.yScale(bar.high))}
-								{@const yLow = Number(context.yScale(bar.low))}
-								{@const yOpen = Number(context.yScale(bar.open))}
-								{@const yClose = Number(context.yScale(bar.close))}
-								{@const up = bar.close >= bar.open}
+										: 8
+								)}
+								{const cx = $derived(bandX + bw / 2)}
+								{const yHigh = $derived(Number(context.yScale(bar.high)))}
+								{const yLow = $derived(Number(context.yScale(bar.low)))}
+								{const yOpen = $derived(Number(context.yScale(bar.open)))}
+								{const yClose = $derived(Number(context.yScale(bar.close)))}
+								{const up = $derived(bar.close >= bar.open)}
 								{#if Number.isFinite(cx) && Number.isFinite(yClose)}
 									{#if bar.isSpot}
 										<circle cx={cx} cy={yClose} r={4} class="fill-blue-600 stroke-white" stroke-width={1.5} />

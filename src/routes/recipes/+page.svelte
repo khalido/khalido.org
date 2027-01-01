@@ -10,34 +10,36 @@
 	<title>Recipes — khalido.org</title>
 </svelte:head>
 
-<div class="max-w-2xl space-y-6">
-	<StreamFilter active="recipes" />
+<div class="max-w-2xl space-y-5">
+	<div class="flex flex-wrap items-baseline justify-between gap-3">
+		<StreamFilter active="recipes" />
+		<span class="font-mono text-xs text-stone-400">{data.recipes.length} recipes</span>
+	</div>
 
-	<header>
-		<h1 class="text-2xl font-bold tracking-tight text-stone-900">Recipes</h1>
-		<p class="mt-1 text-sm text-stone-500">
-			{data.recipes.length} recipes — single-page kitchen index.
-		</p>
-	</header>
-
-	<ul class="divide-y divide-stone-100">
+	<ul class="divide-y divide-stone-100 border-t border-stone-200">
 		{#each data.recipes as recipe (recipe.slug)}
-			<li class="flex flex-col gap-1 py-2.5 sm:flex-row sm:items-baseline sm:gap-4">
-				<time datetime={recipe.date} class="shrink-0 font-mono text-xs text-stone-400">
-					{recipe.date || '—'}
-				</time>
-				<a href={resolve('/recipes/[slug]', { slug: recipe.slug })} class="font-medium text-stone-900 hover:underline">
+			<li class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 py-2.5">
+				<a
+					href={resolve('/recipes/[slug]', { slug: recipe.slug })}
+					class="font-medium text-stone-950 hover:text-blue-700 hover:underline"
+				>
 					{recipe.title}
 				</a>
-				{#if recipe.tags.length}
-					<div class="flex flex-wrap gap-1.5 sm:ml-auto">
-						{#each recipe.tags as tag (tag)}
-							<a href={resolve('/tags/[tag]', { tag })} class="text-xs text-pink-600/80 hover:underline">
-								{tag}
-							</a>
-						{/each}
-					</div>
-				{/if}
+				<div class="flex items-baseline gap-3 font-mono text-xs text-stone-400">
+					{#if recipe.tags.length}
+						<span class="text-stone-500">
+							{#each recipe.tags as tag, ti (tag)}
+								{#if ti > 0}<span class="text-stone-300">, </span>{/if}<a
+									href={resolve('/tags/[tag]', { tag })}
+									class="hover:text-blue-700 hover:underline"
+								>{tag}</a>
+							{/each}
+						</span>
+					{/if}
+					{#if recipe.date}
+						<time datetime={recipe.date}>{recipe.date.slice(0, 7)}</time>
+					{/if}
+				</div>
 			</li>
 		{/each}
 	</ul>

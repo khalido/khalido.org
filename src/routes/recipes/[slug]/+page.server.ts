@@ -1,6 +1,7 @@
 import { dev } from '$app/env';
 import { error } from '@sveltejs/kit';
-import { getDrawerEntries, getRenderedEntry } from '#lib/server/content.ts';
+import { getDrawerEntries } from '#lib/server/content.ts';
+import { getRenderedEntry } from '#lib/server/render.ts';
 import type { EntryGenerator, PageServerLoad } from './$types';
 
 export const prerender = true;

@@ -64,7 +64,7 @@ export function stripMarkdownExcerpt(body: string, maxLen = 230): string {
 		.replace(/\s+/g, ' ')
 		.trim();
 	if (cleaned.length <= maxLen) return cleaned;
-	return cleaned.slice(0, maxLen).replace(/\s+\S*$/, '') + '…';
+	return cleaned.slice(0, maxLen).replace(/\s+\S*$/, '').replace(/[.,;:!?…]+$/, '') + '…';
 }
 
 /**

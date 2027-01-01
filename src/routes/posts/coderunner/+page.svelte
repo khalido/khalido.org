@@ -118,7 +118,7 @@ return Plot.plot({
 			limit={60}
 			yPrefix="$"
 			title="Brent crude (last 5 years, nominal)"
-			subtitle="Drop-in <QuickChart /> powered by LayerChart 2.16"
+			subtitle="Drop-in <QuickChart /> powered by LayerChart 2"
 		/>
 	{/if}
 

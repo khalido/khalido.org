@@ -9,8 +9,7 @@ export const load: PageServerLoad = () => {
 		title: p.title,
 		date: p.date,
 		url: p.url,
-		tags: p.tags,
-		excerpt: p.excerpt
+		tags: p.tags
 	}));
 	return { posts };
 };

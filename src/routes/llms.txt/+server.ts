@@ -1,10 +1,11 @@
 import { getDrawerEntries, type Drawer } from '#lib/server/content.ts';
+import { SITE_URL } from '#lib/text-utils.ts';
 import { PUBLIC_TOOLS } from '#lib/tools.ts';
 import type { RequestHandler } from './$types';
 
 export const prerender = true;
 
-const SITE = 'https://khalido.org';
+const SITE = SITE_URL;
 
 const DRAWER_TITLES: Record<Drawer, string> = {
 	posts: 'Posts',

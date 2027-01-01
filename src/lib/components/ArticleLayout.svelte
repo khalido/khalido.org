@@ -5,6 +5,7 @@
 	import { page } from '$app/state';
 	import MarkdownBody from '#lib/content-kit/MarkdownBody.svelte';
 	import type { MarkdownSegment } from '#lib/content-kit/types.ts';
+	import { SITE_URL } from '#lib/text-utils.ts';
 	import { resolveEmbed } from './embeds.ts';
 	import Sidenotes from './Sidenotes.svelte';
 	import TOC, { type TocHeading } from './TOC.svelte';
@@ -82,7 +83,7 @@
 	);
 
 	const description = $derived(meta.summary || meta.excerpt || '');
-	const canonicalUrl = $derived('https://khalido.org' + page.url.pathname);
+	const canonicalUrl = $derived(SITE_URL + page.url.pathname);
 
 	const attachCodeCopy: Attachment<HTMLElement> = (root) => {
 		// Track content changes so buttons attach after client navigations too
@@ -207,12 +208,12 @@
 					<!-- eslint-enable -->
 				{/if}
 				{#if meta.tags.length}
-					<span class="text-stone-300">·</span>
-					<div class="inline-flex flex-wrap gap-1.5">
-						{#each meta.tags as tag (tag)}
-							<a
+					<span class="text-stone-300">/</span>
+					<div class="inline-flex flex-wrap gap-1.5 font-mono">
+						{#each meta.tags as tag, ti (tag)}
+							{#if ti > 0}<span class="text-stone-300">,</span>{/if}<a
 								href={resolve('/tags/[tag]', { tag })}
-								class="font-medium text-pink-600/90 hover:underline"
+								class="text-stone-500 hover:text-blue-700 hover:underline"
 							>
 								{tag}
 							</a>

@@ -1,51 +1,11 @@
 import { z } from 'zod';
 import { defineCollection, isoDateSchema, normalizeSlug } from '#lib/content-kit/index.ts';
-
-function normalizeTag(tag: string): string {
-	return tag
-		.trim()
-		.normalize('NFKD')
-		.replace(/[\u0300-\u036f]/g, '')
-		.toLowerCase()
-		.replace(/[^a-z0-9-]+/g, '-')
-		.replace(/-+/g, '-')
-		.replace(/^-|-$/g, '');
-}
+import { firstSentence, hostnameLabel, normalizeTag } from '#lib/text-utils.ts';
 
 const tagsSchema = z
 	.array(z.string().trim().min(1))
 	.default([])
 	.transform((list) => [...new Set(list.map(normalizeTag).filter(Boolean))]);
-
-function hostnameLabel(url: string): string {
-	try {
-		return new URL(url).hostname.replace(/^www\./, '');
-	} catch {
-		return url;
-	}
-}
-
-function firstSentenceTitle(text: string, maxLen = 78): string {
-	const clean = text.replace(/\s+/g, ' ').trim();
-	if (!clean) return '';
-	const re = /[.!?](?:\s|$)/g;
-	let m: RegExpExecArray | null;
-	let candidate = clean;
-	while ((m = re.exec(clean)) !== null) {
-		if (m.index < 12) continue;
-		const before = clean.slice(Math.max(0, m.index - 4), m.index + 1);
-		if (/(?:^|\s)(?:e\.g\.|i\.e\.|dr\.|mr\.|ms\.|mrs\.|vs\.|no\.|st\.|etc\.)$/i.test(before)) {
-			continue;
-		}
-		candidate = clean.slice(0, m.index + 1).trim();
-		break;
-	}
-	if (candidate.length <= maxLen) return candidate;
-	const sliced = candidate.slice(0, maxLen - 1);
-	const cut = sliced.lastIndexOf(' ');
-	const trimmed = cut > Math.floor(maxLen * 0.5) ? sliced.slice(0, cut) : sliced;
-	return trimmed.replace(/[,;:\-—–\s]+$/, '') + '…';
-}
 
 const byDateDesc = <T extends { data: { date: string } }>(a: T, b: T) =>
 	b.data.date.localeCompare(a.data.date);
@@ -113,7 +73,7 @@ export const notesCollection = defineCollection({
 		const kind =
 			doc.data.kind ??
 			(doc.data.quoteSource ? 'quote' : doc.data.link ? 'link' : ('note' as const));
-		const fallbackTitle = firstSentenceTitle(doc.data.summary ?? doc.data.note ?? doc.excerpt);
+		const fallbackTitle = firstSentence(doc.data.summary ?? doc.data.note ?? doc.excerpt);
 		const displayTitle =
 			doc.data.title ??
 			(fallbackTitle || (doc.data.link ? hostnameLabel(doc.data.link) : doc.slug));

@@ -133,7 +133,7 @@
 								href={`#${h.slug}`}
 								onclick={() => (mobileOpen = false)}
 								class="block py-1 {isActive
-									? 'font-medium text-pink-600'
+									? 'font-medium text-blue-700'
 									: 'text-stone-600 hover:text-stone-900'}"
 							>
 								{h.text}
@@ -173,7 +173,7 @@
 								href={`#${h.slug}`}
 								style:padding-left={`${0.75 + (h.depth - minDepth) * 0.7}rem`}
 								class="-ml-px block border-l-2 py-1 leading-snug transition-colors {isActive
-									? 'border-pink-500 font-medium text-stone-900'
+									? 'border-blue-700 font-medium text-stone-900'
 									: 'border-transparent text-stone-500 hover:border-stone-300 hover:text-stone-800'}"
 							>
 								{h.text}

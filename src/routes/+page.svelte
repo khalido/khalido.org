@@ -17,4 +17,9 @@
 	{/if}
 </svelte:head>
 
-<HomeFeed items={data.items} pagination={data.pagination} topTags={data.topTags} />
+<HomeFeed
+	items={data.items}
+	pagination={data.pagination}
+	topTags={data.topTags}
+	totalTagCount={data.totalTagCount}
+/>

@@ -3,6 +3,7 @@
 	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
 	import SearchModal from '#lib/components/SearchModal.svelte';
+	import { SITE_URL } from '#lib/text-utils.ts';
 	import { TOOLS } from '#lib/tools.ts';
 	import type { LayoutProps } from './$types';
 
@@ -16,7 +17,7 @@
 		return Boolean(TOOLS.find((t) => t.slug === slug)?.fullWidth);
 	});
 
-	const canonicalUrl = $derived('https://khalido.org' + page.url.pathname);
+	const canonicalUrl = $derived(SITE_URL + page.url.pathname);
 
 	const navItems = [
 		{ href: resolve('/about'), label: 'about', prefix: '/about' },
@@ -49,21 +50,21 @@
 			: 'sticky top-0 z-40 border-b border-yellow-200/80 bg-yellow-100/95 backdrop-blur-xs'}
 	>
 		<div class={fullWidth ? 'px-4 sm:px-6' : 'mx-auto max-w-5xl px-4 sm:px-6 lg:px-8'}>
-			<header class="flex h-13 items-center justify-between">
+			<header class="flex h-13 items-center justify-between gap-3">
 				<a
 					href={resolve('/')}
-					class="font-mono text-xl font-extrabold tracking-wider text-gray-800 hover:text-gray-600"
+					class="font-mono text-lg font-extrabold tracking-wider text-stone-900 hover:text-stone-600 sm:text-xl"
 				>
 					khalido.org
 				</a>
-				<nav class="flex items-center gap-4 text-sm text-gray-500">
+				<nav class="flex items-center gap-3 text-sm text-stone-600 sm:gap-4">
 					{#each navItems as item (item.prefix)}
 						{const active = $derived(
 							page.url.pathname === item.prefix || page.url.pathname.startsWith(item.prefix + '/')
 						)}
 						<a
 							href={item.href}
-							class={active ? 'font-medium text-gray-900' : 'hover:text-gray-800'}
+							class={active ? 'font-medium text-stone-950' : 'hover:text-stone-950'}
 						>
 							{item.label}
 						</a>
@@ -72,10 +73,10 @@
 						type="button"
 						onclick={() => (searchOpen = true)}
 						aria-label="Search site"
-						class="inline-flex items-center gap-1.5 rounded border border-yellow-300/90 bg-yellow-50/80 px-2 py-0.5 font-mono text-xs text-gray-700 transition-colors hover:border-gray-400 hover:bg-white hover:text-gray-900"
+						class="inline-flex items-center gap-1.5 rounded border border-yellow-300/90 bg-yellow-50/80 px-2 py-0.5 font-mono text-xs text-stone-700 transition-colors hover:border-stone-400 hover:bg-white hover:text-stone-950"
 					>
 						<span>search</span>
-						<kbd class="hidden text-[10px] text-gray-400 sm:inline">⌘K</kbd>
+						<kbd class="hidden text-[10px] text-stone-400 sm:inline">⌘K</kbd>
 					</button>
 				</nav>
 			</header>

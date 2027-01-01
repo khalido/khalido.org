@@ -13,8 +13,6 @@
 	font-display: swap;
 }
 
-@custom-variant dark (&:is(.dark *));
-
 :root {
 	--radius: 0.625rem;
 	--background: oklch(1 0 0);
@@ -35,11 +33,6 @@
 	--border: oklch(0.922 0.008 264);
 	--input: oklch(0.922 0.008 264);
 	--ring: oklch(0.704 0.04 256.788);
-	--chart-1: oklch(0.646 0.222 41.116);
-	--chart-2: oklch(0.6 0.118 184.704);
-	--chart-3: oklch(0.398 0.07 227.392);
-	--chart-4: oklch(0.828 0.189 84.429);
-	--chart-5: oklch(0.769 0.188 70.08);
 }
 
 @theme inline {
@@ -66,11 +59,6 @@
 	--color-border: var(--border);
 	--color-input: var(--input);
 	--color-ring: var(--ring);
-	--color-chart-1: var(--chart-1);
-	--color-chart-2: var(--chart-2);
-	--color-chart-3: var(--chart-3);
-	--color-chart-4: var(--chart-4);
-	--color-chart-5: var(--chart-5);
 }
 
 @layer base {
@@ -242,14 +230,14 @@
 
 /* Hide duplicate bottom footnotes on desktop when margin sidenotes are active */
 @media (min-width: 1024px) {
-	.has-sidenotes .prose section[data-footnotes] {
+	:is(.has-sidenotes .prose, .has-sidenotes.prose) section[data-footnotes] {
 		display: none;
 	}
 }
 
 .prose a[data-footnote-ref],
 .prose a[data-footnote-backref] {
-	color: #db2777;
+	color: #1d4ed8;
 	text-decoration: none;
 }
 
@@ -267,7 +255,7 @@
 	border-radius: 6px;
 	font-size: 0.95em;
 	line-height: 1.6;
-	padding: 0.35em 1em;
+	padding: 0.55em 2.5rem 0.45em 1em;
 	margin: 1em 0;
 	position: relative;
 }

@@ -10,33 +10,29 @@
 	<title>Posts — khalido.org</title>
 </svelte:head>
 
-<div class="max-w-2xl space-y-6">
-	<StreamFilter active="posts" />
+<div class="max-w-2xl space-y-5">
+	<div class="flex flex-wrap items-baseline justify-between gap-3">
+		<StreamFilter active="posts" />
+		<span class="font-mono text-xs text-stone-400">{data.posts.length} posts</span>
+	</div>
 
-	<header>
-		<h1 class="text-2xl font-bold tracking-tight text-stone-900">Posts</h1>
-		<p class="mt-1 text-sm text-stone-500">
-			{data.posts.length} posts — single-page archive (Ctrl+F friendly).
-		</p>
-	</header>
-
-	<ul class="divide-y divide-stone-100">
+	<ul class="divide-y divide-stone-100 border-t border-stone-200">
 		{#each data.posts as post (post.slug)}
 			<li class="flex flex-col gap-1 py-2.5 sm:flex-row sm:items-baseline sm:gap-4">
 				<time datetime={post.date} class="shrink-0 font-mono text-xs text-stone-400">
 					{post.date || '—'}
 				</time>
 				<!-- eslint-disable svelte/no-navigation-without-resolve -->
-				<a href={post.url} class="font-medium text-stone-900 hover:underline">
+				<a href={post.url} class="font-medium text-stone-950 hover:text-blue-700 hover:underline">
 					{post.title}
 				</a>
 				<!-- eslint-enable -->
 				{#if post.tags.length}
-					<div class="flex flex-wrap gap-1.5 sm:ml-auto">
-						{#each post.tags.slice(0, 3) as tag (tag)}
-							<a
+					<div class="flex flex-wrap gap-1.5 font-mono text-xs text-stone-500 sm:ml-auto">
+						{#each post.tags.slice(0, 3) as tag, ti (tag)}
+							{#if ti > 0}<span class="text-stone-300">,</span>{/if}<a
 								href={resolve('/tags/[tag]', { tag })}
-								class="text-xs text-pink-600/80 hover:underline"
+								class="hover:text-blue-700 hover:underline"
 							>
 								{tag}
 							</a>

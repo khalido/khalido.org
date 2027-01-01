@@ -1,10 +1,10 @@
 import { getAllEntries, type ContentEntry } from '#lib/server/content.ts';
+import { normalizeTag, SITE_URL } from '#lib/text-utils.ts';
 import { PUBLIC_TOOLS } from '#lib/tools.ts';
 import type { RequestHandler } from './$types';
 
 export const prerender = true;
 
-const SITE_URL = 'https://khalido.org';
 const MAX_NOTE_CHARS = 240;
 const MAX_UNTITLED_TITLE_CHARS = 78;
 
@@ -51,17 +51,6 @@ function decodeEntities(text: string): string {
 		.replace(/&(?:amp|lt|gt|quot|#39|apos|nbsp|mdash|ndash|hellip|ldquo|rdquo|lsquo|rsquo);/g, (m) => HTML_ENTITIES[m] ?? m)
 		.replace(/&#(\d+);/g, (_, code: string) => String.fromCodePoint(Number(code)))
 		.replace(/&#x([0-9a-fA-F]+);/g, (_, hex: string) => String.fromCodePoint(parseInt(hex, 16)));
-}
-
-function normalizeTag(tag: string): string {
-	return tag
-		.trim()
-		.normalize('NFKD')
-		.replace(/[\u0300-\u036f]/g, '')
-		.toLowerCase()
-		.replace(/[^a-z0-9-]+/g, '-')
-		.replace(/-+/g, '-')
-		.replace(/^-|-$/g, '');
 }
 
 function normalizeTags(tags: string[]): string[] {

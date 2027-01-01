@@ -1,8 +1,20 @@
 import type { ContentEntry } from './content.ts';
 import { renderMarkdown } from './markdown.ts';
+import { hostnameLabel } from '#lib/text-utils.ts';
 import type { ToolManifestEntry } from '#lib/tools.ts';
 
 export const HOME_PAGE_SIZE = 25;
+export const DRAWER_MIRROR_TAGS = new Set(['recipes', 'books', 'tools']);
+
+export function pickSidebarTopics(
+	allTags: Array<{ tag: string; count: number }>,
+	limit = 12
+): { topTags: Array<{ tag: string; count: number }>; totalTagCount: number } {
+	const topicTags = allTags.filter((t) => !DRAWER_MIRROR_TAGS.has(t.tag));
+	const recurring = topicTags.filter((t) => t.count >= 3);
+	const topTags = (recurring.length >= 8 ? recurring : topicTags).slice(0, limit);
+	return { topTags, totalTagCount: allTags.length };
+}
 
 export interface StreamItem {
 	id: string;
@@ -31,17 +43,14 @@ export interface StreamPagination {
 	pageSize: number;
 }
 
-function stripAiBlocksFromHtml(html: string): string {
-	return html.replace(/<div class="ai-block">[\s\S]*?<\/div>/g, '').trim();
+function stripAiDirectives(markdown: string): string {
+	return markdown.replace(/^:::ai[ \t]*\r?\n[\s\S]*?^:::[ \t]*$/gm, '').trim();
 }
 
 function linkHostname(url?: string): string | undefined {
 	if (!url) return undefined;
-	try {
-		return new URL(url).hostname.replace(/^www\./, '');
-	} catch {
-		return undefined;
-	}
+	const host = hostnameLabel(url);
+	return host === url ? undefined : host;
 }
 
 export async function buildStreamItems(options: {
@@ -113,9 +122,13 @@ export async function buildStreamItems(options: {
 			if (item.drawer !== 'notes') return;
 			const entry = rawById.get(item.id);
 			if (!entry || !entry.bodyMarkdown) return;
-			const rendered = await renderMarkdown(entry.bodyMarkdown);
+			const sourceMarkdown = includeAiBlocks
+				? entry.bodyMarkdown
+				: stripAiDirectives(entry.bodyMarkdown);
+			if (!sourceMarkdown) return;
+			const rendered = await renderMarkdown(sourceMarkdown);
 			if (!renderAllInline && rendered.headings.length > 0) return;
-			const clean = includeAiBlocks ? rendered.html.trim() : stripAiBlocksFromHtml(rendered.html);
+			const clean = rendered.html.trim();
 			const hasCodeBlock = clean.includes('<pre');
 			if (clean.length > 0 && (renderAllInline || (clean.length <= maxInlineChars && !hasCodeBlock))) {
 				item.html = clean;

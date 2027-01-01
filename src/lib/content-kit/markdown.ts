@@ -16,6 +16,7 @@ import langSvelte from 'shiki/dist/langs/svelte.mjs';
 import langToml from 'shiki/dist/langs/toml.mjs';
 import langTypescript from 'shiki/dist/langs/typescript.mjs';
 import langYaml from 'shiki/dist/langs/yaml.mjs';
+import { decodeHtmlEntities } from '#lib/text-utils.ts';
 import type { Heading, MarkdownSegment } from './types.ts';
 
 export interface RenderedMarkdown {
@@ -107,18 +108,8 @@ function slugifyHeading(raw: string): string {
 		.replace(/\s+/g, '-');
 }
 
-function decodeHtmlEntities(s: string): string {
-	return s
-		.replace(/&lt;/g, '<')
-		.replace(/&gt;/g, '>')
-		.replace(/&amp;/g, '&')
-		.replace(/&quot;/g, '"')
-		.replace(/&#39;/g, "'")
-		.replace(/&#x27;/g, "'");
-}
-
 /**
- * Safely parse a `{...}` JSX/Svelte expression literal (number, boolean, null, string, JSON array/object).
+ * Safely parse a `{...}` JSX/Svelte expression literal (number, boolean, null, string/template, JSON array/object).
  * Never uses eval/Function.
  */
 function parseJsxExpr(raw: string): unknown {
@@ -127,10 +118,11 @@ function parseJsxExpr(raw: string): unknown {
 	if (trimmed === 'false') return false;
 	if (trimmed === 'null') return null;
 	if (/^-?\d+(\.\d+)?$/.test(trimmed)) return Number(trimmed);
-	// Single-quoted string literal
+	// Quoted or backtick string literal
 	if (
 		(trimmed.startsWith("'") && trimmed.endsWith("'")) ||
-		(trimmed.startsWith('"') && trimmed.endsWith('"'))
+		(trimmed.startsWith('"') && trimmed.endsWith('"')) ||
+		(trimmed.startsWith('`') && trimmed.endsWith('`'))
 	) {
 		return trimmed.slice(1, -1);
 	}
@@ -194,10 +186,23 @@ function parseComponentProps(raw: string): Record<string, unknown> {
 		} else if (ch === '{') {
 			i++;
 			let depth = 1;
+			let inQuote: string | null = null;
 			const exprStart = i;
 			while (i < len && depth > 0) {
-				if (raw[i] === '{') depth++;
-				else if (raw[i] === '}') depth--;
+				const c = raw[i];
+				if (inQuote) {
+					if (c === '\\' && i + 1 < len) {
+						i += 2;
+						continue;
+					}
+					if (c === inQuote) inQuote = null;
+				} else if (c === '"' || c === "'" || c === '`') {
+					inQuote = c;
+				} else if (c === '{') {
+					depth++;
+				} else if (c === '}') {
+					depth--;
+				}
 				i++;
 			}
 			const expr = raw.slice(exprStart, i - 1);
@@ -243,9 +248,125 @@ function parseYouTubeUrl(rawUrl: string): { id: string; start: number } | null {
 }
 
 /**
+ * Scan a standalone PascalCase JSX tag starting at `startIdx` (`<Name ... />` or `<Name ...>...</Name>`),
+ * balancing nested `{...}` expressions and quoted/backtick strings cleanly.
+ */
+function replaceStandaloneJsxTags(
+	chunk: string,
+	embeds: Array<{ name: string; props: Record<string, unknown> }>
+): string {
+	let out = '';
+	let pos = 0;
+	const len = chunk.length;
+
+	while (pos < len) {
+		const lineEnd = chunk.indexOf('\n', pos);
+		const nextLine = lineEnd === -1 ? len : lineEnd + 1;
+		const line = chunk.slice(pos, lineEnd === -1 ? len : lineEnd);
+		const openMatch = line.match(/^[ \t]*<([A-Z][A-Za-z0-9]*)(?=[\s/>])/);
+
+		if (!openMatch) {
+			out += chunk.slice(pos, nextLine);
+			pos = nextLine;
+			continue;
+		}
+
+		const name = openMatch[1];
+		let i = pos + openMatch[0].length;
+		let braceDepth = 0;
+		let quote: string | null = null;
+		let foundClose = -1;
+		let selfClosing = false;
+
+		while (i < len) {
+			const c = chunk[i];
+			if (quote) {
+				if (c === '\\' && i + 1 < len) {
+					i += 2;
+					continue;
+				}
+				if (c === quote) quote = null;
+				i++;
+				continue;
+			}
+			if (c === '"' || c === "'" || c === '`') {
+				quote = c;
+				i++;
+				continue;
+			}
+			if (c === '{') {
+				braceDepth++;
+				i++;
+				continue;
+			}
+			if (c === '}' && braceDepth > 0) {
+				braceDepth--;
+				i++;
+				continue;
+			}
+			if (braceDepth === 0) {
+				if (c === '/' && chunk[i + 1] === '>') {
+					selfClosing = true;
+					foundClose = i + 2;
+					break;
+				}
+				if (c === '>') {
+					foundClose = i + 1;
+					break;
+				}
+			}
+			i++;
+		}
+
+		if (foundClose === -1) {
+			out += chunk.slice(pos, nextLine);
+			pos = nextLine;
+			continue;
+		}
+
+		const rawAttrs = chunk.slice(pos + openMatch[0].length, selfClosing ? foundClose - 2 : foundClose - 1);
+
+		if (selfClosing) {
+			const restEnd = chunk.indexOf('\n', foundClose);
+			const tail = chunk.slice(foundClose, restEnd === -1 ? len : restEnd);
+			if (/^[ \t]*\r?$/.test(tail)) {
+				const idx = embeds.length;
+				embeds.push({ name, props: parseComponentProps(rawAttrs) });
+				out += `\n\n<!--CK_EMBED:${idx}-->\n\n`;
+				pos = restEnd === -1 ? len : restEnd + 1;
+				continue;
+			}
+		} else {
+			const closeTag = `</${name}>`;
+			const closeIdx = chunk.indexOf(closeTag, foundClose);
+			if (closeIdx !== -1) {
+				const afterClose = closeIdx + closeTag.length;
+				const restEnd = chunk.indexOf('\n', afterClose);
+				const tail = chunk.slice(afterClose, restEnd === -1 ? len : restEnd);
+				if (/^[ \t]*\r?$/.test(tail)) {
+					const idx = embeds.length;
+					const props = parseComponentProps(rawAttrs);
+					const content = chunk.slice(foundClose, closeIdx).trim();
+					if (content) props.content = content;
+					embeds.push({ name, props });
+					out += `\n\n<!--CK_EMBED:${idx}-->\n\n`;
+					pos = restEnd === -1 ? len : restEnd + 1;
+					continue;
+				}
+			}
+		}
+
+		out += chunk.slice(pos, nextLine);
+		pos = nextLine;
+	}
+
+	return out;
+}
+
+/**
  * Extract runnable code fences (```` ```js run ````), standalone PascalCase MDX/MDsveX
  * component tags (`<Chart src="..." height={280} />`), and standalone bare YouTube URLs
- * BEFORE Sätteri compiles markdown, leaving code fences untouched.
+ * BEFORE Sätteri compiles markdown, leaving code fences (3+ backticks or `~~~`) untouched.
  */
 function extractEmbeds(
 	markdown: string,
@@ -257,38 +378,13 @@ function extractEmbeds(
 	embeds: Array<{ name: string; props: Record<string, unknown> }>;
 } {
 	const embeds: Array<{ name: string; props: Record<string, unknown> }> = [];
-	const fenceRe = /^```([^\n]*)\r?\n([\s\S]*?)^```[ \t]*$/gm;
+	const fenceRe = /^(`{3,}|~{3,})([^\n]*)\r?\n([\s\S]*?)^\1[ \t]*$/gm;
 
 	let out = '';
 	let lastIndex = 0;
 
 	const processProse = (chunk: string): string => {
-		let replaced = chunk;
-		if (jsxComponents) {
-			// Match standalone PascalCase self-closing (`<Comp ... />`) or paired (`<Comp ...>...</Comp>`)
-			// tags on their own lines so inline code or lowercase HTML tags are never touched.
-			const pairedRe =
-				/^[ \t]*<([A-Z][A-Za-z0-9]*)((?:\s+(?:[^>"'{]*"[^"]*"|[^>"'{]*'[^']*'|[^>"'{]*\{[^}]*\}|[^>"'/])*?)?)[ \t]*>([\s\S]*?)<\/\1>[ \t]*$/gm;
-			replaced = replaced.replace(
-				pairedRe,
-				(_full, name: string, rawAttrs = '', inner = '') => {
-					const idx = embeds.length;
-					const props = parseComponentProps(rawAttrs);
-					const content = inner.trim();
-					if (content) props.content = content;
-					embeds.push({ name, props });
-					return `\n\n<!--CK_EMBED:${idx}-->\n\n`;
-				}
-			);
-
-			const selfClosingRe =
-				/^[ \t]*<([A-Z][A-Za-z0-9]*)((?:\s+(?:[^>"'{]*"[^"]*"|[^>"'{]*'[^']*'|[^>"'{]*\{[^}]*\}|[^>"'/])*?)?)[ \t]*\/>[ \t]*$/gm;
-			replaced = replaced.replace(selfClosingRe, (_full, name: string, rawAttrs = '') => {
-				const idx = embeds.length;
-				embeds.push({ name, props: parseComponentProps(rawAttrs) });
-				return `\n\n<!--CK_EMBED:${idx}-->\n\n`;
-			});
-		}
+		let replaced = jsxComponents ? replaceStandaloneJsxTags(chunk, embeds) : chunk;
 
 		if (autoYouTubeEmbeds) {
 			const bareYtRe =
@@ -312,11 +408,13 @@ function extractEmbeds(
 		const idx = match.index ?? 0;
 		out += processProse(markdown.slice(lastIndex, idx));
 
-		const info = (match[1] ?? '').trim();
-		const code = match[2] ?? '';
-		const runMatch = runnableCodeBlocks
-			? info.match(/^(js|javascript|ts|typescript)\s+(?:run|live)(?:\s+(.*))?$/)
-			: null;
+		const fence = match[1] ?? '```';
+		const info = (match[2] ?? '').trim();
+		const code = match[3] ?? '';
+		const runMatch =
+			runnableCodeBlocks && fence === '```'
+				? info.match(/^(js|javascript|ts|typescript)\s+(?:run|live)(?:\s+(.*))?$/)
+				: null;
 
 		if (runMatch) {
 			const embedIdx = embeds.length;

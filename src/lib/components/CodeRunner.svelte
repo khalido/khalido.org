@@ -542,13 +542,11 @@
 	}
 
 	function mountHtml(node: HTMLElement) {
-		$effect(() => {
-			if (htmlOutput) {
-				node.replaceChildren(htmlOutput);
-			} else {
-				node.replaceChildren();
-			}
-		});
+		if (htmlOutput) {
+			node.replaceChildren(htmlOutput);
+		} else {
+			node.replaceChildren();
+		}
 	}
 
 	function syncScroll(e: Event) {
@@ -582,9 +580,13 @@
 	}
 
 	async function copyCode() {
-		await navigator.clipboard.writeText(editableCode);
-		copied = true;
-		setTimeout(() => (copied = false), 1500);
+		try {
+			await navigator.clipboard.writeText(editableCode);
+			copied = true;
+			setTimeout(() => (copied = false), 1500);
+		} catch {
+			// clipboard unavailable
+		}
 	}
 </script>
 
@@ -633,9 +635,9 @@
 		<div class="cr-running">Running...</div>
 	{/if}
 	{#if output}
-		<div class="cr-output" class:cr-error={hasError}>{output}</div>
+		<div class={['cr-output', hasError && 'cr-error']}>{output}</div>
 	{/if}
-	<div use:mountHtml class="cr-html" class:cr-html-visible={Boolean(htmlOutput)}></div>
+	<div {@attach mountHtml} class={['cr-html', Boolean(htmlOutput) && 'cr-html-visible']}></div>
 	{#if !showCode}
 		<button type="button" onclick={() => (showCode = true)} class="cr-show-code">
 			View source
@@ -652,7 +654,7 @@
 		border: 1px solid #e5e7eb;
 		border-radius: 8px;
 		overflow: hidden;
-		--cr-font: 'SF Mono', ui-monospace, Menlo, Consolas, 'Liberation Mono', monospace;
+		--cr-font: var(--font-mono);
 		--cr-size: 13px;
 		--cr-line: 1.5;
 		--cr-pad: 12px;

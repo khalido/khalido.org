@@ -7,9 +7,10 @@
 		items: StreamItem[];
 		pagination: StreamPagination;
 		topTags: Array<{ tag: string; count: number }>;
+		totalTagCount: number;
 	}
 
-	let { items, pagination, topTags }: Props = $props();
+	let { items, pagination, topTags, totalTagCount }: Props = $props();
 
 	function pageHref(n: number): string {
 		return n <= 1 ? resolve('/') : resolve('/page/[page]', { page: String(n) });
@@ -60,37 +61,50 @@
 		{/if}
 	</div>
 
-	<!-- Sticky right rail: all topic tags (primary >= 2 darker, singletons quieter) + sections -->
+	<!-- Sticky right rail: quiet colophon + top recurring topics with tabular counts -->
 	<aside class="mt-8 space-y-5 border-t border-stone-200 pt-5 lg:sticky lg:top-[4.75rem] lg:mt-0 lg:border-t-0 lg:pt-0">
-		<div>
-			<div class="flex items-baseline justify-between">
-				<h2 class="text-xs font-semibold uppercase tracking-wider text-stone-400">Tags</h2>
-				<a href={resolve('/tags')} class="font-mono text-[11px] text-stone-400 hover:text-stone-700">
-					index →
+		<div class="space-y-2">
+			<p class="text-[13.5px] leading-relaxed text-stone-600">
+				Just a reader, attempting to write.
+			</p>
+			<div class="flex flex-wrap items-center gap-x-2 font-mono text-[11.5px] text-stone-500">
+				<a href={resolve('/about')} class="hover:text-blue-700 hover:underline">about</a>
+				<span class="text-stone-300">·</span>
+				<!-- eslint-disable svelte/no-navigation-without-resolve -->
+				<a href="/rss.xml" class="hover:text-blue-700 hover:underline">rss</a>
+				<span class="text-stone-300">·</span>
+				<a
+					href="https://khalido.dev"
+					target="_blank"
+					rel="noopener noreferrer"
+					class="hover:text-blue-700 hover:underline"
+				>
+					khalido.dev ↗
 				</a>
-			</div>
-			<div class="mt-2.5 flex flex-wrap gap-x-2.5 gap-y-1 text-[13px] leading-snug">
-				{#each topTags as t (t.tag)}
-					<a
-						href={resolve('/tags/[tag]', { tag: t.tag })}
-						class="{t.count >= 2 ? 'text-stone-700' : 'text-stone-400'} hover:text-pink-600 hover:underline"
-					>
-						{t.tag}
-					</a>
-				{/each}
+				<!-- eslint-enable -->
 			</div>
 		</div>
 
-		<div class="border-t border-stone-100 pt-4 text-sm text-stone-600">
-			<div class="mb-1.5 text-xs font-semibold uppercase tracking-wider text-stone-400">Sections</div>
-			<div class="flex flex-wrap gap-x-3 gap-y-1">
-				<a href={resolve('/recipes')} class="hover:text-stone-950 hover:underline">recipes</a>
-				<a href={resolve('/tools')} class="hover:text-stone-950 hover:underline">tools</a>
-				<a href={resolve('/books')} class="hover:text-stone-950 hover:underline">books</a>
-				<!-- eslint-disable svelte/no-navigation-without-resolve -->
-				<a href="/rss.xml" class="hover:text-stone-950 hover:underline">rss</a>
-				<!-- eslint-enable -->
+		<div class="border-t border-stone-100 pt-4">
+			<div class="flex items-baseline justify-between">
+				<h2 class="text-xs font-semibold uppercase tracking-wider text-stone-400">Topics</h2>
+				<a href={resolve('/tags')} class="font-mono text-[11px] text-stone-400 hover:text-blue-700 hover:underline">
+					all {totalTagCount} →
+				</a>
 			</div>
+			<ul class="mt-2.5 grid grid-cols-2 gap-x-4 gap-y-1.5 text-[13px] leading-snug">
+				{#each topTags as t (t.tag)}
+					<li class="flex items-baseline justify-between gap-1.5">
+						<a
+							href={resolve('/tags/[tag]', { tag: t.tag })}
+							class="truncate text-stone-700 hover:text-blue-700 hover:underline"
+						>
+							{t.tag}
+						</a>
+						<span class="shrink-0 font-mono text-[11px] tabular-nums text-stone-400">{t.count}</span>
+					</li>
+				{/each}
+			</ul>
 		</div>
 	</aside>
 </div>

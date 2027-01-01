@@ -1,8 +1,9 @@
 import type { ContentEntry } from './content.ts';
 import { renderMarkdown } from './markdown.ts';
+import { hostnameLabel, SITE_URL } from '#lib/text-utils.ts';
 import type { ToolManifestEntry } from '#lib/tools.ts';
 
-const SITE = 'https://khalido.org';
+const SITE = SITE_URL;
 
 function escapeXml(str: string): string {
 	return str
@@ -19,14 +20,6 @@ function escapeCdata(html: string): string {
 
 function absolutizeUrls(html: string): string {
 	return html.replace(/\b(href|src)="\/(?!\/)/g, `$1="${SITE}/`);
-}
-
-function hostnameLabel(url: string): string {
-	try {
-		return new URL(url).hostname.replace(/^www\./, '');
-	} catch {
-		return url;
-	}
 }
 
 interface RssRecord {

@@ -33,8 +33,11 @@
 	let selectedIdx = $state(0);
 	let inputNode: HTMLInputElement | null = null;
 	let listNode: HTMLElement | null = null;
+	let previousFocus: HTMLElement | null = null;
+	let wasOpen = false;
 	let engine = $state.raw<Awaited<ReturnType<typeof loadSearchEngine>> | null>(null);
 	let loading = $state(false);
+	let loadError = $state<string | null>(null);
 
 	function inferContextFromPath(pathname: string): { scope: Scope; tag: string | null } {
 		if (pathname === '/posts' || pathname.startsWith('/posts/')) return { scope: 'posts', tag: null };
@@ -50,17 +53,41 @@
 	const routeContext = $derived(inferContextFromPath(page.url.pathname));
 	const scope = $derived<Scope>(scopeOverride ?? routeContext.scope);
 
-	async function ensureEngine() {
-		if (engine || loading) return;
+	async function ensureEngine(force = false) {
+		if ((engine && !force) || loading) return;
 		loading = true;
+		loadError = null;
 		try {
 			engine = await loadSearchEngine();
 		} catch (err) {
+			loadError = err instanceof Error ? err.message : 'Could not load search index.';
 			console.error('Search index load failed:', err);
 		} finally {
 			loading = false;
 		}
 	}
+
+	// Keep header-button clicks and keyboard shortcuts (⌘K / /) on the exact same open/close path
+	$effect(() => {
+		if (open && !wasOpen) {
+			wasOpen = true;
+			previousFocus =
+				document.activeElement instanceof HTMLElement ? document.activeElement : null;
+			scopeOverride = null;
+			selectedIdx = 0;
+			if (!query && routeContext.tag) {
+				query = `#${routeContext.tag} `;
+			}
+		} else if (!open && wasOpen) {
+			wasOpen = false;
+			query = '';
+			scopeOverride = null;
+			selectedIdx = 0;
+			const target = previousFocus;
+			previousFocus = null;
+			if (target?.isConnected) target.focus();
+		}
+	});
 
 	const attachInput: Attachment<HTMLInputElement> = (node) => {
 		inputNode = node;
@@ -79,21 +106,14 @@
 	};
 
 	function openPalette(initialQuery?: string) {
-		scopeOverride = null;
 		if (typeof initialQuery === 'string') {
 			query = initialQuery;
-		} else if (!query && routeContext.tag) {
-			query = `#${routeContext.tag} `;
 		}
 		open = true;
-		selectedIdx = 0;
 	}
 
 	function closePalette() {
 		open = false;
-		query = '';
-		scopeOverride = null;
-		selectedIdx = 0;
 	}
 
 	onMount(() => {
@@ -107,7 +127,12 @@
 	function isTypingTarget(el: Element | null): boolean {
 		if (!el) return false;
 		const tag = el.tagName;
-		return tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || (el as HTMLElement).isContentEditable;
+		return (
+			tag === 'INPUT' ||
+			tag === 'TEXTAREA' ||
+			tag === 'SELECT' ||
+			(el as HTMLElement).isContentEditable
+		);
 	}
 
 	function handleWindowKeydown(e: KeyboardEvent) {
@@ -115,7 +140,14 @@
 			e.preventDefault();
 			if (open) closePalette();
 			else openPalette();
-		} else if (e.key === '/' && !open && !e.metaKey && !e.ctrlKey && !e.altKey && !isTypingTarget(document.activeElement)) {
+		} else if (
+			e.key === '/' &&
+			!open &&
+			!e.metaKey &&
+			!e.ctrlKey &&
+			!e.altKey &&
+			!isTypingTarget(document.activeElement)
+		) {
 			e.preventDefault();
 			openPalette();
 		} else if (e.key === 'Escape' && open) {
@@ -131,7 +163,12 @@
 	});
 
 	const results = $derived.by(() => {
-		if (!engine) return { hits: [], suggestedTags: [], parsed: { tagFilters: [], text: '', trailingTagPrefix: null } };
+		if (!engine)
+			return {
+				hits: [],
+				suggestedTags: [],
+				parsed: { tagFilters: [], text: '', trailingTagPrefix: null }
+			};
 		if (allMatchesForQuery) {
 			const hits =
 				scope === 'all'
@@ -216,7 +253,7 @@
 	<!-- svelte-ignore a11y_click_events_have_key_events -->
 	<!-- svelte-ignore a11y_no_static_element_interactions -->
 	<div
-		class="fixed inset-0 z-50 flex items-start justify-center bg-stone-900/35 px-3 pt-3 sm:px-4 sm:pt-[10vh] backdrop-blur-[1px]"
+		class="fixed inset-0 z-50 flex items-start justify-center bg-stone-900/35 px-3 pt-3 backdrop-blur-[1px] sm:px-4 sm:pt-[10vh]"
 		onclick={(e) => {
 			if (e.target === e.currentTarget) closePalette();
 		}}
@@ -253,7 +290,7 @@
 			<!-- Full-corpus scope switcher (auto-selects current drawer, searches every page) -->
 			<div class="flex flex-wrap items-center gap-1 border-b border-stone-100 bg-stone-50/80 px-3.5 py-1.5 text-[11px]">
 				{#each SCOPES as s (s.id)}
-					{@const count = scopeCounts ? scopeCounts[s.id] : null}
+					{const count = $derived(scopeCounts ? scopeCounts[s.id] : null)}
 					<button
 						type="button"
 						onclick={() => selectScope(s.id)}
@@ -277,7 +314,7 @@
 						<button
 							type="button"
 							onclick={() => applyTag(tag)}
-							class="rounded-full bg-pink-600 px-2.5 py-0.5 font-mono text-[11px] font-medium text-white hover:bg-pink-700"
+							class="rounded-full bg-stone-900 px-2.5 py-0.5 font-mono text-[11px] font-medium text-white hover:bg-stone-700"
 						>
 							#{tag} ×
 						</button>
@@ -286,7 +323,7 @@
 						<button
 							type="button"
 							onclick={() => applyTag(t.tag)}
-							class="rounded-full border border-stone-200 bg-white px-2.5 py-0.5 font-mono text-[11px] text-pink-700 hover:border-pink-300 hover:bg-pink-50"
+							class="rounded-full border border-stone-200 bg-white px-2.5 py-0.5 font-mono text-[11px] text-stone-700 hover:border-blue-400 hover:text-blue-700"
 						>
 							#{t.tag}
 						</button>
@@ -294,10 +331,21 @@
 				</div>
 			{/if}
 
-			<div {@attach attachList} class="max-h-[65vh] sm:max-h-[55vh] overflow-y-auto divide-y divide-stone-100">
+			<div {@attach attachList} class="max-h-[65vh] divide-y divide-stone-100 overflow-y-auto sm:max-h-[55vh]">
 				{#if loading}
 					<div class="px-4 py-8 text-center font-mono text-xs text-stone-400">
 						Loading search index…
+					</div>
+				{:else if loadError}
+					<div class="px-4 py-8 text-center text-sm text-stone-600">
+						Search index failed to load.
+						<button
+							type="button"
+							onclick={() => ensureEngine(true)}
+							class="ml-1.5 font-medium text-blue-700 hover:underline"
+						>
+							Retry
+						</button>
 					</div>
 				{:else if results.hits.length === 0}
 					<div class="px-4 py-8 text-center text-sm text-stone-500">
@@ -311,7 +359,7 @@
 								Search all →
 							</button>
 						{:else}
-							Try a shorter word or <span class="font-mono text-pink-600">#tag</span>.
+							Try a shorter word or <span class="font-mono text-stone-700">#tag</span>.
 						{/if}
 					</div>
 				{:else}
@@ -323,7 +371,7 @@
 							onclick={closePalette}
 							onmouseenter={() => (selectedIdx = i)}
 							class="block border-l-2 px-3.5 py-2.5 transition-colors {i === activeIdx
-								? 'border-pink-500 bg-yellow-50/90'
+								? 'border-blue-700 bg-yellow-50/90'
 								: 'border-transparent hover:bg-stone-50'}"
 						>
 							<div class="flex items-baseline gap-2">
@@ -331,7 +379,7 @@
 									{hit.doc.title}
 								</span>
 								{#if hit.doc.drawer === 'tools'}
-									<span class="shrink-0 rounded bg-indigo-50 px-1.5 py-0.5 font-mono text-[10px] text-indigo-700">
+									<span class="shrink-0 rounded bg-stone-100 px-1.5 py-0.5 font-mono text-[10px] text-stone-600">
 										tool
 									</span>
 								{:else if hit.doc.drawer === 'notes'}
@@ -371,7 +419,7 @@
 			<div class="flex items-center justify-between border-t border-stone-200/80 bg-stone-50/80 px-3.5 py-1.5 font-mono text-[11px] text-stone-500">
 				<span class="hidden sm:inline">↑↓ select · ↵ open · #tag filter</span>
 				<span class="sm:hidden">#tag to filter</span>
-				<a href={resolve('/tags')} onclick={closePalette} class="text-pink-600 hover:underline">all tags →</a>
+				<a href={resolve('/tags')} onclick={closePalette} class="text-stone-600 hover:text-blue-700 hover:underline">all tags →</a>
 			</div>
 		</div>
 	</div>

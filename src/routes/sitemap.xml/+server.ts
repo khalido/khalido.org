@@ -1,10 +1,11 @@
 import { getAllEntries } from '#lib/server/content.ts';
-import { TOOLS } from '#lib/tools.ts';
+import { SITE_URL } from '#lib/text-utils.ts';
+import { PUBLIC_TOOLS } from '#lib/tools.ts';
 import type { RequestHandler } from './$types';
 
 export const prerender = true;
 
-const SITE = 'https://khalido.org';
+const SITE = SITE_URL;
 
 export const GET: RequestHandler = () => {
 	const urls = [
@@ -17,7 +18,7 @@ export const GET: RequestHandler = () => {
 		'/tags',
 		'/about',
 		...getAllEntries().map((e) => e.url),
-		...TOOLS.filter((t) => !t.test).map((t) => `/tools/${t.slug}`)
+		...PUBLIC_TOOLS.map((t) => `/tools/${t.slug}`)
 	];
 
 	const body = [

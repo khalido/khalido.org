@@ -121,7 +121,7 @@
 									{#each rowTags as tag, ti (tag)}
 										{#if ti > 0}<span class="text-stone-300">, </span>{/if}<a
 											href={resolve('/tags/[tag]', { tag })}
-											class="hover:text-pink-600 hover:underline"
+											class="hover:text-blue-700 hover:underline"
 										>{tag}</a>
 									{/each}
 								{/if}
@@ -165,7 +165,7 @@
 									{#each rowTags as tag, ti (tag)}
 										{#if ti > 0}<span class="text-stone-300">, </span>{/if}<a
 											href={resolve('/tags/[tag]', { tag })}
-											class="hover:text-pink-600 hover:underline"
+											class="hover:text-blue-700 hover:underline"
 										>{tag}</a>
 									{/each}
 								{/if}
@@ -203,7 +203,7 @@
 								{/if}
 								{#if item.drawer === 'tools'}
 									<span class="mx-1 text-stone-300">·</span>
-									<span class="text-indigo-700">tool</span>
+									<span class="text-stone-600">tool</span>
 								{:else if item.drawer === 'books'}
 									<span class="mx-1 text-stone-300">·</span>
 									<span class="text-stone-600">book</span>
@@ -223,7 +223,7 @@
 									{#each rowTags as tag, ti (tag)}
 										{#if ti > 0}<span class="text-stone-300">, </span>{/if}<a
 											href={resolve('/tags/[tag]', { tag })}
-											class="hover:text-pink-600 hover:underline"
+											class="hover:text-blue-700 hover:underline"
 										>{tag}</a>
 									{/each}
 								{/if}
