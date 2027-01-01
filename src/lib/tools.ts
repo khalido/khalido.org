@@ -132,13 +132,16 @@ export const TOOLS: ToolManifestEntry[] = [
 	{
 		slug: 'big-text',
 		name: 'Big Text',
-		desc: 'Display text as large as possible — shareable via URL, rendered locally',
+		desc: 'Display text, clock, or countdown as large as possible — with poster fonts, themes, PNG export, and shareable links',
 		category: 'Utilities',
 		tags: ['tools'],
 		date: '2026-03-15',
-		updated: '2026-07-14',
+		updated: '2027-01-02',
 		runtime: 'local',
-		fullWidth: true
+		fullWidth: true,
+		references: [
+			{ title: 'Waltz Works Display (SIL OFL 1.1)', url: 'https://waltz.works/', note: 'variable industrial steel-beam display typeface by Wes Oudshoorn' }
+		]
 	},
 	{
 		slug: 'word-counter',
