@@ -81,7 +81,7 @@
 						<!-- Simon/Kottke inline aside: dark readable prose, single rule on blockquote only -->
 						<article class="py-4 first:pt-2">
 							{#if item.hasExplicitTitle}
-								<h3 class="mb-1 text-[16px] font-semibold leading-snug text-stone-950">
+								<h3 class="mb-1 font-serif text-[17px] font-semibold leading-snug text-stone-950">
 									<!-- eslint-disable svelte/no-navigation-without-resolve -->
 									<a href={item.url} class="hover:text-blue-700 hover:underline">
 										{item.title}
@@ -139,7 +139,7 @@
 					{:else if item.drawer === 'notes'}
 						<!-- Longer note / code note: readable summary linking to full note -->
 						<article class="py-4 first:pt-2">
-							<h3 class="text-[16px] font-semibold leading-snug text-stone-950">
+							<h3 class="font-serif text-[17px] font-semibold leading-snug text-stone-950">
 								<!-- eslint-disable svelte/no-navigation-without-resolve -->
 								<a href={item.url} class="hover:text-blue-700 hover:underline">
 									{item.title}
@@ -147,7 +147,7 @@
 								<!-- eslint-enable -->
 							</h3>
 							{#if item.excerpt && item.hasExplicitTitle}
-								<p class="mt-1.5 line-clamp-2 text-[15px] leading-[1.6] text-stone-700">{item.excerpt}</p>
+								<p class="mt-1.5 line-clamp-2 font-serif text-[16px] leading-[1.6] text-stone-700">{item.excerpt}</p>
 							{/if}
 							<p class="mt-2 font-mono text-[12px] leading-snug text-stone-500">
 								<!-- eslint-disable svelte/no-navigation-without-resolve -->
@@ -184,9 +184,9 @@
 						<!-- Posts, tools, books, recipes: headline + dark readable excerpt + single Simon-style meta line -->
 						<article class="py-4 first:pt-2">
 							<h3
-								class="{item.drawer === 'posts'
-									? 'text-[18px]'
-									: 'text-[16.5px]'} font-semibold leading-snug text-stone-950"
+								class="font-serif {item.drawer === 'posts'
+									? 'text-[19px]'
+									: 'text-[17.5px]'} font-semibold leading-snug text-stone-950"
 							>
 								<!-- eslint-disable svelte/no-navigation-without-resolve -->
 								<a href={item.url} class="hover:text-blue-700 hover:underline">
@@ -196,7 +196,7 @@
 							</h3>
 
 							{#if item.excerpt}
-								<p class="mt-1.5 text-[15px] leading-[1.6] text-stone-700">{item.excerpt}</p>
+								<p class="mt-1.5 font-serif text-[16px] leading-[1.6] text-stone-700">{item.excerpt}</p>
 							{/if}
 
 							<p class="mt-2 font-mono text-[12px] leading-snug text-stone-500">

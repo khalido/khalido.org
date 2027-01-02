@@ -36,6 +36,13 @@
 		type="font/woff2"
 		crossorigin="anonymous"
 	/>
+	<link
+		rel="preload"
+		href="/fonts/SourceSerif4-Variable-Latin.woff2"
+		as="font"
+		type="font/woff2"
+		crossorigin="anonymous"
+	/>
 	<link rel="canonical" href={canonicalUrl} />
 	<link rel="alternate" type="application/rss+xml" title="khalido.org (All)" href="/rss.xml" />
 	<link rel="alternate" type="application/rss+xml" title="khalido.org (Posts)" href="/rss/posts.xml" />

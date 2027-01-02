@@ -164,7 +164,7 @@
 
 		<header class="mb-5">
 			{#if meta.title}
-				<h1 class="text-2xl font-bold tracking-tight text-stone-900">
+				<h1 class="font-serif text-[1.75rem] font-semibold leading-snug tracking-tight text-stone-900 sm:text-[1.95rem]">
 					{#if meta.link}
 						<!-- eslint-disable svelte/no-navigation-without-resolve -->
 						<a
